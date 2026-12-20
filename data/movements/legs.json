@@ -1,0 +1,1080 @@
+[
+  {
+    "slug": "back-squat",
+    "name": "Back Squat",
+    "aliases": [
+      "Barbell Squat",
+      "Squat",
+      "High-Bar Squat",
+      "Low-Bar Squat"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "power rack"
+    ],
+    "difficulty": "intermediate",
+    "description": "With a barbell across your upper back, you sit down between your heels and stand back up. The foundational lower-body strength lift and one of the three powerlifts.",
+    "form": [
+      "Set the bar on your upper traps (high bar) or rear delts (low bar), hands just outside shoulders, and unrack it.",
+      "Stand with feet about shoulder-width, toes turned out slightly.",
+      "Brace your core, then sit down by bending hips and knees together, knees tracking over your toes.",
+      "Descend until your hip crease is at or below your knees, keeping your chest up and back flat.",
+      "Drive up through the whole foot, keeping the bar over mid-foot."
+    ],
+    "mistakes": [
+      "Knees caving inward",
+      "Heels lifting off the floor",
+      "Rounding the lower back at the bottom ('butt wink')",
+      "Chest collapsing forward"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hamstrings",
+        "lower_back"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "calves",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Controlled eccentric descent loads the quads and glutes in a deep stretch, followed by a concentric drive; trunk braces isometrically."
+    }
+  },
+  {
+    "slug": "front-squat",
+    "name": "Front Squat",
+    "aliases": [
+      "Barbell Front Squat"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "power rack"
+    ],
+    "difficulty": "intermediate",
+    "description": "A squat with the barbell racked on the front of the shoulders. The upright torso makes it more quad-dominant and demands a strong upper back.",
+    "form": [
+      "Rest the bar on your front delts, close to your throat, with fingertips under the bar and elbows high (or arms crossed).",
+      "Stand with feet shoulder-width, toes slightly out.",
+      "Keep elbows up and chest tall as you squat down between your heels.",
+      "Drive up, leading with your elbows to keep the torso upright."
+    ],
+    "mistakes": [
+      "Elbows dropping so the bar rolls forward",
+      "Rounding the upper back",
+      "Heels lifting"
+    ],
+    "muscles": {
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ],
+      "stabilizer": [
+        "upper_back",
+        "abs",
+        "deep_core",
+        "lower_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Deep quad-focused concentric/eccentric work; upper back holds the rack isometrically."
+    }
+  },
+  {
+    "slug": "goblet-squat",
+    "name": "Goblet Squat",
+    "aliases": [
+      "Dumbbell Goblet Squat",
+      "Kettlebell Goblet Squat"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "kettlebell"
+    ],
+    "difficulty": "beginner",
+    "description": "A squat holding one dumbbell or kettlebell against your chest. The front-loaded weight makes it easy to stay upright, which makes it the best way to learn squatting.",
+    "form": [
+      "Hold a dumbbell vertically or a kettlebell by the horns against your chest.",
+      "Stand with feet slightly wider than shoulders, toes turned out.",
+      "Squat down between your knees, elbows tracking inside the knees.",
+      "Keep your chest up and drive back to standing."
+    ],
+    "mistakes": [
+      "Letting the weight drift away from the chest",
+      "Knees caving in",
+      "Heels coming up"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors"
+      ],
+      "stabilizer": [
+        "abs",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric squat pattern through a full depth."
+    }
+  },
+  {
+    "slug": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "aliases": [
+      "Air Squat",
+      "Free Squat"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "A squat with no added weight. A basic movement for warm-ups, conditioning and building the squat pattern.",
+    "form": [
+      "Stand with feet shoulder-width apart, toes turned out slightly.",
+      "Reach your arms forward for balance and brace your core.",
+      "Sit your hips back and down until your thighs are at least parallel to the floor.",
+      "Push through your whole foot to stand up tall."
+    ],
+    "mistakes": [
+      "Knees caving in",
+      "Heels lifting",
+      "Rounding the back at the bottom"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "abs",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric leg work, light enough for higher reps."
+    }
+  },
+  {
+    "slug": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "aliases": [
+      "BSS",
+      "Rear-Foot-Elevated Split Squat",
+      "RFESS"
+    ],
+    "body_region": "lower",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A one-leg squat with your rear foot up on a bench behind you. It trains each leg alone with a deep stretch on the quads and glutes.",
+    "form": [
+      "Stand about two feet in front of a bench and rest the top of your back foot on it.",
+      "Hold dumbbells at your sides or one at your chest.",
+      "Lower straight down until your back knee nearly touches the floor; front knee tracks over toes.",
+      "Push through the front foot to stand back up."
+    ],
+    "mistakes": [
+      "Front foot too close to the bench",
+      "Pushing mostly off the back leg",
+      "Front knee caving inward"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Deep loaded stretch on the front-leg glute and quad, then a concentric drive."
+    }
+  },
+  {
+    "slug": "forward-lunge",
+    "name": "Forward Lunge",
+    "aliases": [
+      "Lunge",
+      "Front Lunge",
+      "Dumbbell Lunge"
+    ],
+    "body_region": "lower",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Stepping forward into a split stance and lowering until both knees are bent about 90 degrees, then pushing back to the start.",
+    "form": [
+      "Stand tall with feet hip-width apart (hold dumbbells if you like).",
+      "Take a long step forward.",
+      "Lower until your back knee nearly touches the floor and your front thigh is about parallel.",
+      "Push off the front foot to return to standing."
+    ],
+    "mistakes": [
+      "Step too short so the front knee pushes far past the toes",
+      "Torso leaning forward",
+      "Front knee caving inward"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "full",
+      "stimulus": "Stepping forward makes the front leg absorb your bodyweight eccentrically, then push back concentrically."
+    }
+  },
+  {
+    "slug": "reverse-lunge",
+    "name": "Reverse Lunge",
+    "aliases": [
+      "Backward Lunge",
+      "Step-Back Lunge"
+    ],
+    "body_region": "lower",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Stepping backward into a lunge instead of forward. It is easier on the knees than a forward lunge and biases the glutes of the front leg.",
+    "form": [
+      "Stand tall, feet hip-width apart.",
+      "Step one foot back and lower until your back knee nearly touches the floor.",
+      "Keep your front shin fairly vertical and torso upright or slightly forward.",
+      "Drive through your front heel to bring your back foot forward to standing."
+    ],
+    "mistakes": [
+      "Stepping straight back on a tightrope and losing balance",
+      "Pushing off the back foot",
+      "Leaning too far back"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes",
+        "quads"
+      ],
+      "secondary": [
+        "hamstrings",
+        "adductors"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric front-leg work, hip-dominant."
+    }
+  },
+  {
+    "slug": "walking-lunge",
+    "name": "Walking Lunge",
+    "aliases": [
+      "Walking Lunges",
+      "Dumbbell Walking Lunge"
+    ],
+    "body_region": "lower",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Continuous forward lunges, stepping through each rep so you travel across the floor.",
+    "form": [
+      "Stand tall holding dumbbells at your sides or no weight.",
+      "Step forward into a lunge, lowering your back knee toward the floor.",
+      "Drive through your front foot and bring your back foot forward into the next lunge.",
+      "Keep your torso upright and steps a consistent length."
+    ],
+    "mistakes": [
+      "Short choppy steps",
+      "Wobbling side to side",
+      "Slamming the back knee into the floor"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "adductors"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Repeated eccentric loading and concentric drive on alternating legs."
+    }
+  },
+  {
+    "slug": "lateral-lunge",
+    "name": "Lateral Lunge",
+    "aliases": [
+      "Side Lunge"
+    ],
+    "body_region": "lower",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Stepping out to the side and sitting into that hip while the other leg stays straight. It trains the legs side to side and stretches the inner thighs.",
+    "form": [
+      "Stand with feet together.",
+      "Take a big step out to one side.",
+      "Push your hips back and bend the stepping knee while the other leg stays straight, both feet flat.",
+      "Push off the bent leg to return to the start."
+    ],
+    "mistakes": [
+      "Knee shooting past the toes with the hips not sitting back",
+      "Heel lifting",
+      "Rounding the back"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes",
+        "adductors"
+      ],
+      "secondary": [
+        "hamstrings",
+        "glute_med"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Concentric and eccentric for the working leg plus a loaded adductor stretch on the straight leg."
+    }
+  },
+  {
+    "slug": "cossack-squat",
+    "name": "Cossack Squat",
+    "aliases": [
+      "Side-to-Side Squat"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "kettlebell"
+    ],
+    "difficulty": "intermediate",
+    "description": "From a very wide stance, you squat deep onto one leg while the other leg straightens with toes pointing up. It builds lateral strength and adductor and hip mobility.",
+    "form": [
+      "Stand with feet about twice shoulder width, toes slightly out.",
+      "Shift your weight to one side and squat as deep as you can on that leg, heel flat.",
+      "Straighten the other leg, rotating it so the toes point to the ceiling.",
+      "Push back up through the bent leg and move to the other side."
+    ],
+    "mistakes": [
+      "Heel of the working leg lifting",
+      "Rounding the back to get lower",
+      "Rushing past your mobility"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes",
+        "adductors"
+      ],
+      "secondary": [
+        "hamstrings",
+        "glute_med"
+      ],
+      "stabilizer": [
+        "abs",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Slow eccentric into a deep single-leg squat with a loaded stretch on the straight-leg adductors."
+    },
+    "video_names": [
+      "Cossack Squat"
+    ]
+  },
+  {
+    "slug": "step-up",
+    "name": "Step-Up",
+    "aliases": [
+      "Box Step-Up",
+      "Dumbbell Step-Up"
+    ],
+    "body_region": "lower",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "box",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Stepping up onto a box or bench with one leg and standing up fully, then stepping back down. A functional single-leg strength exercise.",
+    "form": [
+      "Stand facing a box or bench about knee height, holding dumbbells if you like.",
+      "Place your whole foot on the box.",
+      "Drive through that foot to stand up on the box, without pushing off the back foot.",
+      "Lower slowly back down with control."
+    ],
+    "mistakes": [
+      "Pushing off with the trailing leg",
+      "Box too high so the back rounds",
+      "Knee caving inward"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "calves",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "full",
+      "stimulus": "Mostly a concentric single-leg drive; lowering slowly adds eccentric work."
+    }
+  },
+  {
+    "slug": "leg-press",
+    "name": "Leg Press",
+    "aliases": [
+      "45-Degree Leg Press",
+      "Sled Leg Press"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "Seated in a machine, you push a weighted sled away with your feet. It lets you load the legs heavily without balancing a bar.",
+    "form": [
+      "Sit with your back and hips flat against the pad and feet shoulder-width on the platform.",
+      "Release the safeties.",
+      "Lower the sled by bending your knees toward your chest until they reach about 90 degrees or deeper without your hips curling up.",
+      "Press back up without locking your knees hard."
+    ],
+    "mistakes": [
+      "Lower back and hips rolling off the pad at the bottom",
+      "Locking the knees out",
+      "Knees caving in"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Heavy concentric and eccentric leg work with no balance demand."
+    }
+  },
+  {
+    "slug": "hack-squat",
+    "name": "Hack Squat",
+    "aliases": [
+      "Machine Hack Squat"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A squat on an angled machine with shoulder pads, your back supported against a sled. It isolates the quads with a deep, stable squat.",
+    "form": [
+      "Step in with your back against the pad and shoulders under the pads, feet shoulder-width and mid-platform.",
+      "Release the safety handles.",
+      "Squat down until your thighs are at or below parallel, knees tracking over toes.",
+      "Drive back up through your whole foot."
+    ],
+    "mistakes": [
+      "Heels lifting",
+      "Partial depth",
+      "Lower back peeling off the pad"
+    ],
+    "muscles": {
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ],
+      "stabilizer": [
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Deep, loaded quad stretch at the bottom, then a concentric drive."
+    }
+  },
+  {
+    "slug": "leg-extension",
+    "name": "Leg Extension",
+    "aliases": [
+      "Knee Extension",
+      "Quad Extension"
+    ],
+    "body_region": "lower",
+    "pattern": "knee extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "Seated in a machine, you straighten your knees against a padded lever. It isolates the quadriceps.",
+    "form": [
+      "Adjust the back pad so your knees line up with the machine's pivot and the roller sits on your lower shins.",
+      "Hold the handles and sit tall.",
+      "Straighten your legs until fully extended, squeezing your quads.",
+      "Lower slowly until your knees are bent about 90 degrees or more."
+    ],
+    "mistakes": [
+      "Kicking the weight up with momentum",
+      "Hips lifting off the seat",
+      "Knees misaligned with the pivot"
+    ],
+    "muscles": {
+      "primary": [
+        "quads"
+      ],
+      "secondary": [],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Peak tension at full extension; squeeze the shortened position and control the eccentric."
+    }
+  },
+  {
+    "slug": "pistol-squat",
+    "name": "Pistol Squat",
+    "aliases": [
+      "Single-Leg Squat",
+      "One-Leg Squat"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "advanced",
+    "description": "A full-depth squat on one leg with the other leg held straight out in front. It demands strength, balance and ankle mobility.",
+    "form": [
+      "Stand on one leg with the other leg slightly lifted in front.",
+      "Reach your arms forward for balance.",
+      "Squat down on the standing leg as deep as possible, extending the free leg straight out.",
+      "Drive back up without letting the heel lift or knee cave."
+    ],
+    "mistakes": [
+      "Knee caving in",
+      "Heel lifting",
+      "Collapsing at the bottom with no control"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hip_flexors@iso"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "calves",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Slow eccentric to the bottom, then a hard concentric drive on one leg."
+    },
+    "video_names": [
+      "Pistol Squat"
+    ]
+  },
+  {
+    "slug": "jump-squat",
+    "name": "Jump Squat",
+    "aliases": [
+      "Squat Jump",
+      "Squat Jumps"
+    ],
+    "body_region": "lower",
+    "pattern": "jump",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "A bodyweight squat that finishes with an explosive jump. It builds leg power and conditioning.",
+    "form": [
+      "Stand with feet shoulder-width apart.",
+      "Squat down quickly to about parallel, swinging your arms back.",
+      "Explode up, swinging your arms and jumping as high as you can.",
+      "Land softly on the balls of your feet, bending your knees to absorb the landing, and go straight into the next rep."
+    ],
+    "mistakes": [
+      "Landing stiff-legged",
+      "Knees caving in on landing",
+      "Shallow squats"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "calves",
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "plyometric",
+      "range": "full",
+      "stimulus": "Fast eccentric loading flows straight into an explosive concentric jump (stretch-shortening cycle)."
+    }
+  },
+  {
+    "slug": "box-jump",
+    "name": "Box Jump",
+    "aliases": [
+      "Box Jumps"
+    ],
+    "body_region": "lower",
+    "pattern": "jump",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "box"
+    ],
+    "difficulty": "intermediate",
+    "description": "Jumping from the floor onto a sturdy box and landing softly. A plyometric exercise for lower-body power.",
+    "form": [
+      "Stand about a foot away from a stable box.",
+      "Swing your arms back and dip into a quarter squat.",
+      "Jump up explosively and land softly on the box with both feet, knees bent.",
+      "Stand up fully on the box, then step (don't jump) back down."
+    ],
+    "mistakes": [
+      "Box too high so you land in a deep squat",
+      "Jumping back down repeatedly",
+      "Knees caving in on landing"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "calves",
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "plyometric",
+      "range": "mid",
+      "stimulus": "Explosive stretch-shortening concentric jump with a soft landing."
+    }
+  },
+  {
+    "slug": "wall-sit",
+    "name": "Wall Sit",
+    "aliases": [
+      "Wall Squat",
+      "Wall Squat Hold"
+    ],
+    "body_region": "lower",
+    "pattern": "squat",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "wall"
+    ],
+    "difficulty": "beginner",
+    "description": "With your back against a wall, you hold a seated position with your thighs parallel to the floor. A static exercise that burns the quads.",
+    "form": [
+      "Stand with your back against a wall and feet about two feet in front of you.",
+      "Slide down until your thighs are parallel to the floor and knees are at 90 degrees.",
+      "Keep your back flat against the wall and weight in your heels.",
+      "Hold for time."
+    ],
+    "mistakes": [
+      "Hands pushing on the thighs",
+      "Thighs well above parallel",
+      "Knees caving in"
+    ],
+    "muscles": {
+      "primary": [
+        "quads@iso"
+      ],
+      "secondary": [
+        "glutes@iso",
+        "adductors@iso"
+      ],
+      "stabilizer": [
+        "calves",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Pure isometric hold for the quads."
+    }
+  },
+  {
+    "slug": "standing-calf-raise",
+    "name": "Standing Calf Raise",
+    "aliases": [
+      "Calf Raise",
+      "Calf Raises",
+      "Machine Calf Raise"
+    ],
+    "body_region": "lower",
+    "pattern": "ankle extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine",
+      "dumbbell",
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Standing with the balls of your feet on a step or platform, you raise your heels as high as possible. It trains the calves, mostly the gastrocnemius.",
+    "form": [
+      "Stand with the balls of your feet on the edge of a step or calf machine platform, legs straight.",
+      "Lower your heels below the step until you feel a deep calf stretch; pause.",
+      "Rise up onto your toes as high as possible.",
+      "Squeeze at the top, then lower slowly."
+    ],
+    "mistakes": [
+      "Bouncing out of the bottom",
+      "Bending the knees to help",
+      "Short, fast reps"
+    ],
+    "muscles": {
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "tibialis"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Pause in the stretched bottom position and control the eccentric; the Achilles tendon otherwise does much of the work."
+    }
+  },
+  {
+    "slug": "seated-calf-raise",
+    "name": "Seated Calf Raise",
+    "aliases": [
+      "Seated Calf Machine"
+    ],
+    "body_region": "lower",
+    "pattern": "ankle extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A calf raise done seated with a pad over your knees. Bent knees shift the work to the soleus.",
+    "form": [
+      "Sit with the balls of your feet on the platform and the pad snug on your lower thighs.",
+      "Release the safety and lower your heels into a deep stretch.",
+      "Push up onto your toes as high as you can.",
+      "Pause and lower slowly."
+    ],
+    "mistakes": [
+      "Bouncing",
+      "Partial range",
+      "Rolling onto the outside of the foot"
+    ],
+    "muscles": {
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric soleus work through a full range."
+    }
+  },
+  {
+    "slug": "tibialis-raise",
+    "name": "Tibialis Raise",
+    "aliases": [
+      "Tib Raise",
+      "Toe Raise",
+      "Wall Tib Raise"
+    ],
+    "body_region": "lower",
+    "pattern": "ankle flexion",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "wall",
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Leaning your back against a wall with heels out in front, you lift your toes toward your shins. It strengthens the front of the shin, which helps with knee and shin-splint resilience.",
+    "form": [
+      "Lean your back against a wall with your feet about a foot or two in front.",
+      "Keep your legs straight and heels on the floor.",
+      "Lift your toes as high as possible toward your shins.",
+      "Lower slowly without letting your toes slap the floor."
+    ],
+    "mistakes": [
+      "Feet too close to the wall so there's little load",
+      "Bending the knees",
+      "Rushing the reps"
+    ],
+    "muscles": {
+      "primary": [
+        "tibialis"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric ankle dorsiflexion."
+    }
+  },
+  {
+    "slug": "hip-adduction-machine",
+    "name": "Hip Adduction Machine",
+    "aliases": [
+      "Adductor Machine",
+      "Inner Thigh Machine",
+      "Seated Hip Adduction"
+    ],
+    "body_region": "lower",
+    "pattern": "hip adduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "Seated in a machine with pads on your inner knees, you squeeze your legs together. It isolates the adductors (inner thighs).",
+    "form": [
+      "Sit with your back against the pad and set the pads on the insides of your knees.",
+      "Start with legs open as wide as comfortable.",
+      "Squeeze your legs together until the pads meet.",
+      "Let your legs open slowly back to the stretch."
+    ],
+    "mistakes": [
+      "Letting the weight snap the legs open",
+      "Leaning forward",
+      "Using a range you can't control"
+    ],
+    "muscles": {
+      "primary": [
+        "adductors"
+      ],
+      "secondary": [],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric adductor work; control the stretched open position."
+    }
+  },
+  {
+    "slug": "hip-abduction-machine",
+    "name": "Hip Abduction Machine",
+    "aliases": [
+      "Abductor Machine",
+      "Outer Thigh Machine",
+      "Seated Hip Abduction"
+    ],
+    "body_region": "lower",
+    "pattern": "hip abduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "Seated in a machine with pads on the outside of your knees, you push your legs apart. It isolates the side glutes (gluteus medius and minimus).",
+    "form": [
+      "Sit with your back on the pad and the pads on the outsides of your knees.",
+      "Push your knees out as wide as you can.",
+      "Pause briefly at the widest point.",
+      "Return slowly without letting the stack touch."
+    ],
+    "mistakes": [
+      "Swinging the legs",
+      "Short, bouncy reps",
+      "Using way too much weight"
+    ],
+    "muscles": {
+      "primary": [
+        "glute_med"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric and eccentric hip abduction, hardest at the widest point."
+    },
+    "video_names": [
+      "Hip Abduction Machine",
+      "Abduction Machine",
+      "Hip Abduction",
+      "Abductor Machine",
+      "Outer Thigh Machine"
+    ],
+    "video_query": "hip abduction machine how to use"
+  }
+]

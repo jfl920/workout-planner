@@ -1,0 +1,986 @@
+[
+  {
+    "slug": "crunch",
+    "name": "Crunch",
+    "aliases": [
+      "Ab Crunch",
+      "Basic Crunch",
+      "Crunches"
+    ],
+    "body_region": "core",
+    "pattern": "spinal flexion",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your back with knees bent, you curl your shoulders off the floor toward your hips. The classic ab exercise.",
+    "form": [
+      "Lie on your back with knees bent, feet flat, hands lightly behind your head or crossed on your chest.",
+      "Press your lower back gently into the floor.",
+      "Curl your head, shoulders and upper back off the floor by contracting your abs, ribs toward hips.",
+      "Pause, then lower slowly."
+    ],
+    "mistakes": [
+      "Pulling on the neck with your hands",
+      "Sitting all the way up using the hip flexors",
+      "Using momentum"
+    ],
+    "muscles": {
+      "primary": [
+        "abs"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Concentric spinal flexion into the shortened position."
+    }
+  },
+  {
+    "slug": "sit-up",
+    "name": "Sit-Up",
+    "aliases": [
+      "Situp",
+      "Sit Up",
+      "Full Sit-Up"
+    ],
+    "body_region": "core",
+    "pattern": "spinal flexion",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "A full-range version of the crunch where you come all the way up to sitting. It works the abs and hip flexors.",
+    "form": [
+      "Lie on your back with knees bent and feet flat (anchored if needed).",
+      "Cross your arms over your chest or reach them forward.",
+      "Curl your torso up one vertebra at a time until you're sitting upright.",
+      "Lower back down slowly with control."
+    ],
+    "mistakes": [
+      "Yanking on the neck",
+      "Flopping back down",
+      "Arching the back to throw yourself up"
+    ],
+    "muscles": {
+      "primary": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric for abs and hip flexors."
+    }
+  },
+  {
+    "slug": "bicycle-crunch",
+    "name": "Bicycle Crunch",
+    "aliases": [
+      "Bicycle",
+      "Bicycle Kicks",
+      "Bicycles"
+    ],
+    "body_region": "core",
+    "pattern": "rotation",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your back, you alternate bringing each elbow toward the opposite knee in a pedaling motion. It works the abs and obliques.",
+    "form": [
+      "Lie on your back with hands lightly behind your head and legs raised, knees bent at 90 degrees.",
+      "Curl your shoulders off the floor.",
+      "Rotate to bring one elbow toward the opposite knee while extending the other leg.",
+      "Switch sides in a slow, controlled pedaling motion."
+    ],
+    "mistakes": [
+      "Pulling on the neck",
+      "Moving the elbows instead of rotating the ribs",
+      "Going too fast"
+    ],
+    "muscles": {
+      "primary": [
+        "obliques",
+        "abs"
+      ],
+      "secondary": [
+        "hip_flexors"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric and eccentric trunk rotation and flexion."
+    }
+  },
+  {
+    "slug": "reverse-crunch",
+    "name": "Reverse Crunch",
+    "aliases": [
+      "Reverse Crunches"
+    ],
+    "body_region": "core",
+    "pattern": "spinal flexion",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your back with knees bent, you curl your hips off the floor toward your chest. It targets the lower part of the abs.",
+    "form": [
+      "Lie on your back with arms at your sides and knees bent at 90 degrees, thighs vertical.",
+      "Brace your abs.",
+      "Curl your hips off the floor, bringing your knees toward your chest.",
+      "Lower your hips slowly back down."
+    ],
+    "mistakes": [
+      "Swinging the legs for momentum",
+      "Only moving the legs without lifting the hips",
+      "Dropping fast"
+    ],
+    "muscles": {
+      "primary": [
+        "abs"
+      ],
+      "secondary": [
+        "obliques",
+        "hip_flexors"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric posterior pelvic tilt, then a controlled eccentric."
+    }
+  },
+  {
+    "slug": "plank",
+    "name": "Plank",
+    "aliases": [
+      "Forearm Plank",
+      "Front Plank",
+      "Elbow Plank"
+    ],
+    "body_region": "core",
+    "pattern": "anti-extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Holding a straight push-up-like position on your forearms. The fundamental anti-extension core exercise.",
+    "form": [
+      "Place your forearms on the floor with elbows under your shoulders.",
+      "Extend your legs back and rest on your toes.",
+      "Brace your abs and squeeze your glutes to form a straight line from head to heels.",
+      "Hold for time while breathing steadily."
+    ],
+    "mistakes": [
+      "Hips sagging",
+      "Butt piked up high",
+      "Holding your breath",
+      "Looking up and straining the neck"
+    ],
+    "muscles": {
+      "primary": [
+        "abs@iso",
+        "deep_core@iso"
+      ],
+      "secondary": [
+        "obliques@iso",
+        "front_delts@iso"
+      ],
+      "stabilizer": [
+        "glutes",
+        "quads",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Pure isometric hold: the abs resist the spine sagging into extension."
+    }
+  },
+  {
+    "slug": "side-plank",
+    "name": "Side Plank",
+    "aliases": [
+      "Side Bridge",
+      "Lateral Plank"
+    ],
+    "body_region": "core",
+    "pattern": "anti-lateral flexion",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Holding your body in a straight line on one forearm and the side of one foot. It trains the obliques and side glutes.",
+    "form": [
+      "Lie on your side with your elbow under your shoulder and legs stacked.",
+      "Lift your hips so your body forms a straight line from head to feet.",
+      "Keep your hips pushed forward, not sagging or piking.",
+      "Hold for time, then switch sides."
+    ],
+    "mistakes": [
+      "Hips dropping",
+      "Rolling the chest toward the floor",
+      "Elbow not under the shoulder"
+    ],
+    "muscles": {
+      "primary": [
+        "obliques@iso"
+      ],
+      "secondary": [
+        "glute_med@iso",
+        "deep_core@iso"
+      ],
+      "stabilizer": [
+        "abs",
+        "rotator_cuff",
+        "adductors"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Isometric hold resisting side-bending."
+    }
+  },
+  {
+    "slug": "hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "aliases": [
+      "Hanging Knee Raise",
+      "Toes to Bar"
+    ],
+    "body_region": "core",
+    "pattern": "hip flexion",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "pull-up bar"
+    ],
+    "difficulty": "intermediate",
+    "description": "Hanging from a pull-up bar, you raise your legs (straight or bent) up in front of you. A challenging exercise for the abs and hip flexors.",
+    "form": [
+      "Hang from a pull-up bar with an overhand grip and shoulders engaged.",
+      "Brace your core to stop swinging.",
+      "Raise your legs (knees bent for easier, straight for harder), curling your pelvis up at the top.",
+      "Lower slowly without swinging."
+    ],
+    "mistakes": [
+      "Swinging for momentum",
+      "Only lifting the legs without curling the pelvis",
+      "Dropping the legs fast"
+    ],
+    "muscles": {
+      "primary": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "stabilizer": [
+        "forearms",
+        "lats"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric hip flexion and pelvic curl, then a controlled eccentric."
+    }
+  },
+  {
+    "slug": "lying-leg-raise",
+    "name": "Lying Leg Raise",
+    "aliases": [
+      "Leg Raise",
+      "Leg Raises",
+      "Floor Leg Raise"
+    ],
+    "body_region": "core",
+    "pattern": "hip flexion",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your back, you raise your straight legs to vertical and lower them back down. It works the lower abs and hip flexors.",
+    "form": [
+      "Lie flat on your back with legs straight and hands at your sides or under your hips.",
+      "Press your lower back into the floor.",
+      "Raise your legs together until they are vertical.",
+      "Lower slowly, stopping just before your lower back starts to arch."
+    ],
+    "mistakes": [
+      "Lower back arching off the floor",
+      "Dropping the legs quickly",
+      "Bending the knees to cheat"
+    ],
+    "muscles": {
+      "primary": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "full",
+      "stimulus": "Hardest part is the slow eccentric lowering, where the abs resist the lower back arching."
+    }
+  },
+  {
+    "slug": "russian-twist",
+    "name": "Russian Twist",
+    "aliases": [
+      "Seated Twist",
+      "Russian Twists"
+    ],
+    "body_region": "core",
+    "pattern": "rotation",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "medicine ball",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Sitting leaned back with feet up or down, you rotate your torso side to side, often holding a weight. It targets the obliques.",
+    "form": [
+      "Sit with knees bent and lean back to about 45 degrees with a straight back.",
+      "Hold your hands or a weight in front of your chest; lift your feet for more difficulty.",
+      "Rotate your torso to one side, bringing the weight beside your hip.",
+      "Rotate to the other side with control."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Moving only the arms instead of rotating the torso",
+      "Going too fast"
+    ],
+    "muscles": {
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "abs",
+        "hip_flexors@iso"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric and eccentric rotation while the abs and hip flexors hold the lean isometrically."
+    }
+  },
+  {
+    "slug": "mountain-climber",
+    "name": "Mountain Climber",
+    "aliases": [
+      "Mountain Climbers"
+    ],
+    "body_region": "full",
+    "pattern": "conditioning",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "From a high plank, you drive your knees toward your chest one at a time at speed. A core and conditioning exercise.",
+    "form": [
+      "Start in a high plank with hands under your shoulders.",
+      "Brace your core and keep your hips level.",
+      "Drive one knee toward your chest, then switch legs quickly, like running in place.",
+      "Keep your shoulders over your hands throughout."
+    ],
+    "mistakes": [
+      "Hips bouncing up",
+      "Shoulders drifting behind the hands",
+      "Short, shuffling steps"
+    ],
+    "muscles": {
+      "primary": [
+        "abs@iso",
+        "hip_flexors"
+      ],
+      "secondary": [
+        "front_delts@iso",
+        "quads",
+        "obliques@iso"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "serratus",
+        "triceps"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Fast concentric hip flexion while the core and shoulders hold a plank isometrically."
+    }
+  },
+  {
+    "slug": "dead-bug",
+    "name": "Dead Bug",
+    "aliases": [
+      "Deadbug",
+      "Dead Bugs"
+    ],
+    "body_region": "core",
+    "pattern": "anti-extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your back with arms and legs up, you slowly extend opposite arm and leg while keeping your lower back pinned. It teaches core bracing.",
+    "form": [
+      "Lie on your back with arms pointing to the ceiling and knees bent at 90 degrees over your hips.",
+      "Press your lower back firmly into the floor.",
+      "Slowly extend one arm overhead and the opposite leg out straight, just above the floor.",
+      "Return and switch sides without letting your back arch."
+    ],
+    "mistakes": [
+      "Lower back arching off the floor",
+      "Moving too fast",
+      "Holding your breath"
+    ],
+    "muscles": {
+      "primary": [
+        "deep_core@iso",
+        "abs@iso"
+      ],
+      "secondary": [
+        "obliques@iso",
+        "hip_flexors"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Isometric core brace against moving limbs (anti-extension)."
+    }
+  },
+  {
+    "slug": "bird-dog",
+    "name": "Bird Dog",
+    "aliases": [
+      "Quadruped Arm and Leg Raise",
+      "Bird Dogs"
+    ],
+    "body_region": "core",
+    "pattern": "anti-rotation",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "On hands and knees, you extend one arm forward and the opposite leg back while keeping the torso still. It builds back and core stability.",
+    "form": [
+      "Start on all fours with hands under shoulders and knees under hips.",
+      "Brace your core and keep your back flat.",
+      "Reach one arm forward and the opposite leg straight back until both are in line with your body.",
+      "Pause, return, and switch sides."
+    ],
+    "mistakes": [
+      "Hips rotating",
+      "Arching the lower back",
+      "Lifting the leg too high"
+    ],
+    "muscles": {
+      "primary": [
+        "lower_back@iso",
+        "deep_core@iso"
+      ],
+      "secondary": [
+        "glutes",
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "obliques",
+        "glute_med"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Isometric trunk stability while the limbs move."
+    }
+  },
+  {
+    "slug": "ab-wheel-rollout",
+    "name": "Ab Wheel Rollout",
+    "aliases": [
+      "Ab Rollout",
+      "Ab Wheel",
+      "Rollout"
+    ],
+    "body_region": "core",
+    "pattern": "anti-extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "ab wheel"
+    ],
+    "difficulty": "intermediate",
+    "description": "Kneeling with an ab wheel, you roll forward until your body is nearly flat and pull back. One of the hardest anti-extension core exercises.",
+    "form": [
+      "Kneel holding the ab wheel under your shoulders.",
+      "Tuck your pelvis slightly and brace your abs.",
+      "Roll forward slowly, extending your hips and arms, as far as you can without your lower back sagging.",
+      "Pull the wheel back toward your knees using your abs."
+    ],
+    "mistakes": [
+      "Lower back sagging",
+      "Hips staying back so the core doesn't work",
+      "Going further than you can control"
+    ],
+    "muscles": {
+      "primary": [
+        "abs",
+        "deep_core"
+      ],
+      "secondary": [
+        "lats",
+        "obliques"
+      ],
+      "stabilizer": [
+        "triceps",
+        "front_delts",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Eccentric control as the abs lengthen on the rollout, then a concentric pull back."
+    },
+    "video_names": [
+      "Ab Wheel",
+      "Ab Roller",
+      "Ab Wheel Rollout"
+    ]
+  },
+  {
+    "slug": "cable-crunch",
+    "name": "Cable Crunch",
+    "aliases": [
+      "Kneeling Cable Crunch",
+      "Rope Crunch"
+    ],
+    "body_region": "core",
+    "pattern": "spinal flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable",
+      "rope"
+    ],
+    "difficulty": "beginner",
+    "description": "Kneeling below a high cable and holding a rope at your head, you crunch your ribs toward your hips. It lets you add load to ab training.",
+    "form": [
+      "Kneel facing a high pulley, holding a rope beside your head.",
+      "Keep your hips still and slightly back.",
+      "Curl your torso down, bringing your elbows toward your thighs by rounding your spine.",
+      "Return slowly to the upright position."
+    ],
+    "mistakes": [
+      "Hinging at the hips instead of rounding the spine",
+      "Pulling with the arms",
+      "Sitting the hips back toward the heels"
+    ],
+    "muscles": {
+      "primary": [
+        "abs"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Loaded concentric and eccentric spinal flexion."
+    }
+  },
+  {
+    "slug": "pallof-press",
+    "name": "Pallof Press",
+    "aliases": [
+      "Anti-Rotation Press",
+      "Cable Pallof Press",
+      "Band Pallof Press"
+    ],
+    "body_region": "core",
+    "pattern": "anti-rotation",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "cable",
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "Standing side-on to a cable or band, you press the handle straight out from your chest and resist being twisted. A core anti-rotation exercise.",
+    "form": [
+      "Stand side-on to a cable at chest height, holding the handle at your chest with both hands.",
+      "Step away until there's tension and set feet shoulder-width.",
+      "Press the handle straight out in front of you without letting your torso rotate.",
+      "Hold for a second, bring it back to your chest, and repeat; switch sides."
+    ],
+    "mistakes": [
+      "Letting the torso twist toward the cable",
+      "Standing too close with no tension",
+      "Shrugging the shoulders"
+    ],
+    "muscles": {
+      "primary": [
+        "obliques@iso",
+        "deep_core@iso"
+      ],
+      "secondary": [
+        "abs@iso"
+      ],
+      "stabilizer": [
+        "glutes",
+        "front_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Isometric anti-rotation; the lever grows as you press out."
+    }
+  },
+  {
+    "slug": "hollow-body-hold",
+    "name": "Hollow Body Hold",
+    "aliases": [
+      "Hollow Hold",
+      "Hollow Body",
+      "Hollow Rock"
+    ],
+    "body_region": "core",
+    "pattern": "anti-extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "description": "Lying on your back, you lift your shoulders and straight legs off the floor and hold a banana shape. A gymnastics staple for core strength.",
+    "form": [
+      "Lie on your back and press your lower back firmly into the floor.",
+      "Lift your shoulders, arms (overhead) and straight legs a few inches off the floor.",
+      "Keep your lower back glued to the floor; bend the knees or bring arms forward to make it easier.",
+      "Hold for time."
+    ],
+    "mistakes": [
+      "Lower back lifting off the floor",
+      "Legs too high, making it too easy",
+      "Holding your breath"
+    ],
+    "muscles": {
+      "primary": [
+        "abs@iso",
+        "deep_core@iso"
+      ],
+      "secondary": [
+        "hip_flexors@iso",
+        "obliques@iso"
+      ],
+      "stabilizer": [
+        "quads"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "shortened",
+      "stimulus": "Isometric hold of a posterior pelvic tilt against long levers."
+    }
+  },
+  {
+    "slug": "v-up",
+    "name": "V-Up",
+    "aliases": [
+      "V-Ups",
+      "Jackknife Sit-Up",
+      "Jackknife"
+    ],
+    "body_region": "core",
+    "pattern": "spinal flexion",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "description": "Lying flat, you lift your straight legs and torso at the same time to meet in a V shape. An advanced crunch variation.",
+    "form": [
+      "Lie flat on your back with arms overhead and legs straight.",
+      "Brace your abs.",
+      "Simultaneously lift your legs and torso, reaching your hands toward your feet to form a V.",
+      "Lower both back down slowly."
+    ],
+    "mistakes": [
+      "Swinging the arms for momentum",
+      "Bending the knees a lot",
+      "Collapsing on the way down"
+    ],
+    "muscles": {
+      "primary": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "stabilizer": [
+        "quads"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric spinal and hip flexion."
+    }
+  },
+  {
+    "slug": "flutter-kick",
+    "name": "Flutter Kick",
+    "aliases": [
+      "Flutter Kicks",
+      "Scissor Kicks"
+    ],
+    "body_region": "core",
+    "pattern": "anti-extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your back with legs just off the floor, you kick them up and down in small, quick alternating movements. It works the lower abs and hip flexors.",
+    "form": [
+      "Lie on your back with hands under your hips and legs straight.",
+      "Press your lower back down and lift your legs a few inches off the floor.",
+      "Alternate raising and lowering each leg a few inches in a quick, controlled flutter.",
+      "Keep your lower back pressed down the whole time."
+    ],
+    "mistakes": [
+      "Lower back arching",
+      "Big, sloppy kicks",
+      "Holding your breath"
+    ],
+    "muscles": {
+      "primary": [
+        "abs@iso",
+        "hip_flexors"
+      ],
+      "secondary": [
+        "deep_core@iso"
+      ],
+      "stabilizer": [
+        "quads"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Abs hold isometrically while the hip flexors work dynamically."
+    }
+  },
+  {
+    "slug": "cable-woodchopper",
+    "name": "Cable Woodchopper",
+    "aliases": [
+      "Wood Chop",
+      "Woodchopper",
+      "Cable Wood Chop"
+    ],
+    "body_region": "core",
+    "pattern": "rotation",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "Standing side-on to a cable, you pull the handle diagonally across your body from high to low (or low to high), rotating through your torso and hips.",
+    "form": [
+      "Set a cable high, stand side-on and grab the handle with both hands, arms straight.",
+      "Feet shoulder-width, knees soft, core braced.",
+      "Pull the handle diagonally down and across your body to the opposite hip, pivoting your back foot.",
+      "Return slowly along the same path."
+    ],
+    "mistakes": [
+      "Bending the arms and pulling with them",
+      "Twisting only from the lower back",
+      "Using too much weight"
+    ],
+    "muscles": {
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "abs",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "glutes",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric trunk rotation."
+    }
+  },
+  {
+    "slug": "suitcase-carry",
+    "name": "Suitcase Carry",
+    "aliases": [
+      "Single-Arm Farmer's Carry",
+      "Offset Carry",
+      "Suitcase Walk"
+    ],
+    "body_region": "core",
+    "pattern": "carry",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "kettlebell"
+    ],
+    "difficulty": "beginner",
+    "description": "Walking with a heavy weight in one hand, like carrying a suitcase. The core, especially the obliques on the opposite side, works hard to keep you from leaning toward the weight.",
+    "form": [
+      "Pick up a heavy dumbbell or kettlebell in one hand as if deadlifting it.",
+      "Stand tall with shoulders level and your free arm relaxed or out to the side.",
+      "Walk with steady, normal steps, keeping your torso upright.",
+      "Walk the set distance, set the weight down with a flat back, and switch hands."
+    ],
+    "mistakes": [
+      "Leaning toward or away from the weight",
+      "Shrugging the loaded shoulder",
+      "Rushing the steps",
+      "Rounding the back when picking it up"
+    ],
+    "muscles": {
+      "primary": [
+        "obliques@iso",
+        "forearms@iso"
+      ],
+      "secondary": [
+        "glute_med@iso",
+        "abs@iso",
+        "traps@iso",
+        "deep_core@iso"
+      ],
+      "stabilizer": [
+        "quads",
+        "calves",
+        "lats"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Isometric anti-side-bend: the obliques and glute med hold the torso and pelvis level against the one-sided load while the grip holds the weight."
+    }
+  },
+  {
+    "slug": "copenhagen-plank",
+    "name": "Copenhagen Plank",
+    "aliases": [
+      "Copenhagen Side Plank",
+      "Copenhagen Adductor Plank",
+      "Copenhagen Hold"
+    ],
+    "body_region": "core",
+    "pattern": "anti-lateral flexion",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A side plank with the top leg resting on a bench and the bottom leg hanging free. The inner thigh of the top leg holds you up, making it one of the best exercises for adductor strength and groin-injury prevention.",
+    "form": [
+      "Lie on your side next to a bench, propped on your forearm with your elbow under your shoulder.",
+      "Place your top leg on the bench: the inside of the foot or ankle for the full version, the inside of the knee for an easier one.",
+      "Squeeze the top leg down into the bench and lift your hips until your body is in a straight line.",
+      "Let the bottom leg hang, or lift it up to meet the bench for extra difficulty.",
+      "Hold for time, lower under control, and switch sides."
+    ],
+    "mistakes": [
+      "Letting the hips sag or pike",
+      "Starting with the long-lever version too soon",
+      "Rotating the chest toward the floor",
+      "Holding the breath"
+    ],
+    "muscles": {
+      "primary": [
+        "adductors@iso",
+        "obliques@iso"
+      ],
+      "secondary": [
+        "glute_med@iso",
+        "abs@iso"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "rotator_cuff",
+        "hip_flexors"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Isometric hold: the top leg's adductors and the lower-side obliques keep the body lifted in a straight line."
+    }
+  }
+]

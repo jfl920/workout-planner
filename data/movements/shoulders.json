@@ -1,0 +1,1044 @@
+[
+  {
+    "slug": "overhead-press",
+    "name": "Overhead Press",
+    "aliases": [
+      "OHP",
+      "Military Press",
+      "Standing Barbell Press",
+      "Shoulder Press",
+      "Strict Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "Standing with a barbell at your collarbones, you press it straight overhead to lockout. The main barbell lift for shoulder strength, it also demands a strong, braced core.",
+    "form": [
+      "Hold the bar on your front shoulders with hands just outside shoulder width, elbows slightly in front of the bar.",
+      "Stand with feet hip-width apart, squeeze your glutes and brace your abs.",
+      "Press the bar straight up, moving your head back slightly to let it pass your face.",
+      "Lock out with the bar over the middle of your foot and push your head 'through the window'.",
+      "Lower the bar back to your collarbones under control."
+    ],
+    "mistakes": [
+      "Leaning back and turning it into an incline press",
+      "Pressing the bar out in front of you",
+      "Using the legs (that's a push press)"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary": [
+        "side_delts",
+        "upper_chest",
+        "traps"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "glutes",
+        "lower_back",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric press for delts and triceps while the whole trunk braces isometrically."
+    },
+    "video_query": "barbell overhead press how to"
+  },
+  {
+    "slug": "dumbbell-shoulder-press",
+    "name": "Dumbbell Shoulder Press",
+    "aliases": [
+      "Seated Dumbbell Press",
+      "DB Shoulder Press",
+      "Dumbbell Overhead Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "Pressing a pair of dumbbells overhead, usually seated on an upright bench. The back support makes it easy to focus on the shoulders.",
+    "form": [
+      "Sit on an upright bench and bring the dumbbells to shoulder height, palms forward, elbows slightly in front of your body.",
+      "Keep your back against the pad and core braced.",
+      "Press the dumbbells up until your arms are straight, bringing them slightly together.",
+      "Lower until the dumbbells are about ear level or slightly below."
+    ],
+    "mistakes": [
+      "Arching the lower back off the bench",
+      "Flaring elbows straight out to the sides",
+      "Cutting the bottom range short"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary": [
+        "side_delts",
+        "upper_chest"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "traps"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric delt and triceps pressing."
+    }
+  },
+  {
+    "slug": "arnold-press",
+    "name": "Arnold Press",
+    "aliases": [
+      "Arnold Dumbbell Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A dumbbell shoulder press that starts with palms facing you and rotates to palms forward as you press. Named after Arnold Schwarzenegger.",
+    "form": [
+      "Sit tall holding the dumbbells in front of your shoulders, palms facing you, as at the top of a curl.",
+      "Press upward while rotating your palms to face forward.",
+      "Finish with arms straight overhead.",
+      "Reverse the rotation as you lower back to the start."
+    ],
+    "mistakes": [
+      "Rushing the rotation",
+      "Arching the back",
+      "Using weights too heavy to rotate smoothly"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts"
+      ],
+      "secondary": [
+        "side_delts",
+        "triceps",
+        "upper_chest"
+      ],
+      "stabilizer": [
+        "rotator_cuff"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Longer front-delt range than a standard press, concentric and eccentric."
+    }
+  },
+  {
+    "slug": "push-press",
+    "name": "Push Press",
+    "aliases": [
+      "Barbell Push Press"
+    ],
+    "body_region": "full",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "An overhead press that starts with a short knee dip and leg drive. The legs move the bar past the hardest point, so you can handle more weight than a strict press.",
+    "form": [
+      "Hold the bar on your front shoulders as for an overhead press.",
+      "Dip a few inches by bending your knees, keeping your torso vertical.",
+      "Drive explosively through your legs and immediately press the bar overhead.",
+      "Lock out overhead, then lower the bar back to your shoulders, absorbing it with your knees."
+    ],
+    "mistakes": [
+      "Dipping too deep or leaning forward in the dip",
+      "Pressing before the leg drive finishes",
+      "Pushing the bar out in front"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps",
+        "quads"
+      ],
+      "secondary": [
+        "side_delts",
+        "glutes",
+        "traps"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "lower_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "plyometric",
+      "range": "full",
+      "stimulus": "Fast stretch-shortening dip and drive from the legs into a concentric press; heavier eccentric overhead than a strict press."
+    }
+  },
+  {
+    "slug": "machine-shoulder-press",
+    "name": "Machine Shoulder Press",
+    "aliases": [
+      "Shoulder Press Machine",
+      "Seated Machine Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A seated overhead press on a guided machine. Stable and simple, it lets you train the shoulders hard without balancing a weight.",
+    "form": [
+      "Adjust the seat so the handles start at about shoulder height.",
+      "Sit with your back against the pad and grip the handles.",
+      "Press up until your arms are nearly straight.",
+      "Lower slowly to the start without resting the stack."
+    ],
+    "mistakes": [
+      "Seat too low so you start far below the shoulders",
+      "Arching off the pad",
+      "Bouncing at the bottom"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary": [
+        "side_delts"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Stable concentric and eccentric delt pressing."
+    }
+  },
+  {
+    "slug": "landmine-press",
+    "name": "Landmine Press",
+    "aliases": [
+      "Single-Arm Landmine Press",
+      "Angled Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Pressing the end of a barbell anchored in a landmine up and forward. The angled path is easy on the shoulders, making it a good option for people who can't press straight overhead.",
+    "form": [
+      "Stand facing the landmine and hold the end of the bar at your shoulder with one hand.",
+      "Stagger your stance and brace your core.",
+      "Press the bar up and forward until your arm is straight, letting your shoulder blade move with it.",
+      "Lower under control back to your shoulder."
+    ],
+    "mistakes": [
+      "Leaning back",
+      "Rotating the torso to push the weight",
+      "Shrugging at the top"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "upper_chest"
+      ],
+      "secondary": [
+        "triceps",
+        "serratus"
+      ],
+      "stabilizer": [
+        "obliques",
+        "abs",
+        "glutes"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric pressing; the core resists rotation isometrically."
+    }
+  },
+  {
+    "slug": "lateral-raise",
+    "name": "Lateral Raise",
+    "aliases": [
+      "Side Raise",
+      "Dumbbell Lateral Raise",
+      "Side Lateral Raise",
+      "Lat Raise"
+    ],
+    "body_region": "upper",
+    "pattern": "shoulder abduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Raising dumbbells out to your sides to shoulder height. The go-to exercise for building the side delts and wider-looking shoulders.",
+    "form": [
+      "Stand holding light dumbbells at your sides, slight bend in the elbows.",
+      "Lean forward very slightly and keep your shoulders down.",
+      "Raise the dumbbells out to the sides, leading with the elbows, until your arms are about parallel to the floor.",
+      "Lower slowly without letting the dumbbells rest at your sides."
+    ],
+    "mistakes": [
+      "Swinging the body to heave the weight",
+      "Shrugging so the traps take over",
+      "Going too heavy and raising with bent arms"
+    ],
+    "muscles": {
+      "primary": [
+        "side_delts"
+      ],
+      "secondary": [
+        "front_delts",
+        "traps"
+      ],
+      "stabilizer": [
+        "rotator_cuff"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Dumbbells load the side delt most near the top, so pause briefly there and control the eccentric."
+    }
+  },
+  {
+    "slug": "cable-lateral-raise",
+    "name": "Single-Arm Cable Lateral Raise",
+    "aliases": [
+      "Cable Lateral Raise",
+      "Single-Arm Band Lateral Raise",
+      "Band Lateral Raise",
+      "Cable Side Raise"
+    ],
+    "body_region": "upper",
+    "pattern": "shoulder abduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable",
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "A lateral raise one arm at a time using a low cable pulley or a resistance band anchored under the foot. The cable or band keeps the side delt loaded at the bottom where dumbbells go slack.",
+    "form": [
+      "Set a handle on the lowest pulley (or stand on one end of a band) and stand side-on, holding it with the far hand in front of your body.",
+      "Hold the machine with your free hand for support.",
+      "Raise your arm out to the side until it is about parallel to the floor.",
+      "Lower slowly across your body to the start."
+    ],
+    "mistakes": [
+      "Leaning away and using momentum",
+      "Shrugging",
+      "Bending the elbow more as you lift"
+    ],
+    "muscles": {
+      "primary": [
+        "side_delts"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": [
+        "obliques"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Constant tension including the stretched bottom position."
+    }
+  },
+  {
+    "slug": "front-raise",
+    "name": "Front Raise",
+    "aliases": [
+      "Dumbbell Front Raise",
+      "Plate Front Raise"
+    ],
+    "body_region": "upper",
+    "pattern": "shoulder flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Raising a dumbbell, plate or cable handle straight in front of you to shoulder height. It isolates the front delts.",
+    "form": [
+      "Stand holding dumbbells in front of your thighs, palms facing your body.",
+      "Brace your core and keep a slight bend in the elbows.",
+      "Raise the weights in front of you to shoulder height.",
+      "Lower slowly to the start."
+    ],
+    "mistakes": [
+      "Swinging with the hips",
+      "Raising far above shoulder height",
+      "Leaning back"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts"
+      ],
+      "secondary": [
+        "upper_chest",
+        "side_delts"
+      ],
+      "stabilizer": [
+        "abs",
+        "lower_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric and eccentric front-delt isolation, hardest at the top."
+    }
+  },
+  {
+    "slug": "rear-delt-fly",
+    "name": "Rear Delt Fly",
+    "aliases": [
+      "Bent-Over Reverse Fly",
+      "Reverse Fly",
+      "Rear Delt Raise",
+      "Bent-Over Lateral Raise"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal abduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Bent over at the hips, you raise light dumbbells out to the sides. It isolates the rear delts and upper back.",
+    "form": [
+      "Hinge forward until your torso is nearly parallel to the floor, dumbbells hanging under your chest.",
+      "Keep a slight bend in the elbows and a flat back.",
+      "Raise the dumbbells out to the sides in a wide arc until your arms are level with your torso.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Squeezing the shoulder blades so hard the upper back takes over",
+      "Using momentum from the torso",
+      "Going too heavy"
+    ],
+    "muscles": {
+      "primary": [
+        "rear_delts"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "stabilizer": [
+        "lower_back",
+        "hamstrings"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric and eccentric rear-delt work, hardest at the top."
+    }
+  },
+  {
+    "slug": "reverse-pec-deck",
+    "name": "Reverse Pec Deck",
+    "aliases": [
+      "Reverse Machine Fly",
+      "Rear Delt Machine",
+      "Reverse Pec Deck Fly"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal abduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "Sitting facing the pec deck machine, you push the handles back and apart. A stable way to isolate the rear delts.",
+    "form": [
+      "Sit facing the pad with the handles set to the back position at shoulder height.",
+      "Grab the handles with arms straight in front of you.",
+      "Sweep your arms out and back until they are in line with your body.",
+      "Return slowly to the front."
+    ],
+    "mistakes": [
+      "Pulling the shoulder blades together too hard",
+      "Bending the elbows",
+      "Moving the chest off the pad"
+    ],
+    "muscles": {
+      "primary": [
+        "rear_delts"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Constant tension on the rear delts through the full arc."
+    }
+  },
+  {
+    "slug": "upright-row",
+    "name": "Upright Row",
+    "aliases": [
+      "Barbell Upright Row",
+      "Dumbbell Upright Row",
+      "Cable Upright Row"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "dumbbell",
+      "cable"
+    ],
+    "difficulty": "intermediate",
+    "description": "Pulling a barbell, dumbbells or cable straight up along your body to about chest height with the elbows leading. It trains the side delts and traps.",
+    "form": [
+      "Hold the weight in front of your thighs with a grip at or slightly wider than shoulder width.",
+      "Stand tall with core braced.",
+      "Pull the weight up close to your body, leading with your elbows, until your elbows reach shoulder height.",
+      "Lower slowly to the start."
+    ],
+    "mistakes": [
+      "Grip too narrow, which can pinch the shoulder",
+      "Pulling the elbows above shoulder height",
+      "Swinging the weight up"
+    ],
+    "muscles": {
+      "primary": [
+        "side_delts",
+        "traps"
+      ],
+      "secondary": [
+        "front_delts",
+        "biceps",
+        "upper_back"
+      ],
+      "stabilizer": [
+        "forearms",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric and eccentric side delt and upper trap work."
+    }
+  },
+  {
+    "slug": "shrug",
+    "name": "Shrug",
+    "aliases": [
+      "Barbell Shrug",
+      "Dumbbell Shrug",
+      "Shoulder Shrug"
+    ],
+    "body_region": "upper",
+    "pattern": "scapular elevation",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Holding heavy weights at your sides or in front of you, you raise your shoulders toward your ears. It directly trains the upper traps.",
+    "form": [
+      "Stand tall holding dumbbells at your sides or a barbell in front of your thighs.",
+      "Keep your arms straight.",
+      "Shrug your shoulders straight up toward your ears as high as you can.",
+      "Pause, then lower slowly to a full stretch."
+    ],
+    "mistakes": [
+      "Rolling the shoulders in circles",
+      "Bending the elbows",
+      "Tiny partial reps"
+    ],
+    "muscles": {
+      "primary": [
+        "traps"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "stabilizer": [
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric elevation with a pause at the top, then a controlled eccentric to full stretch."
+    }
+  },
+  {
+    "slug": "pike-push-up",
+    "name": "Pike Push-Up",
+    "aliases": [
+      "Pike Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "description": "A push-up with the hips raised high so your body forms an upside-down V. Lowering the head toward the floor makes it a bodyweight shoulder press.",
+    "form": [
+      "Start in a push-up position and walk your feet in, lifting your hips until your body forms an inverted V.",
+      "Place your hands shoulder-width apart.",
+      "Bend your elbows to lower the top of your head toward the floor just in front of your hands.",
+      "Press back up to straight arms."
+    ],
+    "mistakes": [
+      "Letting the hips drop so it becomes a regular push-up",
+      "Elbows flaring straight out",
+      "Looking forward instead of down"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary": [
+        "side_delts",
+        "upper_chest"
+      ],
+      "stabilizer": [
+        "serratus",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric bodyweight overhead pressing."
+    }
+  },
+  {
+    "slug": "handstand-push-up",
+    "name": "Handstand Push-Up",
+    "aliases": [
+      "HSPU",
+      "Wall Handstand Push-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "wall"
+    ],
+    "difficulty": "advanced",
+    "description": "In a handstand against a wall, you lower your head to the floor and press back up. An advanced bodyweight overhead press.",
+    "form": [
+      "Kick up into a handstand with your heels against a wall, hands shoulder-width apart.",
+      "Brace your core and squeeze your legs together.",
+      "Lower slowly until your head lightly touches the floor (or a pad).",
+      "Press back up to straight arms."
+    ],
+    "mistakes": [
+      "Dropping onto the head",
+      "Arching the lower back excessively",
+      "Hands too wide"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary": [
+        "side_delts",
+        "traps",
+        "upper_chest"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "serratus",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Heavy concentric and eccentric overhead pressing at full bodyweight."
+    },
+    "video_exclude": [
+      "wall facing",
+      "wall-facing",
+      "deficit",
+      "kipping"
+    ],
+    "video_query": "strict handstand push-up crossfit"
+  },
+  {
+    "slug": "cable-external-rotation",
+    "name": "Cable External Rotation",
+    "aliases": [
+      "External Rotation",
+      "Rotator Cuff External Rotation",
+      "Band External Rotation"
+    ],
+    "body_region": "upper",
+    "pattern": "shoulder rotation",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable",
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "With your elbow pinned at your side, you rotate a cable or band handle outward. A light accessory move for the rotator cuff and shoulder health.",
+    "form": [
+      "Set a cable or band at elbow height and stand side-on with the handle in your far hand.",
+      "Pin your elbow to your side at 90 degrees (a rolled towel helps).",
+      "Rotate your forearm outward, away from your stomach, keeping the elbow still.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Letting the elbow drift away from the body",
+      "Using too much weight",
+      "Twisting the torso"
+    ],
+    "muscles": {
+      "primary": [
+        "rotator_cuff"
+      ],
+      "secondary": [
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Light concentric and eccentric work for the external rotators."
+    }
+  },
+  {
+    "slug": "z-press",
+    "name": "Z Press",
+    "aliases": [
+      "Z-Press",
+      "Seated Floor Press",
+      "Barbell Z Press",
+      "Dumbbell Z Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "A strict overhead press done sitting on the floor with the legs straight out in front. With no legs or backrest to help, any lack of core strength or shoulder and upper-back mobility shows up as leaning back, so it builds a cleaner, stricter press.",
+    "form": [
+      "Sit on the floor with your legs straight and about hip-width apart, a barbell racked in a rack at shoulder height or dumbbells at your shoulders.",
+      "Sit tall with your ribs down and brace your core; don't lean back against anything.",
+      "Press the weight straight up, moving your head back slightly so the bar passes your face, then bring your head forward under it at lockout.",
+      "Finish with arms straight and the weight over the middle of your hips.",
+      "Lower under control to your upper chest or shoulders."
+    ],
+    "mistakes": [
+      "Leaning back to get the weight up",
+      "Rounding the lower back and slumping",
+      "Bending the knees to get comfortable",
+      "Going too heavy and losing the upright position"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary": [
+        "side_delts",
+        "upper_chest",
+        "traps",
+        "serratus"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "lower_back",
+        "hip_flexors"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric press and eccentric lowering for the delts and triceps; the core and hip flexors hold the seated position isometrically, since nothing else supports the torso."
+    },
+    "video_names": [
+      "Z Press",
+      "Z-Press"
+    ]
+  },
+  {
+    "slug": "bottoms-up-kettlebell-press",
+    "name": "Bottoms-Up Kettlebell Press",
+    "aliases": [
+      "Bottoms-Up Press",
+      "BU Kettlebell Press",
+      "Bottoms Up KB Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "kettlebell"
+    ],
+    "difficulty": "intermediate",
+    "description": "A single-arm overhead press holding a kettlebell upside down by the handle, bell on top. Keeping the bell balanced forces a hard grip and a centred wrist and shoulder, which trains the rotator cuff and shoulder stability as much as strength.",
+    "form": [
+      "Hold a light kettlebell by the handle with the bell pointing up, forearm vertical and elbow under the wrist.",
+      "Squeeze the handle hard and brace your core and glutes.",
+      "Press straight up slowly, keeping the bell balanced and your forearm vertical.",
+      "Lock out with the arm next to your ear, then lower under control to the start.",
+      "Finish your reps, then switch arms."
+    ],
+    "mistakes": [
+      "Using a bell that's too heavy to keep upright",
+      "Letting the elbow flare out wide",
+      "Leaning away from the working arm",
+      "Loose grip, so the bell tips over"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "rotator_cuff@iso"
+      ],
+      "secondary": [
+        "triceps",
+        "side_delts",
+        "serratus",
+        "forearms@iso"
+      ],
+      "stabilizer": [
+        "obliques",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "The delts and triceps press and lower; the rotator cuff and grip work isometrically the whole time to keep the bell balanced."
+    }
+  },
+  {
+    "slug": "waiters-carry",
+    "name": "Waiter's Carry",
+    "aliases": [
+      "Overhead Carry",
+      "Single-Arm Overhead Carry",
+      "Waiter Walk"
+    ],
+    "body_region": "upper",
+    "pattern": "carry",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "kettlebell",
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "Walking while holding one weight locked out overhead. It trains shoulder stability and overhead posture, with the core resisting the uneven load.",
+    "form": [
+      "Press a kettlebell or dumbbell overhead with one arm and lock out the elbow, biceps next to your ear.",
+      "Keep your ribs down and your free arm out to the side or on your hip.",
+      "Walk slowly with short, controlled steps, keeping the weight stacked over your shoulder.",
+      "Walk the set distance, lower the weight carefully, and switch arms."
+    ],
+    "mistakes": [
+      "Leaning to the side or arching the back",
+      "Letting the arm drift forward",
+      "Bending the elbow",
+      "Shrugging the shoulder up to the ear"
+    ],
+    "muscles": {
+      "primary": [
+        "side_delts@iso",
+        "rotator_cuff@iso"
+      ],
+      "secondary": [
+        "front_delts@iso",
+        "traps@iso",
+        "serratus@iso",
+        "triceps@iso"
+      ],
+      "stabilizer": [
+        "obliques",
+        "abs",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Pure isometric hold: the shoulder muscles keep the weight locked overhead while the core resists side-bending under the one-sided load."
+    }
+  },
+  {
+    "slug": "band-pull-apart",
+    "name": "Band Pull-Apart",
+    "aliases": [
+      "Pull-Apart",
+      "Banded Pull-Apart",
+      "Resistance Band Pull Apart"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal abduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "Pulling a resistance band apart in front of the chest until it touches. A common warm-up and posture exercise for the rear delts and upper back.",
+    "form": [
+      "Stand tall holding a band at shoulder height with straight arms, hands about shoulder-width apart.",
+      "Keep your ribs down and shoulders away from your ears.",
+      "Pull the band apart by moving your arms out to the sides until it touches your chest, squeezing your shoulder blades together.",
+      "Pause, then return slowly to the start."
+    ],
+    "mistakes": [
+      "Shrugging",
+      "Bending the elbows to make it easier",
+      "Arching the lower back",
+      "Letting the band snap back"
+    ],
+    "muscles": {
+      "primary": [
+        "rear_delts",
+        "upper_back"
+      ],
+      "secondary": [
+        "traps",
+        "rotator_cuff"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric pull and eccentric return; band tension rises as it stretches, so the effort peaks with the shoulder blades squeezed together."
+    }
+  },
+  {
+    "slug": "prone-y-t-w-raise",
+    "name": "Prone Y-T-W Raise",
+    "aliases": [
+      "Y-T-W",
+      "YTW",
+      "YTWs",
+      "Y T W Raise"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal abduction",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "bench",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying face down and lifting the arms into Y, T and W shapes. It trains the lower and middle traps, rear delts and rotator cuff for shoulder health and posture.",
+    "form": [
+      "Lie face down on the floor or an incline bench, arms hanging or resting overhead, thumbs up.",
+      "Y: raise straight arms overhead at a 45-degree angle, then lower.",
+      "T: raise straight arms straight out to the sides, then lower.",
+      "W: bend your elbows, pull them down toward your ribs and squeeze your shoulder blades back and down, then lower.",
+      "Hold each top position for a second; use no weight or very light dumbbells."
+    ],
+    "mistakes": [
+      "Lifting the chest by arching the lower back",
+      "Shrugging toward the ears",
+      "Swinging the arms instead of lifting slowly",
+      "Going too heavy"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "traps",
+        "rear_delts"
+      ],
+      "secondary": [
+        "rotator_cuff",
+        "side_delts"
+      ],
+      "stabilizer": [
+        "lower_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric lifts and eccentric lowering with short isometric holds at the top, where the shoulder blades are squeezed and tension is highest."
+    },
+    "video_names": [
+      "YTW",
+      "Y T W",
+      "Y-T-W",
+      "YTWs",
+      "Y T W Raise"
+    ]
+  }
+]

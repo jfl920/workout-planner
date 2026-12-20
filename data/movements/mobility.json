@@ -1,0 +1,571 @@
+[
+  {
+    "slug": "quadruped-t-spine-rotation",
+    "name": "Quadruped Heel-Sit T-Spine Rotation",
+    "aliases": [
+      "Heel Sit T-Spine Rotation",
+      "Rock-Back T-Spine Rotation",
+      "Quadruped Thoracic Rotation",
+      "Kneeling T-Spine Rotation"
+    ],
+    "body_region": "upper",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "A thoracic spine rotation done on all fours with the hips sat back toward the heels. Sitting back locks the lower back, so the rotation has to come from the mid-back, where most people are stiff.",
+    "form": [
+      "Start on all fours, then sit your hips back toward your heels with your chest low.",
+      "Place one hand behind your head or on your lower back, elbow out.",
+      "Rotate that elbow down toward the opposite arm, then open it up toward the ceiling as far as you can, following it with your eyes.",
+      "Keep your hips back on your heels the whole time; breathe out as you rotate open.",
+      "Finish your reps, then switch sides."
+    ],
+    "mistakes": [
+      "Letting the hips shift forward off the heels",
+      "Twisting from the lower back",
+      "Moving fast instead of controlled",
+      "Shrugging the support shoulder"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "obliques"
+      ],
+      "secondary": [
+        "chest@str",
+        "lats@str"
+      ],
+      "stabilizer": [
+        "serratus",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Active mobility: the upper-back muscles and obliques rotate the mid-back concentrically and eccentrically to end range, stretching the chest and lats on the opening side."
+    },
+    "video_names": [
+      "Quadruped Thoracic Rotation",
+      "Quadruped T-Spine Rotation",
+      "Quadruped T Spine Rotation",
+      "Lumbar Locked Rotation",
+      "Lumbar Locked Thoracic Rotation",
+      "Child's Pose Thoracic Rotation",
+      "Heel Sit Thoracic Rotation",
+      "Rock Back Thoracic Rotation",
+      "Thoracic Rotation Quadruped",
+      "Quadruped Rotation"
+    ],
+    "video_query": [
+      "quadruped thoracic rotation",
+      "lumbar locked thoracic rotation",
+      "heel sit thoracic rotation",
+      "quadruped t-spine rotation mobility"
+    ]
+  },
+  {
+    "slug": "spiderman-lunge-with-rotation",
+    "name": "Spiderman Lunge with Dumbbell Rotation",
+    "aliases": [
+      "Spiderman Lunge with Rotation",
+      "Spiderman Lunge and Reach",
+      "DB Spiderman Rotation",
+      "Spiderman Lunge with T-Spine Rotation"
+    ],
+    "body_region": "full",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "A deep lunge from a push-up position with the foot outside the hand, followed by rotating the torso and lifting a light dumbbell toward the ceiling. It opens the hips and groin and rotates the thoracic spine in one move; a popular loaded warm-up.",
+    "form": [
+      "Start in a push-up position holding a light dumbbell in one hand.",
+      "Step the foot on the opposite side of the dumbbell up outside that hand into a deep lunge, back leg straight.",
+      "Sink your hips, then rotate your chest toward the front leg and lift the dumbbell straight up toward the ceiling, eyes on the weight.",
+      "Lower the dumbbell back to the floor under control and step back to the push-up position.",
+      "Finish your reps, then switch sides."
+    ],
+    "mistakes": [
+      "Letting the back knee and hips sag to the floor",
+      "Bending the arm holding the weight",
+      "Rotating from the lower back instead of the chest",
+      "Using a weight too heavy to control overhead"
+    ],
+    "muscles": {
+      "primary": [
+        "hip_flexors@str",
+        "adductors@str",
+        "upper_back"
+      ],
+      "secondary": [
+        "glutes@str",
+        "obliques",
+        "chest@str"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "serratus",
+        "quads",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Stretch for the back-leg hip flexors and front-leg groin and glute, plus active thoracic rotation; the shoulder stabilizes the dumbbell isometrically at the top."
+    },
+    "video_names": [
+      "Spiderman Lunge with Rotation",
+      "Spiderman Lunge Rotation",
+      "Spiderman Lunge with Reach",
+      "Spiderman Rotation",
+      "Spiderman Lunge with Dumbbell Rotation",
+      "Spiderman Lunge Twist",
+      "Spiderman with Rotation"
+    ]
+  },
+  {
+    "slug": "worlds-greatest-stretch",
+    "name": "World's Greatest Stretch",
+    "aliases": [
+      "WGS",
+      "Greatest Stretch",
+      "Lunge with Elbow to Instep and Rotation"
+    ],
+    "body_region": "full",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "A multi-part warm-up stretch: a deep lunge, elbow to instep, a thoracic rotation, then straightening the front leg. It covers the hip flexors, groin, hamstrings and mid-back in one move.",
+    "form": [
+      "From a push-up position, step one foot up outside the same-side hand into a deep lunge.",
+      "Drop the inside elbow toward the instep of the front foot and hold briefly.",
+      "Rotate the same arm up toward the ceiling, following it with your eyes, then bring the hand back down.",
+      "Shift your hips back and straighten the front leg to stretch the hamstring.",
+      "Return to the push-up position and repeat on the other side."
+    ],
+    "mistakes": [
+      "Letting the back knee rest on the floor",
+      "Rushing through the positions",
+      "Rotating only the arm, not the chest",
+      "Rounding the back in the hamstring stretch"
+    ],
+    "muscles": {
+      "primary": [
+        "hip_flexors@str",
+        "hamstrings@str"
+      ],
+      "secondary": [
+        "adductors@str",
+        "glutes@str",
+        "upper_back",
+        "obliques"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "quads",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A series of dynamic stretches for the hips and hamstrings plus active thoracic rotation."
+    },
+    "video_names": [
+      "World's Greatest Stretch",
+      "Worlds Greatest Stretch",
+      "Greatest Stretch",
+      "WGS"
+    ]
+  },
+  {
+    "slug": "hip-90-90-switch",
+    "name": "90/90 Hip Switch",
+    "aliases": [
+      "90-90 Hip Switch",
+      "90/90 Hip Rotation",
+      "Hip Windshield Wipers",
+      "90/90 Transitions"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Sitting with both knees bent at 90 degrees, one leg in front and one to the side, then rotating both knees over to the other side. It trains hip internal and external rotation, which tight hips usually lack.",
+    "form": [
+      "Sit on the floor with your front leg bent 90 degrees in front of you and your back leg bent 90 degrees out to the side.",
+      "Sit tall; put your hands behind you for support if needed.",
+      "Lift both knees and rotate them over to the other side, so the legs swap positions.",
+      "Sit tall in the new position, optionally lean your chest over the front shin, then switch back.",
+      "Progress by doing it with no hands."
+    ],
+    "mistakes": [
+      "Slumping and rounding the back",
+      "Swinging the legs over with momentum",
+      "Forcing painful range",
+      "Leaning far back to make it easier"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes@str",
+        "glute_med"
+      ],
+      "secondary": [
+        "hip_flexors",
+        "adductors@str"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "full",
+      "stimulus": "Active hip rotation: the glute med and deep rotators move each hip into internal and external rotation while the glutes and groin are stretched at end range."
+    },
+    "video_names": [
+      "90/90 Hip Switch",
+      "90 90 Hip Switch",
+      "90/90 Switch",
+      "90/90 Hip",
+      "90 90 Hip",
+      "Hip Switch",
+      "90/90 Transition"
+    ]
+  },
+  {
+    "slug": "open-book-stretch",
+    "name": "Open Book Stretch",
+    "aliases": [
+      "Open Book",
+      "Open Books",
+      "Side-Lying T-Spine Rotation",
+      "Side-Lying Thoracic Rotation"
+    ],
+    "body_region": "upper",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your side with knees bent and arms together, then opening the top arm across like a book cover. A gentle thoracic rotation and chest stretch.",
+    "form": [
+      "Lie on your side with your hips and knees bent to 90 degrees, arms straight out in front, palms together.",
+      "Keep your knees stacked and resting on the floor (or on a foam roller).",
+      "Open your top arm up and over to the other side, rotating your chest, and follow your hand with your eyes.",
+      "Breathe out and relax into the end position, then bring the arm back.",
+      "Finish your reps, then switch sides."
+    ],
+    "mistakes": [
+      "Letting the top knee lift off",
+      "Twisting from the lower back",
+      "Forcing the arm to the floor",
+      "Holding your breath"
+    ],
+    "muscles": {
+      "primary": [
+        "chest@str",
+        "upper_back"
+      ],
+      "secondary": [
+        "obliques",
+        "front_delts@str"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Active thoracic rotation driven by the upper back and obliques, with a stretch across the chest and front of the shoulder."
+    },
+    "video_names": [
+      "Open Book",
+      "Open Books",
+      "Open Book Stretch",
+      "Side Lying Thoracic Rotation"
+    ]
+  },
+  {
+    "slug": "cat-cow",
+    "name": "Cat-Cow",
+    "aliases": [
+      "Cat Cow",
+      "Cat-Camel",
+      "Cat Camel",
+      "Cat-Cow Stretch"
+    ],
+    "body_region": "core",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "On all fours, slowly alternating between rounding the spine up (cat) and letting it arch down (cow). A gentle warm-up for the whole spine.",
+    "form": [
+      "Start on all fours, hands under shoulders and knees under hips.",
+      "Cat: breathe out and round your back up toward the ceiling, tucking your tailbone and chin.",
+      "Cow: breathe in and let your belly drop, lifting your chest and tailbone and looking slightly up.",
+      "Move slowly and smoothly between the two, one vertebra at a time."
+    ],
+    "mistakes": [
+      "Moving only the neck",
+      "Rushing through the reps",
+      "Bending the elbows",
+      "Forcing the arch into pain"
+    ],
+    "muscles": {
+      "primary": [
+        "lower_back",
+        "abs"
+      ],
+      "secondary": [
+        "upper_back",
+        "deep_core"
+      ],
+      "stabilizer": [
+        "serratus",
+        "front_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "full",
+      "stimulus": "Active spinal flexion and extension: the abs and back muscles take turns contracting and lengthening through the full range, with no load."
+    }
+  },
+  {
+    "slug": "half-kneeling-hip-flexor-stretch",
+    "name": "Half-Kneeling Hip Flexor Stretch",
+    "aliases": [
+      "Kneeling Hip Flexor Stretch",
+      "Hip Flexor Lunge Stretch",
+      "Half-Kneeling Psoas Stretch"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "A stretch for the front of the hip done kneeling on one knee. Squeezing the glute on the kneeling side tilts the pelvis back and gives a much stronger stretch than just leaning forward.",
+    "form": [
+      "Kneel on one knee with the other foot flat in front, both knees bent about 90 degrees; pad the knee if needed.",
+      "Tuck your pelvis under and squeeze the glute of the kneeling leg.",
+      "Shift your hips slightly forward until you feel a stretch at the front of the kneeling-side hip.",
+      "Reach the same-side arm overhead for more stretch; hold 30–60 seconds, breathing slowly.",
+      "Switch sides."
+    ],
+    "mistakes": [
+      "Arching the lower back instead of tucking the pelvis",
+      "Lunging far forward instead of squeezing the glute",
+      "Letting the front knee cave in",
+      "Bouncing"
+    ],
+    "muscles": {
+      "primary": [
+        "hip_flexors@str"
+      ],
+      "secondary": [
+        "quads@str"
+      ],
+      "stabilizer": [
+        "glutes@iso",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Static stretch of the hip flexors and front of the thigh; the glute contracts isometrically to tilt the pelvis back, which deepens the stretch and relaxes the hip flexors."
+    }
+  },
+  {
+    "slug": "wall-angel",
+    "name": "Wall Angel",
+    "aliases": [
+      "Wall Angels",
+      "Wall Slide",
+      "Wall Snow Angel"
+    ],
+    "body_region": "upper",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "wall"
+    ],
+    "difficulty": "beginner",
+    "description": "Standing with your back against a wall and sliding the arms up and down it like a snow angel. It trains overhead shoulder mobility and the lower traps, and shows quickly if your chest or lats are tight.",
+    "form": [
+      "Stand with your back against a wall, feet a few inches out, knees soft.",
+      "Press your lower back, upper back and head lightly into the wall.",
+      "Place your arms against the wall in a goalpost shape, elbows and backs of hands touching it if you can.",
+      "Slide your arms up overhead as far as you can while keeping contact, then pull them back down, squeezing your shoulder blades down."
+    ],
+    "mistakes": [
+      "Arching the lower back off the wall",
+      "Letting the wrists or elbows come off the wall",
+      "Shrugging as the arms go up",
+      "Forcing range you don't have"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "traps"
+      ],
+      "secondary": [
+        "rear_delts",
+        "rotator_cuff",
+        "chest@str",
+        "lats@str"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "full",
+      "stimulus": "Active shoulder mobility: the lower and middle traps and rotator cuff move the arms and shoulder blades while the chest and lats lengthen overhead."
+    }
+  },
+  {
+    "slug": "adductor-rock-back",
+    "name": "Adductor Rock-Back",
+    "aliases": [
+      "Adductor Rockback",
+      "Quadruped Adductor Rock",
+      "Kneeling Adductor Mobilization"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "On all fours with one leg straight out to the side, rocking the hips back toward the heel. A dynamic groin stretch often used before squats and lateral work.",
+    "form": [
+      "Start on all fours, then straighten one leg out to the side with the foot flat and toes pointing forward.",
+      "Keep your back flat and your core braced.",
+      "Rock your hips back toward the heel of the bent leg until you feel a stretch along the inner thigh of the straight leg.",
+      "Pause briefly, rock forward to the start, and repeat; then switch sides."
+    ],
+    "mistakes": [
+      "Rounding the lower back as you rock back",
+      "Turning the straight leg's toes up or out",
+      "Bouncing into the stretch",
+      "Shifting the hips sideways instead of straight back"
+    ],
+    "muscles": {
+      "primary": [
+        "adductors@str"
+      ],
+      "secondary": [
+        "hamstrings@str",
+        "glutes@str"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Dynamic stretch: repeated rocking takes the adductors and inner hamstrings to end range with the spine held neutral."
+    },
+    "video_names": [
+      "Adductor Rock Back",
+      "Adductor Rockback",
+      "Adductor Rock",
+      "Quadruped Adductor",
+      "Adductor Rocking"
+    ]
+  },
+  {
+    "slug": "knee-to-wall-ankle-mobilization",
+    "name": "Knee-to-Wall Ankle Mobilization",
+    "aliases": [
+      "Knee to Wall",
+      "Knee-to-Wall Stretch",
+      "Ankle Dorsiflexion Drill",
+      "Wall Ankle Mobilization"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "wall"
+    ],
+    "difficulty": "beginner",
+    "description": "Driving the knee forward over the toes toward a wall with the heel down. It improves ankle dorsiflexion, which limits squat depth and knee-over-toe positions.",
+    "form": [
+      "Face a wall in a split stance with the front toes a few inches from the wall.",
+      "Keeping the front heel flat, drive the knee forward over the middle toes to touch the wall.",
+      "Return and repeat; move the foot back slightly once the knee touches easily.",
+      "Measure the toe-to-wall distance you can reach on each side to track progress."
+    ],
+    "mistakes": [
+      "Letting the heel lift",
+      "Letting the knee cave inward",
+      "Collapsing the arch of the foot",
+      "Bouncing instead of controlled reps"
+    ],
+    "muscles": {
+      "primary": [
+        "calves@str"
+      ],
+      "secondary": [
+        "tibialis"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "quads"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Dynamic stretch of the calf and Achilles at end-range dorsiflexion; the tibialis helps pull the shin forward concentrically."
+    },
+    "video_names": [
+      "Knee to Wall",
+      "Knee-to-Wall",
+      "Knee to Wall Ankle",
+      "Knee to Wall Test",
+      "Knee to Wall Stretch"
+    ]
+  }
+]

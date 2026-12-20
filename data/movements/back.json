@@ -1,0 +1,1077 @@
+[
+  {
+    "slug": "deadlift",
+    "name": "Deadlift",
+    "aliases": [
+      "Conventional Deadlift",
+      "Barbell Deadlift",
+      "DL"
+    ],
+    "body_region": "full",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "Lifting a loaded barbell from the floor to standing by hinging at the hips and pushing through the legs. It trains the entire back of the body and is one of the three powerlifts.",
+    "form": [
+      "Stand with feet hip-width apart, bar over the middle of your foot.",
+      "Hinge down and grip the bar just outside your legs; bend your knees until your shins touch the bar.",
+      "Pull your chest up and your lats tight ('squeeze oranges in your armpits'), back flat.",
+      "Push the floor away, keeping the bar against your legs, until hips and knees lock out together.",
+      "Lower by pushing the hips back first, then bending the knees once the bar passes them."
+    ],
+    "mistakes": [
+      "Rounding the lower back",
+      "Hips shooting up first so it turns into a stiff-leg pull",
+      "Bar drifting away from the body",
+      "Leaning back or hyperextending at lockout"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes",
+        "hamstrings",
+        "lower_back"
+      ],
+      "secondary": [
+        "quads",
+        "traps",
+        "lats",
+        "adductors"
+      ],
+      "stabilizer": [
+        "forearms",
+        "upper_back",
+        "abs",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "full",
+      "stimulus": "Mostly a concentric pull from a dead stop; the back muscles work isometrically to keep the spine neutral."
+    },
+    "video_query": "conventional barbell deadlift how to",
+    "video_exclude": [
+      "romanian",
+      "rdl",
+      "stiff",
+      "deficit"
+    ]
+  },
+  {
+    "slug": "sumo-deadlift",
+    "name": "Sumo Deadlift",
+    "aliases": [
+      "Sumo DL",
+      "Sumo Pull"
+    ],
+    "body_region": "full",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "A deadlift with a very wide stance and hands inside the knees. The more upright torso shifts work toward the quads, glutes and adductors and away from the lower back.",
+    "form": [
+      "Take a wide stance with toes turned out, shins close to the bar.",
+      "Grip the bar shoulder-width with arms hanging inside your knees.",
+      "Push your knees out over your toes, chest up, back flat.",
+      "Spread the floor apart with your feet and drive your hips forward to stand up.",
+      "Lower under control along the same path."
+    ],
+    "mistakes": [
+      "Knees caving inward",
+      "Hips rising before the bar leaves the floor",
+      "Stance so wide you can't push the knees out"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes",
+        "quads",
+        "adductors"
+      ],
+      "secondary": [
+        "hamstrings",
+        "lower_back",
+        "traps"
+      ],
+      "stabilizer": [
+        "forearms",
+        "upper_back",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "mid",
+      "stimulus": "Concentric hip and knee extension over a short range; the back holds an isometric brace."
+    }
+  },
+  {
+    "slug": "trap-bar-deadlift",
+    "name": "Trap Bar Deadlift",
+    "aliases": [
+      "Hex Bar Deadlift",
+      "Trap Bar DL"
+    ],
+    "body_region": "full",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "trap bar"
+    ],
+    "difficulty": "beginner",
+    "description": "A deadlift with a hexagonal bar you stand inside. Holding the weight at your sides keeps it in line with your body, making it easier on the lower back and friendlier for beginners.",
+    "form": [
+      "Stand in the center of the trap bar, feet hip-width apart.",
+      "Hinge and bend your knees to grab the handles, arms straight.",
+      "Chest up, back flat, lats tight.",
+      "Drive through the floor to stand tall, then lower the bar with control."
+    ],
+    "mistakes": [
+      "Standing off-center so the bar tips",
+      "Rounding the back",
+      "Squatting it too much with the chest dropping"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "lower_back",
+        "traps"
+      ],
+      "stabilizer": [
+        "forearms",
+        "abs",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "mid",
+      "stimulus": "Powerful concentric leg drive; spine held isometrically."
+    }
+  },
+  {
+    "slug": "rack-pull",
+    "name": "Rack Pull",
+    "aliases": [
+      "Block Pull",
+      "Partial Deadlift"
+    ],
+    "body_region": "full",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "power rack"
+    ],
+    "difficulty": "intermediate",
+    "description": "A deadlift started from pins or blocks around knee height. The shorter range lets you handle heavy loads to build the upper back, traps and lockout.",
+    "form": [
+      "Set the pins so the bar sits just below or at the knees.",
+      "Grip the bar, pull your shoulders back and your lats tight.",
+      "Drive your hips forward to stand tall, squeezing your glutes.",
+      "Lower back to the pins under control."
+    ],
+    "mistakes": [
+      "Leaning back at the top",
+      "Rounding the upper back under heavy load",
+      "Bouncing off the pins"
+    ],
+    "muscles": {
+      "primary": [
+        "traps",
+        "upper_back",
+        "glutes"
+      ],
+      "secondary": [
+        "lower_back",
+        "hamstrings",
+        "lats"
+      ],
+      "stabilizer": [
+        "forearms",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Heavy concentric lockout; traps and upper back hold the load isometrically."
+    }
+  },
+  {
+    "slug": "pull-up",
+    "name": "Pull-Up",
+    "aliases": [
+      "Pullup",
+      "Pull Up",
+      "Overhand Pull-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical pull",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "pull-up bar"
+    ],
+    "difficulty": "intermediate",
+    "description": "Hanging from a bar with an overhand grip and pulling your chin over it. The king of bodyweight back exercises for building the lats.",
+    "form": [
+      "Grip the bar overhand, slightly wider than shoulder width, and hang with arms straight.",
+      "Pull your shoulder blades down and back to start the pull.",
+      "Drive your elbows down toward your ribs until your chin clears the bar.",
+      "Lower all the way to a dead hang under control."
+    ],
+    "mistakes": [
+      "Kipping or swinging",
+      "Half reps that never reach straight arms",
+      "Craning the neck to get the chin over"
+    ],
+    "muscles": {
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "upper_back",
+        "brachialis",
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "forearms",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric pull and eccentric lowering for the lats; slow negatives are a common way to build up to it."
+    },
+    "video_query": "pull-up nasm proper form technique"
+  },
+  {
+    "slug": "chin-up",
+    "name": "Chin-Up",
+    "aliases": [
+      "Chinup",
+      "Chin Up",
+      "Underhand Pull-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical pull",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "pull-up bar"
+    ],
+    "difficulty": "intermediate",
+    "description": "A pull-up with an underhand, shoulder-width grip. The supinated grip brings in more biceps and is usually a little easier than a pull-up.",
+    "form": [
+      "Grip the bar underhand about shoulder-width apart and hang with straight arms.",
+      "Set your shoulders down and back.",
+      "Pull your chest toward the bar until your chin is over it.",
+      "Lower slowly to a full hang."
+    ],
+    "mistakes": [
+      "Swinging the legs for momentum",
+      "Not reaching full extension at the bottom",
+      "Shrugging at the top"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "biceps"
+      ],
+      "secondary": [
+        "upper_back",
+        "brachialis"
+      ],
+      "stabilizer": [
+        "forearms",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric for lats and biceps."
+    },
+    "video_names": [
+      "Chin-Up",
+      "Chin Up",
+      "Chinup",
+      "Chin-Ups",
+      "Chin Ups"
+    ],
+    "video_exclude": [
+      "pull-up",
+      "pull up",
+      "pullup"
+    ],
+    "video_query": "how to do chin ups shorts"
+  },
+  {
+    "slug": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "aliases": [
+      "Pulldown",
+      "Wide-Grip Pulldown",
+      "Lat Pull Down"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "cable",
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A seated cable exercise where you pull a wide bar down to your upper chest. It trains the same pattern as a pull-up with adjustable weight.",
+    "form": [
+      "Sit with thighs locked under the pads and grab the bar a little wider than shoulder width.",
+      "Lean back slightly and lift your chest.",
+      "Pull the bar to your upper chest by driving your elbows down and back.",
+      "Let the bar rise under control until your arms are straight and your lats stretch."
+    ],
+    "mistakes": [
+      "Pulling the bar behind the neck",
+      "Leaning way back and rowing the weight",
+      "Using momentum from the torso"
+    ],
+    "muscles": {
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "upper_back",
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric lat work; the stretched top position is worth controlling."
+    }
+  },
+  {
+    "slug": "barbell-row",
+    "name": "Barbell Row",
+    "aliases": [
+      "Bent-Over Row",
+      "Bent Over Barbell Row",
+      "BB Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "Bent over at the hips, you row a barbell from arm's length to your lower ribs. A staple mass builder for the whole back.",
+    "form": [
+      "Hold the bar with an overhand grip just outside your knees, then hinge forward until your torso is about 30-45 degrees above the floor.",
+      "Keep a flat back and slight bend in the knees.",
+      "Row the bar to your lower ribs/belly button by driving your elbows back.",
+      "Squeeze your shoulder blades, then lower the bar until your arms are straight."
+    ],
+    "mistakes": [
+      "Standing up more each rep and using momentum",
+      "Rounding the lower back",
+      "Shrugging the bar toward the chest"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps",
+        "traps"
+      ],
+      "stabilizer": [
+        "lower_back",
+        "hamstrings",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric for the back; lower back and hamstrings hold the hinge isometrically."
+    },
+    "video_names": [
+      "Barbell Row",
+      "Barbell Bent Over Row",
+      "Bent Over Barbell Row"
+    ],
+    "video_query": "barbell bent over row how to"
+  },
+  {
+    "slug": "pendlay-row",
+    "name": "Pendlay Row",
+    "aliases": [
+      "Dead-Stop Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "A strict barbell row from the floor with your torso parallel to the ground. Each rep starts from a dead stop, which removes momentum.",
+    "form": [
+      "Set up like a deadlift but with a wider grip, then hinge until your back is nearly parallel to the floor.",
+      "Keep your back flat and brace.",
+      "Explosively row the bar to your lower chest.",
+      "Return the bar to the floor and reset before the next rep."
+    ],
+    "mistakes": [
+      "Lifting the torso to start the pull",
+      "Rounding the back",
+      "Not resetting between reps"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "lats"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps"
+      ],
+      "stabilizer": [
+        "lower_back",
+        "hamstrings",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "full",
+      "stimulus": "Explosive concentric pull from a dead stop."
+    }
+  },
+  {
+    "slug": "dumbbell-row",
+    "name": "Dumbbell Row",
+    "aliases": [
+      "One-Arm Dumbbell Row",
+      "Single-Arm Row",
+      "DB Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "A one-arm row with one hand and knee braced on a bench. It allows a long range of motion and lets you fix side-to-side imbalances.",
+    "form": [
+      "Place one knee and the same-side hand on a bench, back flat and parallel to the floor.",
+      "Hold the dumbbell in the other hand with the arm hanging straight.",
+      "Row the dumbbell toward your hip, keeping the elbow close to your body.",
+      "Lower until your arm is fully straight and you feel the lat stretch."
+    ],
+    "mistakes": [
+      "Twisting the torso to heave the weight",
+      "Pulling to the chest with the elbow flared, turning it into a rear-delt move",
+      "Cutting the stretch short at the bottom"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps"
+      ],
+      "stabilizer": [
+        "obliques",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric for the lats with a deep stretch at the bottom."
+    },
+    "video_names": [
+      "One Arm Dumbbell Row",
+      "Single Arm Dumbbell Row",
+      "One-Arm Row",
+      "Single Arm Row",
+      "One Arm Row"
+    ],
+    "video_query": "one arm dumbbell row bench how to"
+  },
+  {
+    "slug": "seated-cable-row",
+    "name": "Seated Cable Row",
+    "aliases": [
+      "Cable Row",
+      "Seated Row",
+      "Low Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "Sitting with feet braced, you pull a cable handle to your stomach. Constant cable tension and a supported position make it easy to focus on the back.",
+    "form": [
+      "Sit with feet on the platform, knees slightly bent, and grab the handle with arms straight.",
+      "Sit tall with your chest up.",
+      "Row the handle to your belly by driving your elbows back and squeezing your shoulder blades.",
+      "Reach forward under control, letting the shoulder blades spread, without rounding your lower back."
+    ],
+    "mistakes": [
+      "Rocking the torso back and forth",
+      "Rounding the lower back on the reach",
+      "Shrugging the shoulders up"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "lats"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps"
+      ],
+      "stabilizer": [
+        "lower_back",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric squeeze and eccentric reach under constant tension."
+    }
+  },
+  {
+    "slug": "t-bar-row",
+    "name": "T-Bar Row",
+    "aliases": [
+      "Landmine Row",
+      "T Bar Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "A bent-over row with one end of a barbell anchored (or on a T-bar machine), using a close-grip handle. It allows heavy loading of the mid-back.",
+    "form": [
+      "Straddle the bar and grab the handle (or V-grip under the bar).",
+      "Hinge until your torso is about 45 degrees, back flat, knees soft.",
+      "Row the weight toward your chest, squeezing your shoulder blades.",
+      "Lower until your arms are straight."
+    ],
+    "mistakes": [
+      "Excessive hip drive",
+      "Rounding the upper back",
+      "Shortening the range as fatigue sets in"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "lats"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps",
+        "traps"
+      ],
+      "stabilizer": [
+        "lower_back",
+        "hamstrings",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Heavy concentric/eccentric rowing for the mid-back."
+    }
+  },
+  {
+    "slug": "chest-supported-row",
+    "name": "Chest-Supported Row",
+    "aliases": [
+      "Incline Dumbbell Row",
+      "Machine Row",
+      "Seal Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "incline bench",
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A row done lying face-down on an incline bench or with your chest against a machine pad. Taking the lower back out of it lets you isolate the upper back.",
+    "form": [
+      "Lie face-down on a 30-45 degree incline bench holding dumbbells with arms hanging straight.",
+      "Keep your chest on the pad.",
+      "Row the dumbbells up by driving your elbows back, squeezing your shoulder blades together.",
+      "Lower until your arms are straight and your shoulder blades spread."
+    ],
+    "mistakes": [
+      "Lifting the chest off the pad",
+      "Shrugging toward the ears",
+      "Short reps without full stretch"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "lats"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps"
+      ],
+      "stabilizer": [
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Strict concentric/eccentric for the upper back with no lower-back demand."
+    }
+  },
+  {
+    "slug": "renegade-row",
+    "name": "Renegade Row",
+    "aliases": [
+      "Plank Row",
+      "Push-Up Row"
+    ],
+    "body_region": "full",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "From a high plank on two dumbbells, you row one dumbbell at a time while resisting rotation. It pairs a back row with a hard anti-rotation core challenge.",
+    "form": [
+      "Get into a high plank gripping two dumbbells, feet wider than hip-width for balance.",
+      "Brace your abs and squeeze your glutes so your hips stay level.",
+      "Row one dumbbell to your hip while pushing the other into the floor.",
+      "Lower it under control and alternate sides."
+    ],
+    "mistakes": [
+      "Hips rotating or rising with each row",
+      "Feet too narrow",
+      "Rushing the reps"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "upper_back",
+        "abs@iso",
+        "obliques@iso"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps",
+        "triceps@iso",
+        "chest@iso"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "glutes",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "The pulling arm rows concentrically/eccentrically while the core and supporting arm work isometrically to resist rotation."
+    }
+  },
+  {
+    "slug": "inverted-row",
+    "name": "Inverted Row",
+    "aliases": [
+      "Australian Pull-Up",
+      "Bodyweight Row",
+      "Body Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "barbell",
+      "power rack"
+    ],
+    "difficulty": "beginner",
+    "description": "Hanging under a bar set at waist height with your body straight, you pull your chest to the bar. A bodyweight row and a stepping stone to pull-ups.",
+    "form": [
+      "Set a bar at about waist height, lie under it and grip it slightly wider than shoulder width.",
+      "Straighten your body from head to heels, heels on the floor.",
+      "Pull your chest to the bar, squeezing your shoulder blades.",
+      "Lower until your arms are straight."
+    ],
+    "mistakes": [
+      "Hips sagging",
+      "Leading with the chin",
+      "Partial range"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "abs",
+        "glutes",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric rowing with an isometric plank."
+    }
+  },
+  {
+    "slug": "straight-arm-pulldown",
+    "name": "Straight-Arm Pulldown",
+    "aliases": [
+      "Straight-Arm Lat Pulldown",
+      "Cable Pullover"
+    ],
+    "body_region": "upper",
+    "pattern": "shoulder extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "Standing at a high cable, you sweep a bar or rope down to your thighs with straight arms. It isolates the lats without the biceps helping.",
+    "form": [
+      "Attach a straight bar or rope to a high pulley and step back, hinging slightly forward.",
+      "Hold the bar with arms straight (slight elbow bend) at eye level.",
+      "Sweep the bar down in an arc to your thighs, squeezing your lats.",
+      "Let it rise slowly back to eye level."
+    ],
+    "mistakes": [
+      "Bending the elbows so it becomes a pushdown",
+      "Rocking the torso",
+      "Shrugging"
+    ],
+    "muscles": {
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "triceps",
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric lat isolation under constant cable tension."
+    }
+  },
+  {
+    "slug": "good-morning",
+    "name": "Good Morning",
+    "aliases": [
+      "Barbell Good Morning"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "With a barbell on your back, you hinge forward at the hips until your torso is near parallel and then stand back up. It loads the hamstrings and lower back through a long lever.",
+    "form": [
+      "Set the bar on your upper back as for a squat, feet hip-width apart, knees soft.",
+      "Brace your core and keep a flat back.",
+      "Push your hips back and lower your chest until you feel a strong hamstring stretch.",
+      "Drive your hips forward to stand back up."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Bending the knees too much so it becomes a squat",
+      "Going too heavy too soon"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ],
+      "stabilizer": [
+        "abs",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Loaded hamstring stretch during the eccentric; spinal erectors work isometrically to hold position."
+    }
+  },
+  {
+    "slug": "back-extension",
+    "name": "Back Extension",
+    "aliases": [
+      "Hyperextension",
+      "45-Degree Back Extension",
+      "Roman Chair Extension"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "back extension bench"
+    ],
+    "difficulty": "beginner",
+    "description": "On a 45-degree or horizontal hyperextension bench, you bend forward at the hips and raise your torso back up. It trains the lower back, glutes and hamstrings.",
+    "form": [
+      "Set the pad just below your hip bones and lock your heels under the foot pads.",
+      "Cross your arms over your chest (or hold a plate for more load).",
+      "Lower your torso by hinging at the hips until you feel a hamstring stretch.",
+      "Raise back up until your body is in a straight line; don't arch past it."
+    ],
+    "mistakes": [
+      "Hyperextending the lower back at the top",
+      "Swinging for momentum",
+      "Pad set too high so you can't hinge"
+    ],
+    "muscles": {
+      "primary": [
+        "lower_back",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric hip extension; a pause at the top adds an isometric hold."
+    }
+  },
+  {
+    "slug": "superman",
+    "name": "Superman",
+    "aliases": [
+      "Superman Hold",
+      "Prone Back Extension"
+    ],
+    "body_region": "core",
+    "pattern": "anti-flexion",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying face-down, you lift your arms, chest and legs off the floor and hold. A simple at-home exercise for the lower back and glutes.",
+    "form": [
+      "Lie face-down with arms stretched overhead and legs straight.",
+      "Keep your neck neutral, looking at the floor.",
+      "Lift your arms, chest and legs a few inches off the floor by squeezing your glutes and back.",
+      "Hold for 2-5 seconds, then lower slowly."
+    ],
+    "mistakes": [
+      "Cranking the neck up",
+      "Lifting too high and jamming the lower back",
+      "Holding your breath"
+    ],
+    "muscles": {
+      "primary": [
+        "lower_back@iso",
+        "glutes@iso"
+      ],
+      "secondary": [
+        "upper_back@iso",
+        "hamstrings@iso"
+      ],
+      "stabilizer": [
+        "rear_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "shortened",
+      "stimulus": "Mostly an isometric hold for the spinal extensors and glutes in their shortened position."
+    }
+  },
+  {
+    "slug": "face-pull",
+    "name": "Face Pull",
+    "aliases": [
+      "Cable Face Pull",
+      "Rope Face Pull"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "cable",
+      "rope"
+    ],
+    "difficulty": "beginner",
+    "description": "Pulling a rope attachment from a high cable toward your face while rotating your hands out. It strengthens the rear delts, upper back and rotator cuff and is a favorite for shoulder health.",
+    "form": [
+      "Set a rope on a cable at upper-chest to face height and grab it with palms facing in or down.",
+      "Step back so the arms are straight and the stack is lifted.",
+      "Pull the rope toward your forehead, splitting the ends apart and driving your elbows high and back.",
+      "Finish with your hands beside your ears (a 'double biceps' pose), then return slowly."
+    ],
+    "mistakes": [
+      "Leaning back and using bodyweight",
+      "Pulling to the chest with low elbows",
+      "Going too heavy to rotate the hands out"
+    ],
+    "muscles": {
+      "primary": [
+        "rear_delts",
+        "upper_back"
+      ],
+      "secondary": [
+        "rotator_cuff",
+        "traps"
+      ],
+      "stabilizer": [
+        "biceps"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Concentric squeeze into the shortened, externally rotated finish; hold it for a second."
+    }
+  },
+  {
+    "slug": "single-arm-cable-row",
+    "name": "Single-Arm Cable Row",
+    "aliases": [
+      "One-Arm Cable Row",
+      "Half-Kneeling Cable Row",
+      "Single-Arm Seated Cable Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "Rowing a cable handle with one arm, seated, standing or half-kneeling. Working one side at a time allows a longer reach and lets the core work against rotation.",
+    "form": [
+      "Set a handle at chest height (or low if seated) and hold it with one hand, arm straight.",
+      "Brace your core and keep your hips and chest facing the cable.",
+      "Row the handle to your lower ribs, driving the elbow back close to your side and squeezing the shoulder blade back.",
+      "Return slowly, letting the shoulder blade reach forward at the end for a full stretch.",
+      "Finish your reps, then switch arms."
+    ],
+    "mistakes": [
+      "Twisting the torso to move the weight",
+      "Shrugging the shoulder up",
+      "Short range: not reaching forward fully",
+      "Pulling with the biceps instead of the back"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delts",
+        "traps"
+      ],
+      "stabilizer": [
+        "obliques",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric row and eccentric return through a long range for the lats; the obliques resist rotation isometrically."
+    },
+    "video_names": [
+      "Single Arm Cable Row",
+      "One Arm Cable Row",
+      "Single Arm Seated Cable Row",
+      "Half Kneeling Cable Row",
+      "Single Arm Cable Rows",
+      "Single Arm Row Cable",
+      "Kneeling Single Arm Cable Row"
+    ],
+    "video_query": [
+      "single arm cable row how to",
+      "one arm cable row form",
+      "half kneeling single arm cable row"
+    ]
+  }
+]

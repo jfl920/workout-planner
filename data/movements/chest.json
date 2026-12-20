@@ -1,0 +1,849 @@
+[
+  {
+    "slug": "barbell-bench-press",
+    "name": "Barbell Bench Press",
+    "aliases": [
+      "Bench Press",
+      "Bench",
+      "Flat Bench",
+      "Flat Barbell Bench"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "The classic upper-body strength lift: lying on a flat bench, you lower a barbell to the chest and press it back to arm's length. It builds the chest, front delts and triceps and is one of the three powerlifts.",
+    "form": [
+      "Lie with eyes under the bar, feet flat on the floor, and squeeze your shoulder blades together and down so your upper back is tight and your chest is up.",
+      "Grip the bar slightly wider than shoulder width, wrists stacked over elbows, and unrack it to a position over your shoulders.",
+      "Lower the bar under control to the lower chest/sternum, elbows tucked about 45-70 degrees from your torso.",
+      "Touch the chest lightly without bouncing, then drive the bar up and slightly back toward the rack position.",
+      "Keep glutes on the bench and feet planted throughout; exhale as you lock out."
+    ],
+    "mistakes": [
+      "Flaring elbows to 90 degrees, which stresses the shoulders",
+      "Bouncing the bar off the chest",
+      "Lifting the hips off the bench",
+      "Letting the shoulder blades drift apart"
+    ],
+    "muscles": {
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts",
+        "upper_chest"
+      ],
+      "stabilizer": [
+        "lats",
+        "upper_back",
+        "rotator_cuff"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric press drives the chest and triceps; a controlled 2-3 s eccentric adds stretch on the pecs at the bottom."
+    }
+  },
+  {
+    "slug": "incline-barbell-bench-press",
+    "name": "Incline Barbell Bench Press",
+    "aliases": [
+      "Incline Bench",
+      "Incline Press",
+      "Incline Barbell Press"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "incline bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A bench press done on a bench set to roughly 30-45 degrees. The incline shifts more work to the upper (clavicular) chest and front delts.",
+    "form": [
+      "Set the bench to 30-45 degrees and lie back with your feet planted and shoulder blades pinched together.",
+      "Grip just outside shoulder width and unrack the bar over your upper chest.",
+      "Lower the bar to the upper chest just below the collarbone, elbows slightly tucked.",
+      "Press straight up until the arms are locked, keeping your upper back on the pad."
+    ],
+    "mistakes": [
+      "Setting the bench too steep, turning it into a shoulder press",
+      "Touching the bar too low on the chest",
+      "Arching so hard the movement becomes a flat press"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_chest",
+        "front_delts"
+      ],
+      "secondary": [
+        "triceps",
+        "chest"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric work for the upper chest; the stretch at the bottom is the key part to control."
+    }
+  },
+  {
+    "slug": "decline-bench-press",
+    "name": "Decline Bench Press",
+    "aliases": [
+      "Decline Press",
+      "Decline Barbell Bench"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "decline bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A bench press on a head-down decline bench. The shorter range of motion and angle emphasize the lower chest fibers and allow heavy loads.",
+    "form": [
+      "Hook your legs under the pads and lie back on the decline bench, shoulder blades retracted.",
+      "Unrack with a medium grip, ideally with a spotter, and hold the bar over the lower chest.",
+      "Lower the bar to the lower chest under control.",
+      "Press back up to lockout, keeping wrists straight."
+    ],
+    "mistakes": [
+      "Unracking alone with heavy weight",
+      "Bringing the bar to the neck",
+      "Letting the elbows flare"
+    ],
+    "muscles": {
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "rotator_cuff"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric pressing focused on the lower sternal pecs, through a shorter range than the flat bench."
+    },
+    "video_query": "decline barbell bench press how to"
+  },
+  {
+    "slug": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "aliases": [
+      "DB Bench",
+      "Dumbbell Press",
+      "Flat Dumbbell Press"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "A flat bench press with a dumbbell in each hand. It allows a deeper stretch than the barbell and makes each side work on its own.",
+    "form": [
+      "Sit with the dumbbells on your thighs, then lie back and kick them up to your chest.",
+      "Press the dumbbells over your chest, palms facing forward or slightly inward.",
+      "Lower them to the sides of your chest, elbows about 45 degrees from your body, until you feel a stretch.",
+      "Press back up and slightly together without clanking the weights."
+    ],
+    "mistakes": [
+      "Lowering with no control and losing tension at the bottom",
+      "Flaring elbows straight out",
+      "Dropping the dumbbells to the sides at the end of the set"
+    ],
+    "muscles": {
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts",
+        "upper_chest"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Deeper bottom position than the barbell gives more loaded stretch on the pecs; control the eccentric."
+    }
+  },
+  {
+    "slug": "incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "aliases": [
+      "Incline DB Press",
+      "Incline Dumbbell Bench"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "incline bench"
+    ],
+    "difficulty": "beginner",
+    "description": "A dumbbell press on a 30-45 degree incline bench, one of the most popular upper-chest builders.",
+    "form": [
+      "Set the bench to 30-45 degrees, sit back and bring the dumbbells to your shoulders.",
+      "Retract your shoulder blades and plant your feet.",
+      "Press the dumbbells up over your upper chest.",
+      "Lower slowly to the sides of the upper chest until you feel a stretch, then press again."
+    ],
+    "mistakes": [
+      "Bench too upright",
+      "Short, partial reps at the bottom",
+      "Shrugging the shoulders toward the ears"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_chest",
+        "front_delts"
+      ],
+      "secondary": [
+        "triceps",
+        "chest"
+      ],
+      "stabilizer": [
+        "rotator_cuff"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Loaded stretch on the clavicular pecs at the bottom plus concentric pressing."
+    }
+  },
+  {
+    "slug": "dumbbell-fly",
+    "name": "Dumbbell Fly",
+    "aliases": [
+      "Dumbbell Flyes",
+      "Chest Fly",
+      "Flat Fly",
+      "DB Fly"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal adduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "A chest isolation move where you open your arms wide in an arc and bring the dumbbells back together over your chest, like hugging a barrel.",
+    "form": [
+      "Lie on a flat bench with dumbbells pressed over your chest, palms facing each other and elbows slightly bent.",
+      "Keeping that elbow bend fixed, open your arms in a wide arc until the dumbbells are about level with your chest.",
+      "Feel the stretch across the chest, then squeeze the dumbbells back up along the same arc.",
+      "Stop just before the weights touch to keep tension on the chest."
+    ],
+    "mistakes": [
+      "Bending and straightening the elbows so it becomes a press",
+      "Going too heavy and dropping too deep, straining the shoulder",
+      "Locking the elbows straight"
+    ],
+    "muscles": {
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "upper_chest",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "biceps",
+        "rotator_cuff"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Most of the tension is at the bottom of the arc, so the slow eccentric into the stretch is the main stimulus; little tension at the top."
+    }
+  },
+  {
+    "slug": "pec-deck-fly",
+    "name": "Pec Deck Fly",
+    "aliases": [
+      "Butterfly",
+      "Butterflies",
+      "Pec Deck",
+      "Machine Fly",
+      "Chest Fly Machine"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal adduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A seated machine fly. The arms sweep forward and together against resistance, isolating the chest with constant tension and little need for balance.",
+    "form": [
+      "Adjust the seat so the handles are at chest height; sit with your back flat against the pad.",
+      "Grab the handles with a slight bend in the elbows and chest up.",
+      "Squeeze the handles together in front of your chest, pausing briefly when they meet.",
+      "Return slowly until you feel a stretch across the chest without letting the weight stack touch down."
+    ],
+    "mistakes": [
+      "Seat too low or high so the shoulders take over",
+      "Rounding the shoulders forward at the finish",
+      "Letting the arms fly back too far, beyond a comfortable stretch"
+    ],
+    "muscles": {
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "upper_chest",
+        "front_delts"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "The machine keeps tension through the whole arc, including the squeezed, shortened position that free-weight flies miss."
+    },
+    "video_names": [
+      "Pec Deck",
+      "Chest Fly Machine",
+      "Butterfly Machine",
+      "Machine Fly",
+      "Pec Fly",
+      "Machine Chest Fly"
+    ],
+    "video_query": "pec deck machine fly how to"
+  },
+  {
+    "slug": "cable-fly",
+    "name": "Cable Fly",
+    "aliases": [
+      "Cable Crossover",
+      "Cable Chest Fly",
+      "Standing Cable Fly"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal adduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "A standing fly between two cable stacks. Changing the pulley height lets you bias the upper (low-to-high) or lower (high-to-low) chest.",
+    "form": [
+      "Set both pulleys at shoulder height or above, grab a handle in each hand and take a step forward into a split stance.",
+      "With a slight bend in the elbows and chest up, let the arms open until you feel a stretch.",
+      "Sweep the handles forward and together in a hugging arc until they meet in front of you.",
+      "Control the return to the stretched position."
+    ],
+    "mistakes": [
+      "Pressing the handles instead of hugging them",
+      "Leaning too far forward and using bodyweight",
+      "Shrugging the shoulders"
+    ],
+    "muscles": {
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "upper_chest",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Cables keep tension through the full range, from the stretched to the fully squeezed position."
+    }
+  },
+  {
+    "slug": "push-up",
+    "name": "Push-Up",
+    "aliases": [
+      "Pushup",
+      "Press-Up",
+      "Push Up"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "The fundamental bodyweight press. From a high plank you lower your chest to the floor and push back up, training the chest, shoulders and triceps while the core holds a rigid plank.",
+    "form": [
+      "Start in a high plank with hands slightly wider than shoulders, body in a straight line from head to heels.",
+      "Brace your abs and squeeze your glutes.",
+      "Lower your chest toward the floor with elbows about 45 degrees from your body.",
+      "Push the floor away until your arms are straight, keeping the body rigid."
+    ],
+    "mistakes": [
+      "Sagging hips or piking the butt up",
+      "Flaring the elbows straight out",
+      "Doing half reps that stop well above the floor",
+      "Leading with the head"
+    ],
+    "muscles": {
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "serratus",
+        "glutes"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Dynamic press for chest and triceps while the core works isometrically to hold a plank."
+    }
+  },
+  {
+    "slug": "incline-push-up",
+    "name": "Incline Push-Up",
+    "aliases": [
+      "Elevated Push-Up",
+      "Hands-Elevated Push-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "A push-up with the hands on a bench, box or wall. Raising the hands reduces the load, making it the standard way to build up to full push-ups.",
+    "form": [
+      "Place your hands on a bench or box slightly wider than your shoulders and walk your feet back into a plank.",
+      "Keep a straight line from head to heels.",
+      "Lower your chest to the edge of the bench, elbows about 45 degrees.",
+      "Press back up to straight arms."
+    ],
+    "mistakes": [
+      "Hips sagging",
+      "Head poking forward",
+      "Not lowering all the way to the bench"
+    ],
+    "muscles": {
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": [
+        "abs",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "A lighter version of the push-up's concentric/eccentric press."
+    }
+  },
+  {
+    "slug": "decline-push-up",
+    "name": "Decline Push-Up",
+    "aliases": [
+      "Feet-Elevated Push-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A push-up with the feet raised on a bench or box. It adds load and shifts work toward the upper chest and shoulders.",
+    "form": [
+      "Place your feet on a bench and hands on the floor slightly wider than shoulder width.",
+      "Brace into a straight plank.",
+      "Lower your chest toward the floor, elbows at about 45 degrees.",
+      "Press back up without letting your hips sag."
+    ],
+    "mistakes": [
+      "Hips sagging toward the floor",
+      "Elbows flaring",
+      "Box so high it becomes a pike push-up"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts",
+        "chest"
+      ],
+      "stabilizer": [
+        "abs",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Harder push-up with more upper-chest and front-delt work."
+    }
+  },
+  {
+    "slug": "diamond-push-up",
+    "name": "Diamond Push-Up",
+    "aliases": [
+      "Triangle Push-Up",
+      "Close-Grip Push-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "description": "A push-up with the hands together under the chest, thumbs and index fingers forming a diamond. The narrow hand position makes the triceps do most of the work.",
+    "form": [
+      "Get into a plank with your hands together under your chest, forming a diamond with your thumbs and index fingers.",
+      "Brace your core and squeeze your glutes.",
+      "Lower your chest to your hands, keeping elbows close to your sides.",
+      "Press back to straight arms."
+    ],
+    "mistakes": [
+      "Elbows flaring out",
+      "Hips sagging",
+      "Hands too far forward, near the face"
+    ],
+    "muscles": {
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "abs",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric triceps work through elbow extension."
+    }
+  },
+  {
+    "slug": "chest-dip",
+    "name": "Chest Dip",
+    "aliases": [
+      "Dips",
+      "Parallel Bar Dip",
+      "Dip"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "dip bars"
+    ],
+    "difficulty": "intermediate",
+    "description": "A bodyweight press on parallel bars where you lower your body by bending the elbows and push back up. Leaning forward biases the chest; staying upright biases the triceps.",
+    "form": [
+      "Grip the bars and jump or step up to straight arms, shoulders down away from your ears.",
+      "Lean your torso slightly forward and bend your knees.",
+      "Lower until your shoulders are slightly below your elbows or you feel a deep chest stretch.",
+      "Press back up to straight arms."
+    ],
+    "mistakes": [
+      "Dropping too deep with shoulders rolling forward",
+      "Shrugging the shoulders up",
+      "Kicking the legs to get up"
+    ],
+    "muscles": {
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": [
+        "abs",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Heavy loaded stretch on the lower chest at the bottom, then a concentric press."
+    },
+    "video_names": [
+      "Chest Dip",
+      "Parallel Bar Dip",
+      "Dips",
+      "Dip"
+    ],
+    "video_exclude": [
+      "bench",
+      "tricep",
+      "chair",
+      "ring"
+    ],
+    "video_query": "chest dips parallel bars how to"
+  },
+  {
+    "slug": "machine-chest-press",
+    "name": "Machine Chest Press",
+    "aliases": [
+      "Chest Press",
+      "Seated Chest Press",
+      "Chest Press Machine"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A seated pressing machine that follows a fixed path, making it a safe way to train the chest hard without a spotter.",
+    "form": [
+      "Set the seat so the handles line up with the middle of your chest.",
+      "Sit with your back flat against the pad and shoulder blades pinched back.",
+      "Press the handles forward until your arms are nearly straight.",
+      "Return slowly until you feel a stretch, without letting the stack rest."
+    ],
+    "mistakes": [
+      "Seat height off so the press goes toward the neck or belly",
+      "Shoulders rolling forward off the pad",
+      "Bouncing the weight stack"
+    ],
+    "muscles": {
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Stable concentric and eccentric pressing; easy to push close to failure safely."
+    }
+  },
+  {
+    "slug": "close-grip-bench-press",
+    "name": "Close-Grip Bench Press",
+    "aliases": [
+      "CGBP",
+      "Close Grip Bench"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A bench press with the hands about shoulder width apart. The narrower grip and tucked elbows make it one of the best heavy triceps builders.",
+    "form": [
+      "Lie on a flat bench and grip the bar about shoulder-width apart.",
+      "Unrack and hold the bar over your shoulders with wrists straight.",
+      "Lower the bar to the lower chest with elbows tucked close to your sides.",
+      "Press back up to lockout, focusing on straightening the elbows."
+    ],
+    "mistakes": [
+      "Grip so narrow it strains the wrists",
+      "Elbows flaring out",
+      "Bar touching too high on the chest"
+    ],
+    "muscles": {
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delts"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric lockout strength for the triceps, with chest assisting from the bottom."
+    }
+  },
+  {
+    "slug": "dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "aliases": [
+      "Pullover",
+      "DB Pullover"
+    ],
+    "body_region": "upper",
+    "pattern": "shoulder extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "Lying on a bench, you lower one dumbbell in an arc behind your head and pull it back over your chest. It works the lats and chest through a big stretch.",
+    "form": [
+      "Lie on a bench and hold one dumbbell with both hands over your chest, palms against the inside of the top plate.",
+      "Keep a slight bend in the elbows and brace your ribs down.",
+      "Lower the dumbbell in an arc behind your head until you feel a stretch in the lats and chest.",
+      "Pull it back over your chest along the same arc."
+    ],
+    "mistakes": [
+      "Bending the elbows so it becomes a triceps extension",
+      "Arching the lower back to get more range",
+      "Going too heavy into the stretch"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "serratus"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Tension peaks overhead, so the controlled eccentric into the stretch is the main stimulus for lats and chest."
+    }
+  },
+  {
+    "slug": "single-arm-dumbbell-bench-press",
+    "name": "Single-Arm Dumbbell Bench Press",
+    "aliases": [
+      "One-Arm Dumbbell Bench Press",
+      "Offset Dumbbell Press",
+      "Single-Arm DB Press"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A flat dumbbell bench press with a weight in only one hand. The uneven load makes the core and the opposite hip work to keep you from rolling off the bench.",
+    "form": [
+      "Lie on a flat bench with one dumbbell at the side of your chest, feet planted wide.",
+      "Brace your core and squeeze your glutes; hold the bench with your free hand if needed.",
+      "Press the dumbbell up over your shoulder without letting your body rotate.",
+      "Lower slowly to the side of your chest, elbow about 45 degrees from your body.",
+      "Finish your reps, then switch arms."
+    ],
+    "mistakes": [
+      "Rolling toward the weighted side",
+      "Lifting the hips off the bench",
+      "Flaring the elbow to 90 degrees",
+      "Going heavier than you can keep stable"
+    ],
+    "muscles": {
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delts",
+        "triceps"
+      ],
+      "stabilizer": [
+        "obliques",
+        "abs",
+        "glutes"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric press and eccentric lowering for the chest; the core holds the body still isometrically against the one-sided load."
+    },
+    "video_names": [
+      "Single Arm Dumbbell Bench Press",
+      "One Arm Dumbbell Bench Press",
+      "Single Arm DB Bench Press",
+      "Single Arm Dumbbell Press",
+      "One Arm Dumbbell Press",
+      "Single Arm Bench Press",
+      "Unilateral Dumbbell Bench Press"
+    ],
+    "video_exclude": [
+      "incline",
+      "floor"
+    ]
+  }
+]

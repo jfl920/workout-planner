@@ -1,0 +1,781 @@
+[
+  {
+    "slug": "barbell-curl",
+    "name": "Barbell Curl",
+    "aliases": [
+      "Standing Barbell Curl",
+      "BB Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "barbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Standing with a barbell in an underhand grip, you curl it from your thighs to your shoulders. The classic heavy biceps builder.",
+    "form": [
+      "Stand tall holding the bar with an underhand grip at shoulder width, arms straight.",
+      "Pin your elbows at your sides.",
+      "Curl the bar toward your shoulders by bending only at the elbows.",
+      "Squeeze at the top, then lower slowly to straight arms."
+    ],
+    "mistakes": [
+      "Swinging the hips and back",
+      "Elbows drifting forward",
+      "Dropping the weight on the way down"
+    ],
+    "muscles": {
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "brachialis",
+        "forearms"
+      ],
+      "stabilizer": [
+        "front_delts",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric curl and eccentric lowering; a slow 2-3 s negative increases the stimulus."
+    }
+  },
+  {
+    "slug": "dumbbell-curl",
+    "name": "Dumbbell Curl",
+    "aliases": [
+      "DB Curl",
+      "Alternating Dumbbell Curl",
+      "Bicep Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Curling a dumbbell in each hand, together or alternating, rotating the palms up as you lift. Each arm works independently.",
+    "form": [
+      "Stand holding dumbbells at your sides, palms facing in or forward.",
+      "Keep your elbows at your sides.",
+      "Curl the dumbbells up, turning your palms to face you as they rise.",
+      "Squeeze at the top and lower slowly to full extension."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Elbows moving forward",
+      "Half reps"
+    ],
+    "muscles": {
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "brachialis",
+        "forearms"
+      ],
+      "stabilizer": [
+        "front_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric and eccentric biceps work; supinating the wrist adds biceps involvement."
+    }
+  },
+  {
+    "slug": "hammer-curl",
+    "name": "Hammer Curl",
+    "aliases": [
+      "Neutral-Grip Curl",
+      "Dumbbell Hammer Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "A dumbbell curl with palms facing each other the whole time, like holding a hammer. It shifts work to the brachialis and forearms.",
+    "form": [
+      "Stand holding dumbbells at your sides with palms facing your body.",
+      "Keep your elbows pinned at your sides.",
+      "Curl the dumbbells up without rotating your wrists.",
+      "Lower slowly to full extension."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Letting the elbows move forward",
+      "Rotating the wrist"
+    ],
+    "muscles": {
+      "primary": [
+        "brachialis",
+        "forearms"
+      ],
+      "secondary": [
+        "biceps"
+      ],
+      "stabilizer": [
+        "front_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric and eccentric elbow flexion with a neutral grip."
+    }
+  },
+  {
+    "slug": "ez-bar-curl",
+    "name": "EZ-Bar Curl",
+    "aliases": [
+      "EZ Curl",
+      "EZ Bar Bicep Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "ez bar"
+    ],
+    "difficulty": "beginner",
+    "description": "A curl with the angled EZ bar, which puts the wrists in a more comfortable semi-supinated position than a straight barbell.",
+    "form": [
+      "Grip the EZ bar on the inner or outer angled grips, arms straight.",
+      "Stand tall with elbows at your sides.",
+      "Curl the bar to your shoulders.",
+      "Lower slowly to straight arms."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Shoulders rolling forward at the top",
+      "Partial reps"
+    ],
+    "muscles": {
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "brachialis",
+        "forearms"
+      ],
+      "stabilizer": [
+        "front_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric and eccentric biceps work."
+    },
+    "video_query": "ez bar curl how to"
+  },
+  {
+    "slug": "preacher-curl",
+    "name": "Preacher Curl",
+    "aliases": [
+      "Scott Curl",
+      "Preacher Bench Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "ez bar",
+      "dumbbell",
+      "preacher bench"
+    ],
+    "difficulty": "beginner",
+    "description": "Curling with your upper arms resting on an angled preacher pad. The pad stops cheating and makes the bottom, stretched part of the curl the hardest.",
+    "form": [
+      "Sit at a preacher bench with the back of your upper arms flat on the pad.",
+      "Hold an EZ bar or dumbbell with an underhand grip.",
+      "Curl the weight up until your forearms are about vertical.",
+      "Lower slowly until your arms are almost straight."
+    ],
+    "mistakes": [
+      "Lifting the elbows off the pad",
+      "Dropping fast into the bottom and hyperextending the elbow",
+      "Going too heavy"
+    ],
+    "muscles": {
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "brachialis"
+      ],
+      "stabilizer": [
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Tension is highest near the bottom, so a slow eccentric into the stretched position drives the stimulus."
+    }
+  },
+  {
+    "slug": "incline-dumbbell-curl",
+    "name": "Incline Dumbbell Curl",
+    "aliases": [
+      "Incline Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "incline bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "Sitting back on an incline bench with arms hanging behind your body, you curl the dumbbells. The arm position stretches the long head of the biceps.",
+    "form": [
+      "Set a bench to about 45-60 degrees and sit back with dumbbells hanging straight down.",
+      "Keep your shoulders back against the pad.",
+      "Curl the dumbbells up without moving your upper arms forward.",
+      "Lower slowly to a full stretch."
+    ],
+    "mistakes": [
+      "Letting the elbows swing forward",
+      "Lifting the head and shoulders off the bench",
+      "Using too much weight"
+    ],
+    "muscles": {
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "brachialis"
+      ],
+      "stabilizer": [
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Loaded stretch on the long head of the biceps; control the eccentric."
+    }
+  },
+  {
+    "slug": "concentration-curl",
+    "name": "Concentration Curl",
+    "aliases": [
+      "Seated Concentration Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "Seated with your elbow braced against your inner thigh, you curl one dumbbell. It locks the arm in place for strict, focused biceps work.",
+    "form": [
+      "Sit on a bench, legs apart, and brace the back of your upper arm against your inner thigh.",
+      "Let the dumbbell hang with arm straight.",
+      "Curl the dumbbell toward your shoulder, squeezing hard at the top.",
+      "Lower slowly to full extension."
+    ],
+    "mistakes": [
+      "Using the thigh to push the arm",
+      "Twisting the torso",
+      "Partial range"
+    ],
+    "muscles": {
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "brachialis"
+      ],
+      "stabilizer": [
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Strict concentric squeeze into the fully shortened position."
+    }
+  },
+  {
+    "slug": "cable-curl",
+    "name": "Cable Curl",
+    "aliases": [
+      "Cable Bicep Curl",
+      "Standing Cable Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "A curl with a bar or handle attached to a low cable pulley. The cable keeps tension on the biceps through the whole range.",
+    "form": [
+      "Attach a straight or EZ bar to a low pulley and stand facing it.",
+      "Hold the bar underhand with arms straight and elbows at your sides.",
+      "Curl the bar to your shoulders.",
+      "Lower slowly to straight arms."
+    ],
+    "mistakes": [
+      "Leaning back",
+      "Elbows drifting forward",
+      "Letting the stack crash down"
+    ],
+    "muscles": {
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "brachialis",
+        "forearms"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Constant concentric and eccentric tension."
+    }
+  },
+  {
+    "slug": "reverse-curl",
+    "name": "Reverse Curl",
+    "aliases": [
+      "Overhand Curl",
+      "Reverse-Grip Curl",
+      "Pronated Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "ez bar",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "A curl with an overhand (palms-down) grip. It targets the brachioradialis and brachialis and builds the forearms.",
+    "form": [
+      "Hold a barbell or EZ bar with an overhand grip, hands shoulder-width apart.",
+      "Keep elbows at your sides and wrists straight.",
+      "Curl the bar up toward your shoulders.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Wrists bending back",
+      "Swinging",
+      "Going too heavy"
+    ],
+    "muscles": {
+      "primary": [
+        "forearms",
+        "brachialis"
+      ],
+      "secondary": [
+        "biceps"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric and eccentric elbow flexion with an overhand grip."
+    }
+  },
+  {
+    "slug": "wrist-curl",
+    "name": "Wrist Curl",
+    "aliases": [
+      "Forearm Curl",
+      "Barbell Wrist Curl"
+    ],
+    "body_region": "upper",
+    "pattern": "wrist flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "With forearms resting on a bench or your thighs, you curl a weight using only your wrists. It isolates the forearm flexors for grip and forearm size.",
+    "form": [
+      "Sit and rest your forearms on your thighs or a bench, palms up, wrists just past the edge.",
+      "Let the weight roll down toward your fingertips.",
+      "Curl your wrists up as high as possible.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Lifting the forearms off the support",
+      "Bouncing the weight",
+      "Using too much weight"
+    ],
+    "muscles": {
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric wrist flexion."
+    }
+  },
+  {
+    "slug": "triceps-pushdown",
+    "name": "Triceps Pushdown",
+    "aliases": [
+      "Tricep Pushdown",
+      "Rope Pushdown",
+      "Cable Pushdown",
+      "Triceps Pressdown"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable",
+      "rope"
+    ],
+    "difficulty": "beginner",
+    "description": "Standing at a high cable, you push a bar or rope down by straightening your elbows. The most common triceps isolation exercise.",
+    "form": [
+      "Attach a rope or straight bar to a high pulley and grab it with elbows at your sides.",
+      "Stand tall with a slight forward lean and core braced.",
+      "Push the handle down until your arms are fully straight; with a rope, spread the ends apart at the bottom.",
+      "Let the handle rise until your forearms are just above parallel, keeping the elbows still."
+    ],
+    "mistakes": [
+      "Elbows flaring or moving forward",
+      "Leaning over and using bodyweight",
+      "Letting the hands rise too high so the shoulders move"
+    ],
+    "muscles": {
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs",
+        "lats"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "shortened",
+      "stimulus": "Concentric lockout and controlled eccentric for the triceps."
+    }
+  },
+  {
+    "slug": "overhead-triceps-extension",
+    "name": "Overhead Triceps Extension",
+    "aliases": [
+      "Overhead Tricep Extension",
+      "French Press",
+      "Dumbbell Overhead Extension",
+      "Cable Overhead Extension"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "With the weight behind your head and elbows pointing up, you straighten your arms overhead. The overhead position stretches the long head of the triceps.",
+    "form": [
+      "Hold one dumbbell with both hands (or a rope on a cable) overhead, arms straight.",
+      "Keep your elbows pointing forward/up and close to your head.",
+      "Lower the weight behind your head until you feel a deep triceps stretch.",
+      "Extend your elbows to straighten your arms."
+    ],
+    "mistakes": [
+      "Elbows flaring out wide",
+      "Arching the lower back",
+      "Cutting the stretch short"
+    ],
+    "muscles": {
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs",
+        "front_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Loaded stretch on the long head of the triceps; the controlled eccentric is key."
+    }
+  },
+  {
+    "slug": "skull-crusher",
+    "name": "Skull Crusher",
+    "aliases": [
+      "Lying Triceps Extension",
+      "Skullcrusher",
+      "Nose Breaker",
+      "EZ-Bar Skull Crusher"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "ez bar",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "Lying on a bench, you lower an EZ bar or dumbbells toward your forehead by bending the elbows, then extend back up. A heavy triceps builder.",
+    "form": [
+      "Lie on a flat bench holding an EZ bar over your chest with a narrow grip, arms straight.",
+      "Tilt your arms back slightly so they angle toward your head.",
+      "Bend your elbows to lower the bar toward your forehead or just behind your head.",
+      "Extend your elbows to return, keeping your upper arms still."
+    ],
+    "mistakes": [
+      "Elbows flaring out",
+      "Upper arms moving so it becomes a press",
+      "Lowering too fast near the face"
+    ],
+    "muscles": {
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "lats",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Concentric and eccentric triceps work with a good stretch at the bottom."
+    },
+    "video_names": [
+      "Skull Crusher",
+      "Skullcrusher",
+      "Skull Crushers",
+      "Lying Triceps Extension",
+      "Lying Tricep Extension"
+    ],
+    "video_query": "ez bar skull crusher how to"
+  },
+  {
+    "slug": "bench-dip",
+    "name": "Bench Dip",
+    "aliases": [
+      "Triceps Dip",
+      "Chair Dip",
+      "Tricep Bench Dip"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "With your hands on the edge of a bench behind you, you lower your hips toward the floor and press back up. A simple bodyweight triceps exercise.",
+    "form": [
+      "Sit on the edge of a bench, hands beside your hips with fingers forward.",
+      "Slide your hips off the bench, legs bent (easier) or straight (harder).",
+      "Bend your elbows straight back to lower your body until your upper arms are about parallel to the floor.",
+      "Press back up to straight arms."
+    ],
+    "mistakes": [
+      "Dropping too deep, straining the front of the shoulder",
+      "Elbows flaring out",
+      "Hips drifting away from the bench"
+    ],
+    "muscles": {
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "front_delts",
+        "chest"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric and eccentric triceps work at bodyweight."
+    }
+  },
+  {
+    "slug": "triceps-kickback",
+    "name": "Triceps Kickback",
+    "aliases": [
+      "Tricep Kickback",
+      "Dumbbell Kickback"
+    ],
+    "body_region": "upper",
+    "pattern": "elbow extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "description": "Bent over with your upper arm held parallel to the floor, you straighten your elbow to push a dumbbell back. It hits the triceps hardest at full lockout.",
+    "form": [
+      "Hinge forward with a flat back, one hand on a bench if you like.",
+      "Raise your working upper arm so it is parallel to the floor, elbow bent at 90 degrees.",
+      "Extend your elbow until your arm is straight behind you, squeezing the triceps.",
+      "Lower the forearm back to 90 degrees without moving the upper arm."
+    ],
+    "mistakes": [
+      "Upper arm dropping",
+      "Swinging the weight",
+      "Going too heavy"
+    ],
+    "muscles": {
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "rear_delts",
+        "lower_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Tension peaks at lockout, so squeeze the shortened position."
+    }
+  },
+  {
+    "slug": "farmers-carry",
+    "name": "Farmer's Carry",
+    "aliases": [
+      "Farmer's Walk",
+      "Farmers Carry",
+      "Loaded Carry"
+    ],
+    "body_region": "full",
+    "pattern": "carry",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "kettlebell"
+    ],
+    "difficulty": "beginner",
+    "description": "Walking with a heavy weight in each hand. A simple full-body exercise for grip, traps and core stability.",
+    "form": [
+      "Deadlift a heavy dumbbell or kettlebell in each hand to standing.",
+      "Stand tall with shoulders back and down, core braced.",
+      "Walk with short, controlled steps for a set distance or time.",
+      "Set the weights down by hinging at the hips, not rounding your back."
+    ],
+    "mistakes": [
+      "Leaning or shrugging",
+      "Rounding the shoulders forward",
+      "Taking long, wobbly steps"
+    ],
+    "muscles": {
+      "primary": [
+        "forearms@iso",
+        "traps@iso"
+      ],
+      "secondary": [
+        "abs@iso",
+        "obliques@iso",
+        "upper_back@iso"
+      ],
+      "stabilizer": [
+        "glutes",
+        "quads",
+        "calves",
+        "glute_med"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "Long isometric holds for the grip, traps and trunk while the legs walk."
+    }
+  },
+  {
+    "slug": "dead-hang",
+    "name": "Dead Hang",
+    "aliases": [
+      "Bar Hang",
+      "Passive Hang"
+    ],
+    "body_region": "upper",
+    "pattern": "hang",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "pull-up bar"
+    ],
+    "difficulty": "beginner",
+    "description": "Hanging from a pull-up bar with straight arms for time. It builds grip strength and decompresses the shoulders and spine.",
+    "form": [
+      "Grip a pull-up bar overhand at shoulder width.",
+      "Hang with straight arms and feet off the floor.",
+      "Relax your shoulders toward your ears (passive) or pull them slightly down (active).",
+      "Hold for time, breathing steadily."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Bending the elbows",
+      "Holding your breath"
+    ],
+    "muscles": {
+      "primary": [
+        "forearms@iso"
+      ],
+      "secondary": [
+        "lats@iso"
+      ],
+      "stabilizer": [
+        "rotator_cuff"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "lengthened",
+      "stimulus": "Isometric grip hold with the lats and shoulders in a stretched position."
+    }
+  }
+]

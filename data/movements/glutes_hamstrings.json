@@ -1,0 +1,898 @@
+[
+  {
+    "slug": "romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "aliases": [
+      "RDL",
+      "Romanian DL",
+      "Barbell RDL",
+      "Dumbbell RDL"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "Starting from standing, you lower a barbell or dumbbells down your legs by pushing your hips back with soft knees, then stand back up. It is the go-to exercise for hamstring and glute size, loading them in a deep stretch.",
+    "form": [
+      "Stand tall holding the bar at your hips with an overhand grip, feet hip-width apart.",
+      "Unlock your knees slightly and keep that bend fixed.",
+      "Push your hips straight back and slide the bar down your thighs, keeping it close and your back flat.",
+      "Lower until you feel a strong hamstring stretch, usually mid-shin, without your back rounding.",
+      "Drive your hips forward to stand up, squeezing your glutes."
+    ],
+    "mistakes": [
+      "Rounding the back to get lower",
+      "Bending the knees too much so it becomes a deadlift",
+      "Letting the bar drift away from the legs",
+      "Overextending the lower back at the top"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "lower_back",
+        "adductors"
+      ],
+      "stabilizer": [
+        "forearms",
+        "upper_back",
+        "traps",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Slow eccentric into a loaded hamstring stretch is the main stimulus; the lower back holds an isometric brace."
+    }
+  },
+  {
+    "slug": "stiff-leg-deadlift",
+    "name": "Stiff-Legged Deadlift",
+    "aliases": [
+      "SLDL",
+      "Stiff Leg Deadlift",
+      "Straight-Leg Deadlift"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "description": "Similar to the RDL but with straighter legs and each rep starting or finishing from the floor. It puts an even longer stretch on the hamstrings.",
+    "form": [
+      "Stand with feet hip-width apart, bar over mid-foot.",
+      "Keep your knees nearly straight, just unlocked.",
+      "Hinge at the hips to lower the bar toward the floor with a flat back.",
+      "Stand back up by driving your hips forward."
+    ],
+    "mistakes": [
+      "Rounding the lower back",
+      "Locking the knees hard",
+      "Going deeper than your flexibility allows with a flat back"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "lower_back"
+      ],
+      "stabilizer": [
+        "forearms",
+        "upper_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Long eccentric hamstring stretch under load."
+    }
+  },
+  {
+    "slug": "single-leg-romanian-deadlift",
+    "name": "Single-Leg Romanian Deadlift",
+    "aliases": [
+      "Single-Leg RDL",
+      "SL RDL",
+      "One-Leg Deadlift"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "kettlebell",
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "description": "An RDL on one leg, with the other leg extending straight behind you as you hinge. It challenges balance and the side glutes as well as the hamstrings.",
+    "form": [
+      "Stand on one leg holding a dumbbell in the opposite hand, knee slightly bent.",
+      "Hinge forward at the hip, letting the free leg rise behind you in line with your torso.",
+      "Keep your hips square to the floor and back flat.",
+      "Lower until your torso is nearly parallel or you feel a strong hamstring stretch, then stand back up."
+    ],
+    "mistakes": [
+      "Hips rotating open",
+      "Rounding the back",
+      "Bending the standing knee too much"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "lower_back"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "calves",
+        "abs",
+        "obliques"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Eccentric hamstring stretch on one leg with isometric hip stabilization."
+    }
+  },
+  {
+    "slug": "hip-thrust",
+    "name": "Hip Thrust",
+    "aliases": [
+      "Barbell Hip Thrust",
+      "Glute Thrust"
+    ],
+    "body_region": "lower",
+    "pattern": "hip extension",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "description": "With your upper back on a bench and a barbell across your hips, you drive your hips up until your body is level. One of the best exercises for direct glute work.",
+    "form": [
+      "Sit with your upper back against a bench and a padded barbell over your hip crease.",
+      "Plant your feet about hip-width apart so your shins are vertical at the top.",
+      "Tuck your chin and drive through your heels to raise your hips until your torso is parallel to the floor.",
+      "Squeeze your glutes hard at the top, ribs down, then lower under control."
+    ],
+    "mistakes": [
+      "Arching the lower back instead of extending the hips",
+      "Feet too far out (hamstrings take over) or too close (quads)",
+      "Not reaching full hip extension"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "quads",
+        "adductors"
+      ],
+      "stabilizer": [
+        "abs",
+        "glute_med"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Peak tension at full hip extension; squeeze and pause in the shortened position."
+    }
+  },
+  {
+    "slug": "glute-bridge",
+    "name": "Glute Bridge",
+    "aliases": [
+      "Bridge",
+      "Hip Raise",
+      "Floor Bridge"
+    ],
+    "body_region": "lower",
+    "pattern": "hip extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your back with knees bent, you lift your hips until your body forms a straight line from shoulders to knees. A beginner-friendly glute exercise.",
+    "form": [
+      "Lie on your back with knees bent and feet flat, hip-width apart.",
+      "Brace your abs and press your lower back gently toward the floor.",
+      "Drive through your heels to lift your hips until your body is straight from shoulders to knees.",
+      "Squeeze your glutes for a second, then lower slowly."
+    ],
+    "mistakes": [
+      "Arching the lower back at the top",
+      "Pushing through the toes",
+      "Knees falling in or out"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "abs",
+        "glute_med"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Concentric hip extension with an isometric squeeze at the top."
+    }
+  },
+  {
+    "slug": "kettlebell-swing",
+    "name": "Kettlebell Swing",
+    "aliases": [
+      "KB Swing",
+      "Russian Kettlebell Swing",
+      "Two-Hand Swing"
+    ],
+    "body_region": "full",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "kettlebell"
+    ],
+    "difficulty": "intermediate",
+    "description": "Hinging the hips back and snapping them forward to swing a kettlebell to chest height. An explosive hip-power and conditioning exercise.",
+    "form": [
+      "Stand with feet slightly wider than shoulders, kettlebell a foot in front of you.",
+      "Hinge and hike the bell back between your legs like a football snap.",
+      "Snap your hips forward and squeeze your glutes to float the bell to chest height; arms just guide it.",
+      "Let the bell fall back and hinge to absorb it, then repeat."
+    ],
+    "mistakes": [
+      "Squatting the swing instead of hinging",
+      "Lifting with the arms",
+      "Leaning back at the top"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary": [
+        "lower_back",
+        "quads"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "forearms",
+        "upper_back",
+        "front_delts"
+      ]
+    },
+    "contraction": {
+      "emphasis": "plyometric",
+      "range": "full",
+      "stimulus": "Ballistic stretch-shortening cycle: the hamstrings load eccentrically on the backswing and fire concentrically into a hip snap."
+    }
+  },
+  {
+    "slug": "lying-leg-curl",
+    "name": "Lying Leg Curl",
+    "aliases": [
+      "Prone Leg Curl",
+      "Hamstring Curl",
+      "Leg Curl"
+    ],
+    "body_region": "lower",
+    "pattern": "knee flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying face-down on a machine, you curl a padded lever toward your glutes. It isolates the hamstrings at the knee.",
+    "form": [
+      "Lie face-down with your knees just off the edge of the pad and the roller above your heels.",
+      "Hold the handles and press your hips into the bench.",
+      "Curl your heels toward your glutes as far as you can.",
+      "Lower slowly until your legs are almost straight."
+    ],
+    "mistakes": [
+      "Hips lifting off the pad",
+      "Jerking the weight up",
+      "Dropping the weight on the way down"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "calves"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric hamstring work at the knee."
+    }
+  },
+  {
+    "slug": "seated-leg-curl",
+    "name": "Seated Leg Curl",
+    "aliases": [
+      "Seated Hamstring Curl"
+    ],
+    "body_region": "lower",
+    "pattern": "knee flexion",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "machine"
+    ],
+    "difficulty": "beginner",
+    "description": "A leg curl done seated. Sitting bends the hips, which puts the hamstrings in a more stretched position than the lying version.",
+    "form": [
+      "Sit with the back pad adjusted so your knees line up with the machine's pivot.",
+      "Lock the thigh pad down snugly and set the roller just above your heels.",
+      "Curl your legs down and back as far as possible.",
+      "Return slowly to straight legs."
+    ],
+    "mistakes": [
+      "Thigh pad loose so the hips lift",
+      "Short range",
+      "Leaning back"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "calves"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Concentric and eccentric hamstring work from a stretched hip position."
+    }
+  },
+  {
+    "slug": "nordic-hamstring-curl",
+    "name": "Nordic Hamstring Curl",
+    "aliases": [
+      "Nordic Curl",
+      "Nordics",
+      "Natural Glute-Ham Raise"
+    ],
+    "body_region": "lower",
+    "pattern": "knee flexion",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "advanced",
+    "description": "Kneeling with your ankles held down, you slowly lower your body toward the floor using only your hamstrings. A well-researched exercise for preventing hamstring injuries.",
+    "form": [
+      "Kneel on a pad with your ankles anchored under something sturdy or held by a partner.",
+      "Keep a straight line from knees to head with hips extended.",
+      "Lower your body toward the floor as slowly as possible, resisting with your hamstrings.",
+      "Catch yourself with your hands, then push back up and use your hamstrings to pull to the start."
+    ],
+    "mistakes": [
+      "Bending at the hips",
+      "Dropping fast after the first few inches",
+      "Not anchoring the ankles securely"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings@ecc"
+      ],
+      "secondary": [
+        "calves@ecc"
+      ],
+      "stabilizer": [
+        "glutes",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "An eccentric-only exercise: the hamstrings brake your bodyweight as they lengthen."
+    },
+    "video_exclude": [
+      "ghd"
+    ]
+  },
+  {
+    "slug": "cable-glute-kickback",
+    "name": "Cable Glute Kickback",
+    "aliases": [
+      "Glute Kickback",
+      "Cable Kickback"
+    ],
+    "body_region": "lower",
+    "pattern": "hip extension",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "cable"
+    ],
+    "difficulty": "beginner",
+    "description": "With an ankle strap on a low cable, you kick one leg straight back. It isolates the glutes on one side at a time.",
+    "form": [
+      "Attach an ankle cuff to a low pulley and face the machine, holding it for support.",
+      "Hinge slightly forward with a soft standing knee.",
+      "Kick the working leg back and up by squeezing your glute, without arching your lower back.",
+      "Return slowly to the start."
+    ],
+    "mistakes": [
+      "Arching the lower back to get more height",
+      "Swinging the leg",
+      "Rotating the hips open"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Concentric squeeze into hip extension."
+    }
+  },
+  {
+    "slug": "donkey-kick",
+    "name": "Donkey Kick",
+    "aliases": [
+      "Quadruped Hip Extension",
+      "Donkey Kicks"
+    ],
+    "body_region": "lower",
+    "pattern": "hip extension",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "On hands and knees, you kick one bent leg up toward the ceiling. A common at-home glute exercise.",
+    "form": [
+      "Start on all fours, hands under shoulders and knees under hips.",
+      "Keep the knee bent at 90 degrees and brace your abs.",
+      "Push your heel up toward the ceiling until your thigh is in line with your body.",
+      "Lower without letting the knee touch the floor."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Rotating the hips",
+      "Swinging fast"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "glute_med"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Concentric hip extension with a squeeze at the top."
+    }
+  },
+  {
+    "slug": "fire-hydrant",
+    "name": "Fire Hydrant",
+    "aliases": [
+      "Quadruped Hip Abduction",
+      "Fire Hydrants"
+    ],
+    "body_region": "lower",
+    "pattern": "hip abduction",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "On hands and knees, you lift one bent leg out to the side. It targets the side glutes.",
+    "form": [
+      "Start on all fours with a neutral spine.",
+      "Keeping the knee bent at 90 degrees, lift one leg out to the side.",
+      "Raise it as high as you can without tilting your torso.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Leaning the torso away",
+      "Rushing the reps",
+      "Rounding the back"
+    ],
+    "muscles": {
+      "primary": [
+        "glute_med"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "stabilizer": [
+        "abs",
+        "obliques"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Concentric hip abduction, hardest at the top."
+    }
+  },
+  {
+    "slug": "clamshell",
+    "name": "Clamshell",
+    "aliases": [
+      "Clam",
+      "Clamshells",
+      "Banded Clamshell"
+    ],
+    "body_region": "lower",
+    "pattern": "hip rotation",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "Lying on your side with knees bent, you open your top knee like a clam while keeping your feet together. A rehab favorite for the side glutes.",
+    "form": [
+      "Lie on your side with hips and knees bent about 45 degrees, feet together.",
+      "Rest your head on your arm and stack your hips.",
+      "Keeping your feet touching, lift your top knee as high as you can without rolling the hips back.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Rolling the pelvis backward",
+      "Lifting the feet apart",
+      "Moving too fast"
+    ],
+    "muscles": {
+      "primary": [
+        "glute_med"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "stabilizer": [
+        "obliques"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Light concentric external rotation and abduction."
+    },
+    "video_names": [
+      "Clamshell",
+      "Clam Shell",
+      "Clamshells"
+    ],
+    "video_query": "clamshell glute exercise how to"
+  },
+  {
+    "slug": "single-leg-abducted-hinge",
+    "name": "Single-Leg Abducted Hinge",
+    "aliases": [
+      "SL Abducted Hinge",
+      "Abducted Hinge",
+      "Single-Leg Abducted RDL"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "kettlebell",
+      "dumbbell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "description": "A single-leg hinge with the free leg straight out to the side, resting on a bench. The side support makes balancing easier than a single-leg RDL, so you can load the standing leg's glutes and hamstrings while working on keeping the hips square.",
+    "form": [
+      "Stand beside a bench holding a kettlebell or dumbbell, and rest the inside of the far foot on it with that leg straight out to the side.",
+      "Put your weight on the standing leg with a slight bend in the knee.",
+      "Push your hips back and hinge forward with a flat back, lowering the weight toward the floor in front of the standing foot.",
+      "Keep the raised leg out to the side and your hips square; don't let the pelvis twist toward the bench.",
+      "Drive through the standing foot to stand back up; finish your reps, then switch sides."
+    ],
+    "mistakes": [
+      "Rounding the back to reach lower",
+      "Letting the hips rotate toward the raised leg",
+      "Pushing down hard through the raised leg instead of the standing one",
+      "Locking the standing knee"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary": [
+        "glute_med",
+        "adductors"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "obliques",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Like the RDL, the standing leg's hamstrings and glutes are loaded hardest in the stretched bottom position on the lowering; the glute med and core hold the hips square isometrically."
+    },
+    "video_names": [
+      "Abducted Hinge"
+    ]
+  },
+  {
+    "slug": "hip-airplane",
+    "name": "Hip Airplane",
+    "aliases": [
+      "Hip Airplanes",
+      "Single-Leg Hip Airplane"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "description": "A single-leg hinge in which the pelvis rotates open at the bottom: the free-leg side lifts toward the ceiling, abducting and externally rotating the standing hip. It trains the glute med and deep hip rotators to control the pelvis over one leg, which carries over to running, cutting and single-leg lifts.",
+    "form": [
+      "Stand on one leg with a soft knee, hands on your hips or one hand lightly on a wall or stick for balance.",
+      "Hinge forward as the free leg reaches back until your torso is close to parallel, hips square to the floor.",
+      "Keeping the standing knee still and pointing forward, rotate your pelvis open: lift the free-side hip up and out so your chest turns to the side.",
+      "Rotate back down until your hips are square again, controlling it with the standing-side glute.",
+      "Stand back up by driving the standing hip forward; finish your reps, then switch legs."
+    ],
+    "mistakes": [
+      "Turning the standing knee and foot instead of the pelvis",
+      "Rounding the back during the hinge",
+      "Rushing the rotation and losing balance",
+      "Locking the standing knee"
+    ],
+    "muscles": {
+      "primary": [
+        "glute_med",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "adductors@ecc"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "obliques",
+        "calves",
+        "quads"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "The glute med and glute max open the pelvis concentrically and control its return eccentrically while the hip is flexed in the hinge; the foot, calf and core balance isometrically."
+    },
+    "video_names": [
+      "Hip Airplane",
+      "Hip Airplanes"
+    ]
+  },
+  {
+    "slug": "kickstand-rdl",
+    "name": "Kickstand RDL",
+    "aliases": [
+      "B-Stance RDL",
+      "Staggered-Stance RDL",
+      "Kickstand Romanian Deadlift"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "kettlebell",
+      "barbell"
+    ],
+    "difficulty": "beginner",
+    "description": "A Romanian deadlift with one foot back on its toes as a kickstand, so most of the weight is on the front leg. It gives most of the benefit of a single-leg RDL with far less balance demand.",
+    "form": [
+      "Stand with the front foot flat and the back foot a half step behind, heel up, lightly on the ball of the foot.",
+      "Hold dumbbells or a barbell in front of your thighs; keep about 80% of your weight on the front leg.",
+      "Push your hips back with a soft front knee, sliding the weight down the front leg with a flat back.",
+      "Stop when you feel a strong hamstring stretch, around mid-shin.",
+      "Drive your hips forward to stand tall; finish your reps, then switch legs."
+    ],
+    "mistakes": [
+      "Pushing evenly through both legs",
+      "Rounding the back",
+      "Bending the front knee into a squat",
+      "Letting the hips rotate open"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "lower_back@iso",
+        "adductors"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "forearms",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "lengthened",
+      "stimulus": "Like the RDL, the hamstrings and glutes are loaded hardest in the stretched bottom position on the lowering; the glute med keeps the pelvis level."
+    },
+    "video_names": [
+      "Kickstand RDL",
+      "Kickstand Romanian Deadlift",
+      "B-Stance RDL",
+      "B Stance RDL",
+      "Staggered Stance RDL"
+    ]
+  },
+  {
+    "slug": "single-leg-glute-bridge",
+    "name": "Single-Leg Glute Bridge",
+    "aliases": [
+      "SL Glute Bridge",
+      "One-Leg Glute Bridge",
+      "Single-Leg Bridge"
+    ],
+    "body_region": "lower",
+    "pattern": "hip extension",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "description": "A glute bridge driving through one foot with the other leg lifted. It doubles the load on the working glute without equipment and exposes left-right differences.",
+    "form": [
+      "Lie on your back with knees bent and feet flat, then lift one foot and hold that knee toward your chest or extend the leg.",
+      "Brace your core and push through the heel of the planted foot.",
+      "Lift your hips until your body forms a straight line from shoulders to knee, keeping the pelvis level.",
+      "Squeeze the glute for a second at the top, then lower slowly.",
+      "Finish your reps, then switch legs."
+    ],
+    "mistakes": [
+      "Hips dropping or rotating to one side",
+      "Arching the lower back at the top",
+      "Pushing through the toes",
+      "Rushing the reps"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "obliques",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "shortened",
+      "stimulus": "Concentric hip extension peaking with the glute fully shortened at the top; the glute med keeps the pelvis level isometrically."
+    },
+    "video_names": [
+      "Single Leg Glute Bridge",
+      "Single-Leg Glute Bridge",
+      "One Leg Glute Bridge",
+      "Single Leg Bridge",
+      "SL Glute Bridge"
+    ]
+  },
+  {
+    "slug": "lateral-band-walk",
+    "name": "Lateral Band Walk",
+    "aliases": [
+      "Banded Side Walk",
+      "Band Side Step",
+      "Banded Lateral Walk",
+      "Side Band Walk"
+    ],
+    "body_region": "lower",
+    "pattern": "hip abduction",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "band"
+    ],
+    "difficulty": "beginner",
+    "description": "Side-stepping in a quarter squat with a mini band around the legs. A staple warm-up and glute med exercise for hip and knee control.",
+    "form": [
+      "Place a mini band just above your knees or around your ankles; around the feet is hardest.",
+      "Feet hip-width apart, sit into a quarter squat with chest up and knees pushed out over your toes.",
+      "Step sideways with one foot, then follow with the other, keeping tension on the band so the feet never touch.",
+      "Stay low and keep your toes pointing forward; take equal steps in both directions."
+    ],
+    "mistakes": [
+      "Standing up tall between steps",
+      "Letting the knees collapse inward",
+      "Swaying the torso side to side",
+      "Turning the toes out"
+    ],
+    "muscles": {
+      "primary": [
+        "glute_med"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "stabilizer": [
+        "quads",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "The glute med abducts the leading leg concentrically and controls the trailing leg eccentrically, while also working isometrically to keep the band taut."
+    }
+  }
+]

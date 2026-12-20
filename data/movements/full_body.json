@@ -1,0 +1,190 @@
+[
+  {
+    "slug": "burpee",
+    "name": "Burpee",
+    "aliases": ["Burpees", "Squat Thrust"],
+    "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "bodyweight",
+    "equipment": ["bodyweight"], "difficulty": "beginner",
+    "description": "A squat, kick back to a plank, push-up, jump the feet back in, and jump up. A full-body conditioning exercise.",
+    "form": [
+      "Stand with feet shoulder-width apart.",
+      "Squat down and place your hands on the floor.",
+      "Jump your feet back into a plank and lower your chest to the floor (or do a push-up).",
+      "Push up, jump your feet back toward your hands, then jump up with arms overhead."
+    ],
+    "mistakes": ["Hips sagging in the plank", "Landing hard on the feet", "Skipping full hip extension at the top"],
+    "muscles": {"primary": ["quads", "chest", "glutes"], "secondary": ["triceps", "front_delts", "calves", "hip_flexors"], "stabilizer": ["abs", "deep_core"]},
+    "contraction": {"emphasis": "plyometric", "range": "full", "stimulus": "Repeated stretch-shortening jumps and a push-up; mainly a conditioning stimulus."}
+  },
+  {
+    "slug": "jumping-jack",
+    "name": "Jumping Jack",
+    "aliases": ["Jumping Jacks", "Star Jump"],
+    "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "bodyweight",
+    "equipment": ["bodyweight"], "difficulty": "beginner",
+    "description": "Jumping your feet out wide while raising your arms overhead, then back together. A simple warm-up and cardio move.",
+    "form": [
+      "Stand with feet together and arms at your sides.",
+      "Jump your feet out to slightly wider than shoulders while raising your arms overhead.",
+      "Jump back to the start.",
+      "Stay light on the balls of your feet."
+    ],
+    "mistakes": ["Landing flat-footed and heavy", "Knees locked", "Half arm swings"],
+    "muscles": {"primary": ["calves", "side_delts"], "secondary": ["glute_med", "adductors", "quads"], "stabilizer": ["abs"]},
+    "contraction": {"emphasis": "plyometric", "range": "mid", "stimulus": "Light, repetitive stretch-shortening cycles; mainly cardio."}
+  },
+  {
+    "slug": "high-knees",
+    "name": "High Knees",
+    "aliases": ["High Knee Run", "Running in Place"],
+    "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "bodyweight",
+    "equipment": ["bodyweight"], "difficulty": "beginner",
+    "description": "Running in place while driving your knees up to hip height. A cardio and warm-up drill.",
+    "form": [
+      "Stand tall with feet hip-width apart.",
+      "Run in place, driving each knee up to hip height.",
+      "Pump your arms and land softly on the balls of your feet.",
+      "Keep your torso upright."
+    ],
+    "mistakes": ["Leaning back", "Knees not reaching hip height", "Landing heavily"],
+    "muscles": {"primary": ["hip_flexors", "calves"], "secondary": ["quads", "abs"], "stabilizer": ["glute_med"]},
+    "contraction": {"emphasis": "plyometric", "range": "mid", "stimulus": "Fast, repeated hip flexion and ankle springs; conditioning."}
+  },
+  {
+    "slug": "thruster",
+    "name": "Thruster",
+    "aliases": ["Barbell Thruster", "Dumbbell Thruster", "Squat to Press"],
+    "body_region": "full", "pattern": "squat", "mechanic": "compound", "load": "weighted",
+    "equipment": ["barbell", "dumbbell"], "difficulty": "intermediate",
+    "description": "A front squat that flows straight into an overhead press in one movement. Popular in CrossFit and conditioning circuits.",
+    "form": [
+      "Hold a barbell in the front rack (or dumbbells at your shoulders), feet shoulder-width.",
+      "Squat down to at least parallel with elbows up and chest tall.",
+      "Drive up explosively and use that momentum to press the weight overhead.",
+      "Lower the weight back to your shoulders as you go into the next squat."
+    ],
+    "mistakes": ["Pressing before the hips finish extending", "Elbows dropping in the squat", "Bar drifting forward overhead"],
+    "muscles": {"primary": ["quads", "glutes", "front_delts"], "secondary": ["triceps", "upper_chest", "side_delts"], "stabilizer": ["abs", "deep_core", "upper_back", "lower_back"]},
+    "contraction": {"emphasis": "concentric", "range": "full", "stimulus": "Powerful concentric drive from the legs through the press."}
+  },
+  {
+    "slug": "power-clean",
+    "name": "Power Clean",
+    "aliases": ["Clean", "Barbell Clean", "Hang Clean"],
+    "body_region": "full", "pattern": "olympic", "mechanic": "compound", "load": "weighted",
+    "equipment": ["barbell"], "difficulty": "advanced",
+    "description": "An Olympic lift where you pull the barbell explosively from the floor and catch it on your front shoulders in a quarter squat. It builds power for sports.",
+    "form": [
+      "Set up as for a deadlift with a shoulder-width grip, bar over mid-foot.",
+      "Push the bar off the floor and keep it close as it passes your knees.",
+      "When the bar reaches mid-thigh, jump explosively by extending your hips, knees and ankles and shrugging.",
+      "Pull yourself under the bar and whip your elbows forward to catch it on your shoulders in a quarter squat.",
+      "Stand up to finish."
+    ],
+    "mistakes": ["Pulling with the arms early", "Bar swinging away from the body", "Catching with elbows low"],
+    "muscles": {"primary": ["glutes", "quads", "hamstrings", "traps"], "secondary": ["lower_back", "upper_back", "calves", "front_delts"], "stabilizer": ["abs", "deep_core", "forearms"]},
+    "contraction": {"emphasis": "concentric", "range": "full", "stimulus": "Maximum-speed concentric triple extension, then an eccentric catch."}
+  },
+  {
+    "slug": "turkish-get-up",
+    "name": "Turkish Get-Up",
+    "aliases": ["TGU", "Get-Up", "Kettlebell Get-Up"],
+    "body_region": "full", "pattern": "carry", "mechanic": "compound", "load": "weighted",
+    "equipment": ["kettlebell", "dumbbell"], "difficulty": "intermediate",
+    "description": "Holding a kettlebell overhead with a locked arm, you move from lying down to standing and back in a set sequence. It builds shoulder stability and whole-body control.",
+    "form": [
+      "Lie on your back with a kettlebell pressed up in one hand, same-side knee bent.",
+      "Roll onto the opposite elbow, then hand, keeping your eyes on the bell.",
+      "Bridge your hips up and sweep your straight leg under you into a half-kneeling position.",
+      "Stand up from the lunge, then reverse each step to return to the floor."
+    ],
+    "mistakes": ["Taking your eyes off the bell", "Letting the arm bend", "Rushing the transitions"],
+    "muscles": {"primary": ["front_delts@iso", "rotator_cuff@iso", "obliques"], "secondary": ["glutes", "quads", "triceps@iso", "abs"], "stabilizer": ["serratus", "deep_core", "upper_back"]},
+    "contraction": {"emphasis": "isometric", "range": "full", "stimulus": "The loaded shoulder holds isometrically while the trunk and legs move slowly through each position."}
+  },
+  {
+    "slug": "wall-ball",
+    "name": "Wall Ball",
+    "aliases": ["Wall Ball Shot", "Wall Balls"],
+    "body_region": "full", "pattern": "squat", "mechanic": "compound", "load": "weighted",
+    "equipment": ["medicine ball", "wall"], "difficulty": "beginner",
+    "description": "Squatting with a medicine ball at your chest and throwing it to a target high on a wall as you stand, then catching it into the next squat.",
+    "form": [
+      "Stand an arm's length from a wall holding a medicine ball at your chest.",
+      "Squat to at least parallel with chest up.",
+      "Drive up and throw the ball to the target as your legs extend.",
+      "Catch the ball and ride it straight down into the next squat."
+    ],
+    "mistakes": ["Throwing with the arms only", "Standing too close or too far from the wall", "Shallow squats"],
+    "muscles": {"primary": ["quads", "glutes"], "secondary": ["front_delts", "triceps"], "stabilizer": ["abs", "upper_back"]},
+    "contraction": {"emphasis": "plyometric", "range": "full", "stimulus": "Eccentric catch into the squat flows into an explosive concentric throw."}
+  },
+  {
+    "slug": "medicine-ball-slam",
+    "name": "Medicine Ball Slam",
+    "aliases": ["Ball Slam", "Slam Ball", "Med Ball Slam"],
+    "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "weighted",
+    "equipment": ["medicine ball"], "difficulty": "beginner",
+    "description": "Lifting a slam ball overhead and throwing it into the ground as hard as you can. A power and conditioning exercise.",
+    "form": [
+      "Stand with feet shoulder-width apart holding a slam ball at your waist.",
+      "Raise the ball overhead, rising onto your toes.",
+      "Slam it straight down in front of you, bending at the hips and knees and contracting your abs.",
+      "Squat to pick it up and repeat."
+    ],
+    "mistakes": ["Using a bouncy ball that rebounds into your face", "Rounding the back to pick it up", "Only using the arms"],
+    "muscles": {"primary": ["lats", "abs"], "secondary": ["triceps", "front_delts", "glutes"], "stabilizer": ["deep_core", "quads"]},
+    "contraction": {"emphasis": "concentric", "range": "full", "stimulus": "Explosive concentric trunk flexion and shoulder extension."}
+  },
+  {
+    "slug": "battle-rope-waves",
+    "name": "Battle Rope Waves",
+    "aliases": ["Battle Ropes", "Rope Waves", "Alternating Waves"],
+    "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "weighted",
+    "equipment": ["battle rope"], "difficulty": "beginner",
+    "description": "Holding the ends of a heavy anchored rope, you whip your arms up and down to send waves along it. A high-intensity upper-body conditioning drill.",
+    "form": [
+      "Hold one end of the rope in each hand and step back until there's slight slack.",
+      "Stand in a quarter squat, chest up, core braced.",
+      "Move your arms up and down rapidly, alternating or together, to create continuous waves.",
+      "Keep the waves reaching the anchor while breathing steadily."
+    ],
+    "mistakes": ["Standing upright with locked knees", "Using only the wrists", "Rounding the back"],
+    "muscles": {"primary": ["front_delts", "side_delts"], "secondary": ["biceps", "triceps", "forearms", "upper_back"], "stabilizer": ["abs", "deep_core", "quads@iso", "glutes@iso"]},
+    "contraction": {"emphasis": "balanced", "range": "mid", "stimulus": "Fast concentric and eccentric shoulder work; the legs and core hold a quarter squat isometrically."}
+  },
+  {
+    "slug": "bear-crawl",
+    "name": "Bear Crawl",
+    "aliases": ["Bear Crawls", "Bear Walk"],
+    "body_region": "full", "pattern": "crawl", "mechanic": "compound", "load": "bodyweight",
+    "equipment": ["bodyweight"], "difficulty": "beginner",
+    "description": "Crawling on hands and feet with your knees hovering just off the floor. It builds core stability, shoulder endurance and coordination.",
+    "form": [
+      "Start on hands and knees, then lift your knees an inch or two off the floor.",
+      "Keep your back flat and hips level.",
+      "Move forward by stepping one hand and the opposite foot at the same time.",
+      "Take small steps and keep your knees low."
+    ],
+    "mistakes": ["Hips piking up high", "Hips swaying side to side", "Moving same-side hand and foot"],
+    "muscles": {"primary": ["front_delts@iso", "abs@iso", "deep_core@iso"], "secondary": ["quads", "triceps@iso", "hip_flexors"], "stabilizer": ["serratus", "glutes", "obliques"]},
+    "contraction": {"emphasis": "isometric", "range": "mid", "stimulus": "Core and shoulders hold isometrically while the limbs move in small steps."}
+  },
+  {
+    "slug": "sled-push",
+    "name": "Sled Push",
+    "aliases": ["Prowler Push", "Sled Drive"],
+    "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "weighted",
+    "equipment": ["sled"], "difficulty": "beginner",
+    "description": "Leaning into a weighted sled and driving it across the floor with powerful steps. It builds leg drive and conditioning with very little soreness, because there is almost no eccentric phase.",
+    "form": [
+      "Grip the sled's poles with arms extended (or bent for a lower position), body leaning forward at about 45 degrees.",
+      "Keep your back flat and core braced.",
+      "Drive forward with short, powerful steps, pushing through the balls of your feet.",
+      "Keep a steady pace for the set distance."
+    ],
+    "mistakes": ["Hips too high so you lose leg drive", "Rounding the back", "Long, slow strides"],
+    "muscles": {"primary": ["quads", "glutes"], "secondary": ["calves", "hamstrings"], "stabilizer": ["abs", "deep_core", "triceps", "front_delts"]},
+    "contraction": {"emphasis": "concentric", "range": "mid", "stimulus": "Almost purely concentric leg drive with no lowering phase."}
+  }
+]

@@ -1,0 +1,120 @@
+# workout-app
+
+A database of common workout movements: names, nicknames, form instructions,
+muscles worked, how each muscle is worked (concentric / eccentric / isometric),
+and a YouTube form demo under 60 seconds.
+
+- `workouts.db`: the SQLite database, built from the JSON in `data/`
+- `data/movements/*.json`: the movements, one file per body area (edit these)
+- `data/muscles.json`: the 26 muscle groups movements refer to
+- `data/videos.json`: the chosen demo video per movement (written by `find_videos.py`)
+
+## Rebuild
+
+```bash
+python3 scripts/build_db.py
+```
+
+The build checks the data (unknown muscles, duplicate names, bad enum values,
+videos of 60 s or longer) and refuses to write the database if anything is off.
+
+## Explore
+
+```bash
+python3 scripts/explore.py          # opens http://127.0.0.1:8765
+```
+
+A local page for browsing the database (`explorer/index.html`, served by
+`scripts/explore.py` over a read-only connection):
+
+- **Movements**: search names, nicknames and muscles; filter by muscle (and its
+  role and contraction type), body region, difficulty, mechanic, load, pattern,
+  equipment, contraction and range emphasis. Each movement shows its stimulus,
+  muscles with concentric / eccentric / isometric marks, form steps, mistakes
+  and the demo video. `/` focuses search, ↑/↓ move through the list.
+- **Muscles**: how often each muscle is trained as primary, secondary or
+  stabilizer, and which movements do it.
+- **Tables & SQL**: every table and view with row counts and schema, and a
+  read-only SQL console with the example queries below.
+
+After a rebuild, refresh the page to see the new data.
+
+## Videos
+
+```bash
+python3 scripts/find_videos.py                      # find videos for movements that lack one
+python3 scripts/find_videos.py --only plank --show 8 # re-pick one, printing the top candidates
+python3 scripts/find_videos.py --verify             # re-check every stored link still works
+python3 scripts/find_videos.py --pin z-press O3q4jODvgnI  # store a hand-picked video (checked first)
+```
+
+`find_videos.py` searches YouTube (no API key needed), keeps videos under 60 s
+whose title names the movement (or one of its nicknames) without naming a
+different variation (for example, "Reverse Pec Deck" is rejected for Pec Deck),
+ranks them by view count with a boost for form-tutorial wording and reputable
+channels (NASM, Nuffield Health, PureGym, ...), then confirms the pick on its
+watch page (playable, under 60 s) and via oEmbed (embeddable). To steer a
+movement's search, add `"video_query": "..."` to its JSON entry and re-run with
+`--only <slug>` (`video_query` may also be a list of queries). To choose a video
+by hand, use `--pin <slug> <youtube id>`; pinned videos are skipped by later
+searches unless named with `--only`.
+
+## Schema
+
+| table | what's in it |
+| --- | --- |
+| `movements` | name, description, body region, movement pattern, compound/isolation, weighted/bodyweight, difficulty, contraction emphasis, range emphasis, stimulus notes, video |
+| `movement_aliases` | nicknames (RDL, Butterfly, OHP, ...) |
+| `movement_form_steps` | numbered form instructions |
+| `movement_mistakes` | common form mistakes |
+| `movement_equipment` | equipment used |
+| `muscles` | muscle groups with anatomical names and region |
+| `movement_muscles` | which muscles a movement works, their role (primary / secondary / stabilizer), and whether each works concentrically, eccentrically and/or isometrically, or is stretched |
+| `movement_overview` (view) | one flattened row per movement, for browsing |
+| `movement_muscle_actions` (view) | one row per movement-muscle pair with the contraction spelled out |
+| `movement_search` (FTS5) | full-text search over names, nicknames and descriptions |
+
+What a movement does to the muscles is recorded at two levels:
+
+- **Per movement:** `contraction_emphasis` is where the stimulus mostly comes
+  from (`concentric`, `eccentric`, `isometric`, `balanced`, `plyometric` for
+  stretch-shortening work like jumps and swings, `mobility` for stretches and
+  mobility drills, whose goal is range of motion rather than load); `range_emphasis` is the muscle
+  length where tension peaks (`lengthened`, `mid`, `shortened`, `full`);
+  `stimulus` explains it in a sentence.
+- **Per muscle:** `movement_muscles.concentric / eccentric / isometric /
+  stretched`. `stretched` marks the muscles a mobility drill lengthens (the hip
+  flexors in a hip flexor stretch), written `muscle@str` in the JSON. Prime
+  movers in dynamic exercises work both concentrically and eccentrically,
+  stabilizers isometrically, holds (plank, wall sit) isometrically, and the
+  Nordic curl's hamstrings eccentrically only.
+
+## Example queries
+
+```sql
+-- Look up by nickname
+SELECT m.name FROM movements m JOIN movement_aliases a ON a.movement_id = m.id
+WHERE a.alias = 'RDL' COLLATE NOCASE;
+
+-- Every movement that hits the hamstrings as a primary mover, with its video
+SELECT m.name, m.contraction_emphasis, m.video_url
+FROM movements m
+JOIN movement_muscles mm ON mm.movement_id = m.id
+JOIN muscles mu ON mu.id = mm.muscle_id
+WHERE mu.slug = 'hamstrings' AND mm.role = 'primary';
+
+-- Bodyweight core exercises that train the abs isometrically
+SELECT DISTINCT m.name
+FROM movements m
+JOIN movement_muscles mm ON mm.movement_id = m.id
+JOIN muscles mu ON mu.id = mm.muscle_id
+WHERE m.load_type = 'bodyweight' AND mu.slug = 'abs' AND mm.isometric = 1;
+
+-- Full-text search
+SELECT m.name FROM movement_search s JOIN movements m ON m.id = s.rowid
+WHERE movement_search MATCH 'butterfly';
+
+-- Form steps for one movement
+SELECT step, instruction FROM movement_form_steps
+WHERE movement_id = (SELECT id FROM movements WHERE slug = 'back-squat') ORDER BY step;
+```
