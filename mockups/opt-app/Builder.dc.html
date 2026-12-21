@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coach week builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#115E59}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E3E1DA;border-radius:12px;background:#FFFFFF;font-size:13px}
+.t th,.t td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #EFEDE7}
+.t thead th{background:#F6F5F1;font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#5B6168}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #1C1F23; display: flex; flex-wrap: wrap">
+
+<aside style="flex: 1 1 200px; max-width: 240px; box-sizing: border-box; padding: 24px 16px; background: #1C1F23; color: #E8E6E0; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; padding: 0 8px 16px; color: #FFFFFF">OPT Coach</div>
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #9BA1A8; padding: 0 8px 4px">CLIENTS</div>
+<a href="#" style="display: flex; justify-content: space-between; padding: 10px 8px; border-radius: 8px; background: #2D3238; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Yang<span style="font-size: 12px; color: #9BA1A8">Ph 2 + 5</span></a>
+<a href="#" style="display: flex; justify-content: space-between; padding: 10px 8px; border-radius: 8px; color: #E8E6E0; text-decoration: none; font-size: 14px">Alice<span style="font-size: 12px; color: #9BA1A8">Ph 2</span></a>
+<a href="#" style="display: flex; justify-content: space-between; padding: 10px 8px; border-radius: 8px; color: #E8E6E0; text-decoration: none; font-size: 14px">Carmen<span style="font-size: 12px; color: #FDBA74">1 pain flag</span></a>
+<a href="#" style="display: flex; justify-content: space-between; padding: 10px 8px; border-radius: 8px; color: #E8E6E0; text-decoration: none; font-size: 14px">Jennifer<span style="font-size: 12px; color: #9BA1A8">Ph 3</span></a>
+<div style="height: 1px; background: #2D3238; margin: 12px 0"></div>
+<a href="#" style="padding: 8px; color: #C9C6BE; text-decoration: none; font-size: 14px">Exercise library</a>
+<a href="#" style="padding: 8px; color: #C9C6BE; text-decoration: none; font-size: 14px">Templates</a>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #5B6168">Yang · Week of Dec 21 · <span style="font-weight: 600; color: #9A3412">Draft — copied from Dec 14</span></div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Monday · Upper-body strength</h1>
+<div style="font-size: 13px; color: #3F454C">Office Gym · Phase 2 + 5 · Goal: strength, daily energy, shoulder stability</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="height: 44px; padding: 0 16px; border: 1.5px solid #CFCCC3; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #1C1F23">Preview as client</button>
+<button type="button" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #0F766E; font: inherit; font-size: 14px; font-weight: 600; color: #FFFFFF">Publish week</button>
+</div>
+</div>
+
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<div style="padding: 8px 14px; border-radius: 999px; background: #1C1F23; color: #FFFFFF; font-size: 13px; font-weight: 600">Monday</div>
+<div style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E1DA; font-size: 13px; font-weight: 500">Thursday</div>
+<div style="padding: 8px 14px; border-radius: 999px; border: 1px dashed #CFCCC3; font-size: 13px; color: #5B6168">+ Add session</div>
+</div>
+
+<div style="display: flex; justify-content: space-between; padding: 12px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3E1DA; font-size: 13px">
+<div><span style="font-weight: 600">Warm-up</span> · Treadmill 3 min, bench lat stretch, wall slides &nbsp;·&nbsp; <span style="font-weight: 600">Activation</span> · Prone YTW, scapular push-ups</div>
+<a href="#" style="font-weight: 600">Edit</a>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 15px">Chest Power Superset <span style="font-weight: 500; color: #5B6168">· Contrast pair · Phase 5 · 3 rounds · rest 60–90s</span></h2>
+<a href="#" style="font-size: 13px; font-weight: 600">+ Exercise</a>
+</div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 30%">Exercise</th><th scope="col" style="width: 8%">Reps</th><th scope="col" style="width: 10%">Tempo</th><th scope="col" style="width: 8%">RPE</th><th scope="col" style="width: 14%">Load</th><th scope="col" style="width: 30%">Cue</th></tr></thead>
+<tbody>
+<tr><td><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><div style="font-weight: 600">A · DB bench press</div><button type="button" aria-label="Swap exercise" style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border: 1px solid #CFCCC3; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; color: #0F766E"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="m17 20 4-4-4-4"></path><path d="M21 16H7"></path></svg>Swap</button></div></td><td>6–8</td><td>2 / 0 / 1</td><td>8</td><td><span style="padding: 3px 7px; border-radius: 6px; background: #DDF1EE; color: #0F5E57; font-weight: 600">45 → 50 lb</span></td><td style="color: #3F454C">Feet planted; forearms near vertical</td></tr>
+<tr><td><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><div style="font-weight: 600">B · Explosive push-ups</div><button type="button" aria-label="Swap exercise" style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border: 1px solid #CFCCC3; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; color: #0F766E"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="m17 20 4-4-4-4"></path><path d="M21 16H7"></path></svg>Swap</button></div></td><td>6–8</td><td>1 / 0 / X</td><td>7–8</td><td>Body weight</td><td style="color: #3F454C">Controlled down, fast up</td></tr>
+</tbody>
+</table>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 15px">Lats Strength / Stability <span style="font-weight: 500; color: #5B6168">· Superset · Phase 2 · 2 rounds · rest 45–60s</span></h2>
+<a href="#" style="font-size: 13px; font-weight: 600">+ Exercise</a>
+</div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 30%">Exercise</th><th scope="col" style="width: 8%">Reps</th><th scope="col" style="width: 10%">Tempo</th><th scope="col" style="width: 8%">RPE</th><th scope="col" style="width: 14%">Load</th><th scope="col" style="width: 30%">Cue</th></tr></thead>
+<tbody>
+<tr><td><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><div style="font-weight: 600">A · Bench-supported DB row</div><button type="button" aria-label="Swap exercise" style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border: 1px solid #CFCCC3; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; color: #0F766E"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="m17 20 4-4-4-4"></path><path d="M21 16H7"></path></svg>Swap</button></div></td><td>8 / side</td><td>2 / 0 / 1</td><td>8</td><td>35 lb</td><td style="color: #3F454C">Elbow to back pocket, no torso rotation</td></tr>
+<tr><td><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><div style="font-weight: 600"><span style="text-decoration: line-through; color: #6B7178">B · Plank DB row</span><br><span style="color: #0F766E">Half-kneeling cable row</span></div><button type="button" aria-label="Swap exercise" style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border: 1px solid #CFCCC3; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; color: #0F766E"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="m17 20 4-4-4-4"></path><path d="M21 16H7"></path></svg>Swap</button></div></td><td>8 / side</td><td>2 / 1 / 2</td><td>7</td><td>Light</td><td style="color: #3F454C">Hips square; resist rotation</td></tr>
+</tbody>
+</table>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #0F766E">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<div style="font-size: 14px; font-weight: 600">Swap B · Plank DB row</div>
+<div style="font-size: 12px; color: #5B6168">Matching: horizontal pull · anti-rotation · Office Gym equipment</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5B6168">Search library<input type="text" placeholder="Search by name, muscle or pattern" style="height: 38px; padding: 0 10px; border: 1px solid #CFCCC3; border-radius: 8px; font: inherit; font-size: 13px; color: #1C1F23"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+<div style="padding: 10px 12px; border-radius: 8px; background: #DDF1EE; color: #0F5E57"><span style="font-weight: 600">Half-kneeling cable row</span> · selected<br><span style="color: #3F454C">Not done in 6 wks</span></div>
+<div style="padding: 10px 12px; border-radius: 8px; background: #F6F5F1"><span style="font-weight: 600">Single-arm cable row</span><br><span style="color: #5B6168">Last done Nov 30</span></div>
+<div style="padding: 10px 12px; border-radius: 8px; background: #F6F5F1"><span style="font-weight: 600">TRX inverted row</span><br><span style="color: #5B6168">Progression · harder</span></div>
+<div style="padding: 10px 12px; border-radius: 8px; background: #F6F5F1"><span style="font-weight: 600">★ Renegade row</span><br><span style="color: #5B6168">Yang favorite</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #5B6168"><span>Sets, reps, tempo and RPE carry over; cues update from the library.</span><a href="#" style="font-weight: 600">Not in library? + Create new exercise</a></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 15px">Finisher <span style="font-weight: 500; color: #5B6168">· Interval · Client's choice · optional</span></h2>
+<a href="#" style="font-size: 13px; font-weight: 600">Edit</a>
+</div>
+<div style="padding: 12px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3E1DA; font-size: 13px">Rowing Tabata · 20s work @ RPE 8–9 / 10s easy × 8 rounds</div>
+</section>
+</main>
+
+<aside style="flex: 1 1 320px; max-width: 380px; box-sizing: border-box; padding: 28px 24px; background: #FFFFFF; border-left: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Suggestions</h2>
+<div style="font-size: 12px; color: #5B6168">Only you see these. Nothing changes until you accept.</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; border: 1px solid #E3E1DA">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #3F454C">COVERAGE · LAST 3 WKS</div><div style="font-size: 11px; color: #5B6168">Updates as you edit</div></div>
+<div style="display: grid; grid-template-columns: 72px repeat(3, minmax(0, 1fr)); gap: 4px"><div></div><div style="font-size: 11px; font-weight: 600; color: #5B6168; text-align: center">Upper</div><div style="font-size: 11px; font-weight: 600; color: #5B6168; text-align: center">Lower</div><div style="font-size: 11px; font-weight: 600; color: #5B6168; text-align: center">Core</div><div style="font-size: 12px; font-weight: 600; align-self: center">Sagittal</div><button type="button" aria-label="Sagittal Upper: 42 sets" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 11px; font-weight: 700"></button><button type="button" aria-label="Sagittal Lower: 36 sets" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 11px; font-weight: 700"></button><button type="button" aria-label="Sagittal Core: 8 sets" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #CDEBE6; color: #0F5E57; font: inherit; font-size: 11px; font-weight: 700"></button><div style="font-size: 12px; font-weight: 600; align-self: center">Frontal</div><button type="button" aria-label="Frontal Upper: 0 sets, gap" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #FFF7ED; color: #9A3412; font: inherit; font-size: 11px; font-weight: 700">— gap</button><button type="button" aria-label="Frontal Lower: 14 sets" style="height: 44px; border: 2px solid #1C1F23; border-radius: 8px; background: #8FD0C6; color: #0F4F49; font: inherit; font-size: 11px; font-weight: 700"></button><button type="button" aria-label="Frontal Core: 4 sets" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #CDEBE6; color: #0F5E57; font: inherit; font-size: 11px; font-weight: 700"></button><div style="font-size: 12px; font-weight: 600; align-self: center">Transverse</div><button type="button" aria-label="Transverse Upper: 0 sets, gap" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #FFF7ED; color: #9A3412; font: inherit; font-size: 11px; font-weight: 700">— gap</button><button type="button" aria-label="Transverse Lower: 0 sets, gap" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #FFF7ED; color: #9A3412; font: inherit; font-size: 11px; font-weight: 700">— gap</button><button type="button" aria-label="Transverse Core: 6 sets, resisting only" style="height: 44px; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; background: #FFF7ED; color: #9A3412; font: inherit; font-size: 11px; font-weight: 700">R only</button></div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 11px; color: #5B6168"><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #CDEBE6"></span>1–9</span><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #8FD0C6"></span>10–29</span><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0F766E"></span>30+ sets</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 10px; background: #F6F5F1; font-size: 12px; line-height: 1.45">
+<div style="font-size: 13px; font-weight: 600">Frontal · Lower — 14 sets</div>
+<div style="color: #3F454C">Wk of Dec 7: 6 · Dec 14: 6 · this draft: 2</div>
+<div style="color: #3F454C">Lateral lunges 12 · Side-lying abduction 2</div>
+<div style="color: #3F454C">Moving through 12 · Resisting 2</div>
+<a href="#" style="font-weight: 600">+ Add frontal-plane lower exercise</a>
+</div>
+</div>
+
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; border: 1px solid #E3E1DA">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #0F766E">PROGRESSION · APPLIED</div>
+<div style="font-size: 14px; font-weight: 600">DB bench 45 → 50 lb</div>
+<div style="font-size: 13px; color: #3F454C; line-height: 1.4">8, 8, 8 at RPE 7 on Dec 8 and Dec 15. Your rule: add weight at top of range.</div>
+<a href="#" style="font-size: 13px; font-weight: 600">Undo</a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; border: 1px solid #E3E1DA">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #3F454C">COVERAGE GAP</div>
+<div style="font-size: 14px; font-weight: 600">No loaded rotation in 3 weeks</div>
+<div style="font-size: 13px; color: #3F454C; line-height: 1.4">Transverse work is anti-rotation only; upper body is all sagittal. Add a half-kneeling cable chop to Activation?</div>
+<div style="display: flex; gap: 8px"><button type="button" style="height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #1C1F23; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600">Add</button><button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #CFCCC3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600">Ignore</button></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; border: 1px solid #FED7AA; background: #FFF7ED">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #9A3412">FROM FEEDBACK</div>
+<div style="font-size: 14px; font-weight: 600">Calf soreness 6/10 on Sunday</div>
+<div style="font-size: 13px; color: #3F454C; line-height: 1.4">Your carryover rule on Thursday: reduce weighted calf raise to 1 set.</div>
+<div style="display: flex; gap: 8px"><button type="button" style="height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #1C1F23; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600">Apply</button><button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #CFCCC3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600">Ignore</button></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; border: 1px solid #E3E1DA">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #3F454C">FAVORITES</div>
+<div style="font-size: 13px; line-height: 1.6">★ Rowing Tabata <span style="color: #5B6168">· Yang</span><br>★ Landmine press <span style="color: #5B6168">· you</span><br>★ Thursday lower, Dec 4 <span style="color: #5B6168">· Yang</span></div>
+</div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
