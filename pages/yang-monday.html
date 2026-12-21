@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yang's Monday workout</title>
-<meta name="claude:search" content="A phone workout app screen for an upper-body strength session in four parts: warm-up, strength supersets, a rowing Tabata finisher and a cooldown. It shows one exercise at a time with a front and back muscle diagram, coach's cue, last time's numbers and reps, load and effort inputs, then a ring rest timer between rounds; tabs give an overview, a review with notes for the coach, and past sessions. Warm grey and white cards with teal buttons, like a personal-training or gym logging app.">
+<meta name="claude:search" content="A phone workout app screen for an upper-body strength session in four parts: warm-up, strength supersets, a rowing Tabata finisher and a cooldown. It shows one exercise at a time with a front and back muscle diagram, coach's cue, last time's numbers and reps, load and effort inputs, then a ring rest timer between rounds; tabs give an overview and a review with notes for the coach. Warm grey and white cards with teal buttons, like a personal-training or gym logging app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
@@ -121,7 +121,7 @@ textarea{min-height:84px;resize:vertical}
 .sum.k span:last-child{color:var(--alink)}
 .empty{color:var(--mute);margin:0}
 details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--teal);font-weight:600;font-size:14px}
-nav.bot{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600;text-align:center}
+nav.bot{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600;text-align:center}
 nav.bot button{padding:14px 0 22px;border:0;background:none;color:var(--mute);font-weight:600}
 nav.bot button[aria-current=page]{color:var(--teal)}
 @media(max-width:360px){.mus{flex-wrap:wrap}}
@@ -136,11 +136,11 @@ nav.bot button[aria-current=page]{color:var(--teal)}
 <div class="prog" id="prog" role="img" aria-label="Workout progress"></div>
 </header>
 <main id="view" aria-live="polite"></main>
+<form name="workout-log" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="date"><input name="sets"><input name="rpe"><input name="pain"><input name="where"><input name="flags"><textarea name="notes"></textarea><textarea name="summary"></textarea><textarea name="log"></textarea></form>
 <nav class="bot" aria-label="Workout">
 <button type="button" data-v="overview">Overview</button>
 <button type="button" data-v="train">Train</button>
 <button type="button" data-v="review">Review</button>
-<button type="button" data-v="history">History</button>
 </nav>
 </div>
 <script>
@@ -259,7 +259,7 @@ ${x.load?`<label>Load (lb)<input id="in-l" inputmode="decimal" autocomplete="off
 ${open==='why'?`<div class="panel"><p>${x.why}</p></div>`:open==='how'?`<div class="panel">${how}</div>`:''}</div>
 ${act}</div>
 ${strip}
-${flagOpen?`<div class="flag"><label class="fl" style="color:var(--aink)">Where does it hurt, and how much (0–10)?<textarea id="in-flag" placeholder="e.g. right shoulder, front, 3/10 at the bottom of the press"></textarea></label><div class="row2"><button class="big" type="button" id="flags">Send to coach</button><button class="big alt" type="button" id="flagc">Cancel</button></div></div>`:''}
+${flagOpen?`<div class="flag"><label class="fl" style="color:var(--aink)">Where does it hurt, and how much (0–10)?<textarea id="in-flag" placeholder="e.g. right shoulder, front, 3/10 at the bottom of the press"></textarea></label><div class="row2"><button class="big" type="button" id="flags">Add to today's log</button><button class="big alt" type="button" id="flagc">Cancel</button></div></div>`:''}
 <div class="foot"><div>Up next · <b>${nextG}</b></div><div>Pain? <button class="lnk" type="button" id="flagb">Flag it</button></div></div>`;
   if(set){if(ph&&$('in-l'))$('in-l').value=ph;if(v.r!=null)$('in-r').value=v.r;if(v.l!=null&&$('in-l'))$('in-l').value=v.l;if(v.e!=null)$('in-e').value=v.e}
   if(x.tab){const di=$('in-dist');if(v.dist!=null)di.value=v.dist;tPaint()}
@@ -345,10 +345,9 @@ ${fl.length?`<div class="card"><div class="lab"><span>Pain flags</span></div>${f
 
 /* HISTORY */
 function history(){const box=$('view');
-  if(mode==='none'){box.innerHTML='<div class="card"><div class="lab"><span>History</span></div><p class="empty">Past sessions show here when the shared log is available. Right now this page saves on this device only.</p></div>';return}
   if(!HIST){box.innerHTML='<div class="card"><div class="lab"><span>History</span></div><p class="empty">Loading past sessions…</p></div>';return}
   const past=HIST.filter(d=>d&&d.date&&d.date!==today);
-  if(!past.length){box.innerHTML='<div class="card"><div class="lab"><span>History</span></div><p class="empty">No earlier Monday sessions yet. Each one you log is kept here, with your sets and notes.</p></div>';return}
+  if(!past.length){box.innerHTML='<div class="card"><div class="lab"><span>History</span></div><p class="empty">No earlier Monday sessions yet. Each one you log on this phone is kept here, with your sets and notes.</p></div>';return}
   box.innerHTML=past.map((d,i)=>`<div class="card"><div class="lab"><span data-hd="${i}"></span><span data-hn="${i}"></span></div><details><summary>Sets and notes</summary><div data-hb="${i}"></div></details></div>`).join('');
   past.forEach((d,i)=>{const lg=d.log||{},n=O.filter(o=>lg[o.k]&&lg[o.k].d).length;
     box.querySelector(`[data-hd="${i}"]`).textContent=nice(d.date);
@@ -364,10 +363,10 @@ function render(){document.querySelectorAll('nav.bot button').forEach(b=>b.setAt
 let db=null,ref=null,ready=false,busy=false,again=false,dirty=false,TT=0,mode='wait',SV='Saving on this device…';
 const status=t=>{SV=t;const e=$('sv');if(e)e.textContent=t;const f=$('fmsg');if(f){const r=st.review||{};f.textContent=(r.at?'Finished at '+new Date(r.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. ':'')+t}};
 function touch(){st.updated=Date.now();dirty=true;try{localStorage.setItem(LK,JSON.stringify(st))}catch(e){}clearTimeout(TT);TT=setTimeout(push,700);prog();if(mode==='ok')status('Saving…')}
-async function push(){if(mode!=='ok'){status(mode==='none'?'Saved on this device':'Saved on this device · syncing when connected');return}
+async function push(){if(mode!=='ok'){status(mode==='none'?(st.review&&st.review.sent?(st.updated-st.review.sent<2000?'Sent to your coach · also saved on this phone':'Saved on this phone · tap Finish again to send your changes'):'Saved on this phone'):'Saved on this phone · syncing when connected');return}
   if(!ready)return;if(busy){again=true;return}busy=true;dirty=false;
   try{await ref.set(JSON.parse(JSON.stringify(st)));status('Saved · your coach can see this log')}
-  catch(e){dirty=true;if(e&&e.code==='invalid_argument'){mode='none';status('Saved on this device only · ask your coach for Contributor access to sync')}else status('Saved on this device · will retry')}
+  catch(e){dirty=true;if(e&&e.code==='invalid_argument'){mode='none';status('Saved on this phone only · ask your coach for Contributor access to sync')}else status('Saved on this phone · will retry')}
   busy=false;if(again){again=false;push()}}
 function merge(r){let mine=false;r=JSON.parse(JSON.stringify(r||{}));const L=st.log,R=r.log||{};
   for(const k in R)if(!L[k]||(R[k].u||0)>(L[k].u||0))L[k]=R[k];
@@ -376,14 +375,21 @@ function merge(r){let mine=false;r=JSON.parse(JSON.stringify(r||{}));const L=st.
   const fa=st.flags||[],fb=r.flags||[];const seen=new Set(fa.map(f=>f.at));fb.forEach(f=>{if(!seen.has(f.at))fa.push(f)});if(fa.length>fb.length)mine=true;st.flags=fa.sort((p,q)=>p.at-q.at);
   st.updated=Math.max(st.updated||0,r.updated||0);return mine}
 const refresh=()=>{const a=document.activeElement;if(a&&$('view').contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)){prog();return}render()};
+function localHist(){const out=[];try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.indexOf('opt-'+PLAN+'-')===0){const d=JSON.parse(localStorage.getItem(key)||'null');if(d&&d.date&&d.log)out.push(d)}}}catch(e){}
+  out.sort((a,b)=>a.date<b.date?1:-1);HIST=out;LAST=out.find(d=>d.date<today)||null}
+/* off claude.ai: send the finished session to the coach through Netlify Forms */
+function summary(){return S.map(s=>s.n+'\n'+s.g.flatMap(g=>g.it).map(id=>{const x=X[id],ks=O.filter(o=>o.id===id);return '  '+x.n+': '+(x.sets?ks.map(o=>{const v=st.log[o.k];return v&&v.d?(v.l?v.l+' lb x ':'')+(v.r||'done')+(v.e?' @RPE '+v.e:''):v&&v.k?'skipped':'-'}).join(', '):isDone(id+'-1')?'done'+(id==='F1'&&st.log['F1-1']&&st.log['F1-1'].dist?' ('+st.log['F1-1'].dist+' m)':''):'not done')}).join('\n')).join('\n\n')}
+async function send(){const r=st.review||{},fl=st.flags||[];const f={'form-name':'workout-log','bot-field':'',date:today,sets:O.filter(o=>isDone(o.k)).length+' of '+O.length,rpe:r.rpe||'',pain:r.pain||'',where:r.where||'',flags:fl.map(x=>(X[x.id]?X[x.id].n+': ':'')+x.note).join(' | '),notes:r.notes||'',summary:summary(),log:JSON.stringify(st)};
+  status('Sending to your coach…');try{const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()});if(!res.ok)throw 0;r.sent=Date.now();r.u=Date.now();touch();status('Sent to your coach · also saved on this phone')}
+  catch(e){status("Saved on this phone · couldn't send to your coach. Check your connection and tap Finish again.")}}
 async function connect(){let c=null;try{c=window.claude&&await window.claude.use('db')}catch(e){c=null}
-  if(!c){mode='none';status('Saved on this device');if(view==='history')render();return}
+  if(!c){mode='none';status('Saved on this phone');localHist();if(view==='train'||view==='history')render();return}
   db=c;mode='ok';ref=db.doc('sessions/'+today+'_'+PLAN);
-  const tm=setTimeout(()=>{if(!ready)status("Saved on this device · can't reach the shared log yet")},10000);
+  const tm=setTimeout(()=>{if(!ready)status("Saved on this phone · can't reach the shared log yet")},10000);
   ref.onSnapshot(s=>{if(s.metadata.fromCache&&!ready){if(s.exists){merge(s.data());refresh()}return}
     clearTimeout(tm);const mine=s.exists?merge(s.data()):Object.keys(st.log).length>0||!!(st.review&&st.review.u)||(st.flags||[]).length>0;if(s.exists)refresh();
     if(!ready){ready=true;if(mine||dirty)push();else status(s.exists?'Synced · your coach can see this log':'Ready · sets save as you log them')}},
-    e=>{clearTimeout(tm);mode='none';status('Saved on this device · sync unavailable')});
+    e=>{clearTimeout(tm);mode='none';status('Saved on this phone · sync unavailable')});
   try{const q=await db.collection('sessions').where('plan','==',PLAN).orderBy('date','desc').limit(12).get();HIST=q.docs.map(d=>d.data());LAST=HIST.find(d=>d&&d.date<today)||null;if(view==='train'||view==='history')refresh()}catch(e){HIST=[]}}
 
 /* events */
@@ -407,7 +413,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
   if(id==='flagb'){flagOpen=!flagOpen;render();if(flagOpen)$('in-flag').focus();return}
   if(id==='flagc'){flagOpen=false;render();return}
   if(id==='flags'){const n=$('in-flag').value.trim();if(n){(st.flags||(st.flags=[])).push({id:O[cur].id,k:O[cur].k,note:n,at:Date.now()});touch()}flagOpen=false;render();return}
-  if(id==='finish'){const r=st.review||(st.review={});r.at=Date.now();r.u=Date.now();touch();clearTimeout(TT);push();render();return}});
+  if(id==='finish'){const r=st.review||(st.review={});r.at=Date.now();r.u=Date.now();touch();clearTimeout(TT);render();if(mode==='ok')push();else send();return}});
 document.addEventListener('input',ev=>{const i=ev.target;
   if(/^in-[rle]$/.test(i.id)){const v=ent(O[cur].k);v[i.id[3]]=i.value;v.u=Date.now();touch();return}
   if(i.id==='in-dist'){const v=ent('F1-1');v.dist=i.value;v.u=Date.now();touch();return}
@@ -420,7 +426,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#view',O.map(o=>{const x=X
 /* start */
 function start(hd){try{const s=JSON.parse(localStorage.getItem(LK)||'null');if(s&&s.date===today)st=s}catch(e){}
   if(!st.log)st.log={};if(!st.review)st.review={};if(!st.flags)st.flags=[];
-  if(hd&&hd.st&&hd.st.date===today){merge(hd.st);if(hd.view&&hd.view!=='rest')view=hd.view;if(typeof hd.cur==='number')cur=hd.cur}
+  if(hd&&hd.st&&hd.st.date===today){merge(hd.st);if(hd.view&&hd.view!=='rest'&&hd.view!=='history')view=hd.view;if(typeof hd.cur==='number')cur=hd.cur}
   else{const n=nextOpen(0);cur=n<0?0:n}
   render();connect()}
 const h=window.claude&&window.claude.hot;
