@@ -1,0 +1,14 @@
+{
+  "name": "workout-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "catalogue": "python3 scripts/build_db.py && python3 scripts/export_catalogue.py",
+    "setup": "npm run catalogue && wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --yes --file build/movements.sql",
+    "dev": "wrangler dev --port 8787",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  }
+}

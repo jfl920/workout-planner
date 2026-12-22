@@ -42,6 +42,42 @@ A local page for browsing the database (`explorer/index.html`, served by
 
 After a rebuild, refresh the page to see the new data.
 
+## The app: workouts and coach portal
+
+The web app runs on Cloudflare Workers (`worker/index.js`) with a D1 database.
+It isn't deployed yet; it runs on your own machine without a Cloudflare account.
+
+```bash
+npm install
+npm run setup    # builds the catalogue and creates the local database
+python3 scripts/add_coach.py "Name" name@example.com   # makes a coach login
+npm run dev      # http://localhost:8787
+npm test
+```
+
+- `/`: the movement explorer, open to everyone (no SQL console)
+- `/coach`: coaches sign in with an email and password, add clients, and prep
+  workouts for them. `add_coach.py` saves the password to `build/` (gitignored);
+  move it to 1Password. Re-run it to replace a password.
+- `/workouts`: a client's own workouts. They sign in by opening the private link
+  the coach portal gives when a client is added. **New sign-in link** replaces it.
+
+After changing `data/`, run `npm run setup` again; it never touches people or workouts.
+
+| table | what's in it |
+| --- | --- |
+| `users` | everyone who can sign in; `is_coach` marks coaches |
+| `workouts` | one row per workout: who it's for, who made it, `planned` or `done`, date, notes, favorite, and which workout it repeats |
+| `workout_movements` | the movements in a workout, in order, each with its target ("3 x 8-10") and notes |
+| `workout_sets` | what was done: reps, weight, seconds, RPE |
+| `movements` | the movements a workout can use, copied from the catalogue |
+| `sessions` | who is signed in |
+
+People's data is only ever in D1. `workouts.db` is the movement catalogue: it's
+rebuilt from `data/` and committed to this public repo, so nothing personal
+belongs in it. Workouts point at movements by `slug`, so don't rename a slug
+once it's in use. Change the D1 schema by adding a file to `migrations/`.
+
 ## Videos
 
 ```bash

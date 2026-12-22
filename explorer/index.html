@@ -337,6 +337,7 @@ table.grid .rn { color: var(--faint); text-align: right; font-family: var(--mono
     <button role="tab" data-tab="muscles" aria-selected="false">Muscles</button>
     <button role="tab" data-tab="sql" aria-selected="false">Tables &amp; SQL</button>
   </nav>
+  <span id="applinks" hidden><a href="/workouts">My workouts</a> · <a href="/coach">Coach portal</a></span>
   <div class="stats" id="stats"></div>
 </header>
 
@@ -474,6 +475,10 @@ function init(data) {
                ...mv.muscles.map(x => x.m.name + " " + x.m.anatomy)].join(" \u0001 ").toLowerCase();
   }
   $("#loading").remove();
+  // The web app has no SQL console; explore.py has no sign-in pages.
+  const isApp = !data.tables.length;
+  $('nav [data-tab="sql"]').hidden = isApp;
+  $("#applinks").hidden = !isApp;
 
   const nAlias = data.movements.reduce((s, m) => s + m.aliases.length, 0);
   const nVideo = data.movements.filter(m => m.video_youtube_id).length;
@@ -492,7 +497,7 @@ function init(data) {
 function readHash() {
   const [tab, id] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
   if (tab === "muscles") { state.tab = "muscles"; if (MUSCLE_BY_SLUG[id]) state.muscleSel = id; }
-  else if (tab === "sql") { state.tab = "sql"; if (id) state.table = id; }
+  else if (tab === "sql" && DATA.tables.length) { state.tab = "sql"; if (id) state.table = id; }
   else { state.tab = "movements"; if (id && DATA.movements.some(m => m.slug === id)) state.selected = id; }
 }
 function writeHash() {

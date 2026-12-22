@@ -1,3 +1,8 @@
 .DS_Store
 __pycache__/
 *.tmp
+node_modules/
+.wrangler/
+.dev.vars
+build/
+explorer/data.json
