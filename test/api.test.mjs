@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { getPlatformProxy } from "wrangler";
 import worker from "../worker/index.js";
@@ -18,25 +18,43 @@ const COACH_CODE = "test-coach-code";
 const hash = s => createHash("sha256").update(s).digest("hex");
 const workout = (extra = {}) => ({
   title: "Push day", status: "done", workout_date: "2026-12-21",
-  movements: [
+  blocks: [{ kind: "straight", rounds: 2, movements: [
     { slug: "b", sets: [{ reps: 8, weight_lb: 52.5, rpe: 7.5 }, { reps: 6, weight_lb: 55 }] },
     { slug: "a", notes: "slow", sets: [{ seconds: 30 }] },
     { slug: "b" },
-  ],
+  ] }],
   ...extra,
 });
+// A workout with one straight block of these movements.
+const moves = (...movements) => [{ kind: "straight", movements }];
+const allMoves = w => w.blocks.flatMap(b => b.movements);
 
 before(async () => {
   proxy = await getPlatformProxy({ persist: false });
   env = { DB: proxy.env.DB };
-  const sql = readFileSync(new URL("../migrations/0001_users_and_workouts.sql", import.meta.url), "utf8");
-  for (const s of sql.replace(/--.*$/gm, "").split(";").filter(s => s.trim())) await env.DB.prepare(s).run();
+  await migrate(name => name.startsWith("0001"));
   await env.DB.prepare("INSERT INTO movements VALUES ('a','Alpha','upper','weighted'),('b','Beta','lower','bodyweight')").run();
   await env.DB.prepare("INSERT INTO users (id, name, email, is_coach, login_hash) VALUES ('c', 'Coach', 'coach@example.com', 1, ?)")
     .bind(hash(COACH_CODE)).run();
+  // A workout saved before 0002, to check the migration keeps it.
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO workouts (id, user_id, status, title, workout_date) VALUES ('old', 'c', 'done', 'Old', '2026-01-05')"),
+    env.DB.prepare("INSERT INTO workout_movements (workout_id, position, movement_slug, target) VALUES ('old', 1, 'a', '3 x 8'), ('old', 2, 'b', '')"),
+    env.DB.prepare("INSERT INTO workout_sets (workout_id, position, set_number, reps) VALUES ('old', 1, 1, 8), ('old', 1, 2, 8), ('old', 1, 3, 7)"),
+  ]);
+  await migrate(name => !name.startsWith("0001"));
   coach = (await call("POST", "/session", { code: COACH_CODE, email: "Coach@example.com", coach: true }, "")).cookie;
 });
 after(() => proxy.dispose());
+
+// Runs the migrations, in order, as Wrangler does: those `which` picks.
+async function migrate(which) {
+  const dir = new URL("../migrations/", import.meta.url);
+  for (const name of readdirSync(dir).filter(n => n.endsWith(".sql") && which(n)).sort()) {
+    const sql = readFileSync(new URL(name, dir), "utf8");
+    for (const s of sql.replace(/--.*$/gm, "").split(";").filter(s => s.trim())) await env.DB.prepare(s).run();
+  }
+}
 
 const person = async name => (await call("POST", "/users", { name })).body.id;
 
@@ -72,15 +90,16 @@ test("a coach preps a workout; the client logs it and the plan is kept", async (
   const client = (await call("POST", "/users", { name: "Prep" })).body;
   const cookie = await signIn(client.code);
   const list = `/users/${client.id}/workouts`;
-  await call("POST", list, workout({ status: "planned", movements: [{ slug: "a", target: "3 x 8" }] }));
+  await call("POST", list, workout({ status: "planned", blocks: moves({ slug: "a", target: "3 x 8" }) }));
   const [summary] = (await call("GET", list, undefined, cookie)).body;
   const w = (await call("GET", `${list}/${summary.id}`, undefined, cookie)).body;
-  assert.deepEqual([w.status, w.movements[0].target], ["planned", "3 x 8"]);
+  assert.deepEqual([w.status, w.blocks[0].movements[0].target], ["planned", "3 x 8"]);
   w.status = "done";
-  w.movements[0].sets = [{ reps: 8 }];
+  w.blocks[0].movements[0].sets = [{ reps: 8 }];
   assert.equal((await call("PUT", `${list}/${w.id}`, w, cookie)).status, 200);
   const done = (await call("GET", `${list}/${w.id}`)).body;
-  assert.deepEqual([done.status, done.movements[0].target, done.movements[0].sets[0].reps], ["done", "3 x 8", 8]);
+  const [mv] = allMoves(done);
+  assert.deepEqual([done.status, mv.target, mv.sets[0].reps], ["done", "3 x 8", 8]);
 });
 
 test("signing out, a new link, and expiry all end the session", async () => {
@@ -113,9 +132,9 @@ test("a workout keeps its movements in order, with sets", async () => {
   const u = await person("Order");
   const { status, body } = await call("POST", `/users/${u}/workouts`, workout());
   assert.equal(status, 201);
-  assert.deepEqual(body.movements.map(m => m.name), ["Beta", "Alpha", "Beta"]);
-  assert.deepEqual(body.movements[0].sets[0], { reps: 8, weight_lb: 52.5, seconds: null, rpe: 7.5 });
-  assert.equal(body.movements[1].notes, "slow");
+  assert.deepEqual(allMoves(body).map(m => m.name), ["Beta", "Alpha", "Beta"]);
+  assert.deepEqual(allMoves(body)[0].sets[0], { reps: 8, weight_lb: 52.5, seconds: null, rpe: 7.5, skipped: false });
+  assert.equal(allMoves(body)[1].notes, "slow");
   assert.deepEqual((await call("GET", `/users/${u}/workouts/${body.id}`)).body, body);
 });
 
@@ -123,8 +142,8 @@ test("the list has every workout, newest first, as summaries", async () => {
   const u = await person("History");
   const w = (await call("POST", `/users/${u}/workouts`, workout({ notes: "felt good" }))).body;
   const [summary] = (await call("GET", `/users/${u}/workouts`)).body;
-  const { notes, movements, ...rest } = w;
-  assert.deepEqual(summary, { ...rest, movement_names: ["Beta", "Alpha", "Beta"] });
+  const { notes, blocks, pain_flags, location, phase, goal, session_rpe, ...rest } = w;
+  assert.deepEqual(summary, { ...rest, movement_names: ["Beta", "Alpha", "Beta"], pain_flag_count: 0 });
 
   // More than the old cap of 200, straight into the database to keep the test quick.
   await env.DB.prepare(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 250)
@@ -137,9 +156,17 @@ test("the list has every workout, newest first, as summaries", async () => {
 
 test("rejects bad workouts and saves nothing", async () => {
   const u = await person("Bad");
-  for (const extra of [{ movements: [] }, { movements: undefined }, { movements: [{ slug: "nope" }] },
+  const block = extra => ({ blocks: [{ kind: "superset", movements: [{ slug: "a" }], ...extra }] });
+  for (const extra of [{ blocks: [] }, { blocks: undefined }, { blocks: moves({ slug: "nope" }) },
     { status: "maybe" }, { workout_date: "2026-02-30" }, { title: "" }, { repeated_from_id: "nope" },
-    { movements: [{ slug: "a", sets: [{ rpe: 11 }] }] }]) {
+    { blocks: moves({ slug: "a", sets: [{ rpe: 11 }] }) }, { blocks: [{ kind: "straight", movements: [] }] },
+    block({ kind: "yoga" }), block({ rounds: 0 }), block({ rounds: 1.5 }), block({ rest_min_s: 90, rest_max_s: 60 }),
+    block({ rest_max_s: 60 }), block({ rest_min_s: -1 }), { blocks: moves({ slug: "a", tempo: "x".repeat(21) }) },
+    { blocks: moves({ slug: "a", cue: 5 }) }, { session_rpe: 0 },
+    { pain_flags: [{ note: " " }] }, { pain_flags: [{ note: "knee", position: 4 }] },
+    { pain_flags: [{ note: "knee", severity: 11 }] }, { pain_flags: [{ note: "knee", created_at: "yesterday" }] },
+    { blocks: Array.from({ length: 21 }, () => moves({ slug: "a" })[0]) },
+    { blocks: Array.from({ length: 6 }, () => ({ kind: "circuit", movements: Array(9).fill({ slug: "a" }) })) }]) {
     assert.equal((await call("POST", `/users/${u}/workouts`, workout(extra))).status, 400, JSON.stringify(extra));
   }
   assert.deepEqual((await call("GET", `/users/${u}/workouts`)).body, []);
@@ -149,9 +176,9 @@ test("edit, favorite, repeat, delete", async () => {
   const u = await person("Edit");
   const w = (await call("POST", `/users/${u}/workouts`, workout())).body;
   const at = `/users/${u}/workouts/${w.id}`;
-  const edited = await call("PUT", at, workout({ title: "New", movements: [{ slug: "a" }] }));
-  assert.deepEqual([edited.body.title, edited.body.movements.length, edited.body.movements[0].sets], ["New", 1, []]);
-  assert.equal((await call("PUT", at, workout({ movements: [] }))).status, 400);
+  const edited = await call("PUT", at, workout({ title: "New", blocks: moves({ slug: "a" }) }));
+  assert.deepEqual([edited.body.title, allMoves(edited.body).length, allMoves(edited.body)[0].sets], ["New", 1, []]);
+  assert.equal((await call("PUT", at, workout({ blocks: [] }))).status, 400);
   await call("PATCH", at, { is_favorite: true });
   assert.equal((await call("GET", at)).body.is_favorite, true);
 
@@ -170,4 +197,96 @@ test("a workout can't be reached through someone else", async () => {
   }
   assert.equal((await call("POST", `/users/${other}/workouts`, workout({ repeated_from_id: w.id }))).status, 400);
   assert.equal((await call("GET", `/users/${u}/workouts`)).body.length, 1);
+});
+
+test("migration 0002 keeps older workouts as one block", async () => {
+  const old = (await call("GET", "/users/c/workouts/old")).body;
+  assert.equal(old.blocks.length, 1);
+  const [b] = old.blocks;
+  assert.deepEqual([b.kind, b.rounds, b.rest_min_s, b.title], ["straight", 3, null, ""]);
+  assert.deepEqual(b.movements.map(m => [m.slug, m.target, m.sets.length, m.reps]), [["a", "3 x 8", 3, ""], ["b", "", 0, ""]]);
+  assert.deepEqual([old.location, old.session_rpe, old.pain_flags], ["", null, []]);
+});
+
+test("blocks, prescriptions and pain flags are kept as sent", async () => {
+  const u = (await call("POST", "/users", { name: "Blocks" })).body;
+  const sent = {
+    title: "Upper-body strength", status: "planned", workout_date: "2026-12-21",
+    location: "Office Gym", phase: "Phase 2 + 5", goal: "Strength and shoulder stability",
+    blocks: [
+      { kind: "warmup", title: "Warm-up", movements: [{ slug: "b", reps: "1 × 3 min" }] },
+      { kind: "superset", title: "Chest power superset", rounds: 3, rest_min_s: 60, rest_max_s: 90, notes: "Contrast pair",
+        movements: [
+          { slug: "a", reps: "6–8", tempo: "2 / 0 / 1", rpe: "8", load: "45 → 50 lb", cue: "Feet planted" },
+          { slug: "b", reps: "6–8", tempo: "1 / 0 / X", rpe: "7–8", load: "Body weight", cue: "Fast up" }] },
+    ],
+  };
+  const list = `/users/${u.id}/workouts`;
+  const w = (await call("POST", list, sent)).body;
+  assert.deepEqual(w.blocks.map(b => [b.kind, b.title, b.rounds, b.rest_min_s, b.rest_max_s, b.notes]),
+    [["warmup", "Warm-up", 1, null, null, ""], ["superset", "Chest power superset", 3, 60, 90, "Contrast pair"]]);
+  assert.deepEqual(w.blocks[1].movements.map(m => [m.name, m.reps, m.tempo, m.rpe, m.load, m.cue]),
+    [["Alpha", "6–8", "2 / 0 / 1", "8", "45 → 50 lb", "Feet planted"], ["Beta", "6–8", "1 / 0 / X", "7–8", "Body weight", "Fast up"]]);
+  assert.deepEqual([w.location, w.phase, w.goal], [sent.location, sent.phase, sent.goal]);
+
+  // The client logs round 1, skips round 2 of A, flags pain and finishes.
+  const cookie = await signIn(u.code);
+  const [a, b] = w.blocks[1].movements;
+  a.sets = [{ reps: 8, weight_lb: 45, rpe: 8 }, { skipped: true }];
+  b.sets = [{ reps: 7, rpe: 7 }];
+  Object.assign(w, { status: "done", session_rpe: 8, notes: "Felt strong",
+    pain_flags: [{ position: 2, note: "Right shoulder, front", severity: 3, created_at: "2026-12-21T18:05:00Z" }, { note: "Tired" }] });
+  const done = (await call("PUT", `${list}/${w.id}`, w, cookie)).body;
+  assert.deepEqual(done.blocks[1].movements[0].sets.map(s => s.skipped), [false, true]);
+  assert.equal(done.session_rpe, 8);
+  assert.deepEqual(done.pain_flags[0], { position: 2, note: "Right shoulder, front", severity: 3, created_at: "2026-12-21T18:05:00Z" });
+  assert.equal(done.pain_flags[1].position, null);
+  assert.match(done.pain_flags[1].created_at, /^\d{4}-\d\d-\d\dT/);
+
+  // Saving again keeps the flags' times.
+  const again = (await call("PUT", `${list}/${w.id}`, done, cookie)).body;
+  assert.deepEqual(again.pain_flags, done.pain_flags);
+  assert.equal((await call("GET", list)).body[0].pain_flag_count, 2);
+  const listed = (await call("GET", "/users")).body.find(p => p.id === u.id);
+  assert.equal(listed.recent_pain_flags, workoutIsRecent(sent.workout_date) ? 2 : 0);
+});
+const workoutIsRecent = d => Date.parse(d) >= Date.now() - 14 * 86400e3;
+
+test("each movement shows its sets from the last earlier workout that had it", async () => {
+  const u = await person("Last");
+  const list = `/users/${u}/workouts`;
+  const post = async (date, status, ...movements) => (await call("POST", list, { title: "W", status, workout_date: date, blocks: moves(...movements) })).body;
+  await post("2026-12-01", "done", { slug: "a", sets: [{ reps: 5, weight_lb: 40 }] });
+  await post("2026-12-08", "done", { slug: "a", sets: [{ reps: 8, weight_lb: 45, rpe: 8 }, { skipped: true }, { reps: 7, weight_lb: 45 }] });
+  await post("2026-12-10", "done", { slug: "a", sets: [{ skipped: true }] });     // nothing logged: passed over
+  await post("2026-12-12", "planned", { slug: "a" });                             // not done: passed over
+  await post("2026-12-30", "done", { slug: "a", sets: [{ reps: 1 }] });           // later: passed over
+  const w = await post("2026-12-15", "planned", { slug: "a" }, { slug: "b" });
+  const [a, b] = allMoves(w);
+  assert.deepEqual(a.last, { workout_date: "2026-12-08", sets: [
+    { reps: 8, weight_lb: 45, seconds: null, rpe: 8 }, { reps: 7, weight_lb: 45, seconds: null, rpe: null }] });
+  assert.equal(b.last, null);
+  // Someone else's history never shows.
+  const other = await person("Other last");
+  const theirs = (await call("POST", `/users/${other}/workouts`, { title: "W", status: "planned", workout_date: "2026-12-15", blocks: moves({ slug: "a" }) })).body;
+  assert.equal(allMoves(theirs)[0].last, null);
+});
+
+test("volume counts planned rounds and logged sets for the coverage grid", async () => {
+  const u = (await call("POST", "/users", { name: "Volume" })).body;
+  const list = `/users/${u.id}/workouts`;
+  await call("POST", list, { title: "P", status: "planned", workout_date: "2026-12-14",
+    blocks: [{ kind: "superset", rounds: 3, movements: [{ slug: "a" }, { slug: "b" }] }] });
+  await call("POST", list, { title: "D", status: "done", workout_date: "2026-12-07",
+    blocks: moves({ slug: "a", sets: [{ reps: 8 }, { skipped: true }, { reps: 8 }] }) });
+  await call("POST", list, { title: "Out", status: "done", workout_date: "2026-11-01", blocks: moves({ slug: "a", sets: [{ reps: 1 }] }) });
+  const got = (await call("GET", `/users/${u.id}/volume?from=2026-12-01&to=2026-12-20`)).body;
+  assert.deepEqual(got.map(r => [r.workout_date, r.slug, r.sets]),
+    [["2026-12-07", "a", 2], ["2026-12-14", "a", 3], ["2026-12-14", "b", 3]]);
+  for (const q of ["", "?from=2026-12-01", "?from=2026-12-20&to=2026-12-01", "?from=2020-01-01&to=2026-01-01", "?from=x&to=y"]) {
+    assert.equal((await call("GET", `/users/${u.id}/volume${q}`)).status, 400, q);
+  }
+  const cookie = await signIn(u.code);
+  assert.equal((await call("GET", `/users/${u.id}/volume?from=2026-12-01&to=2026-12-20`, undefined, cookie)).status, 200);
+  assert.equal((await call("GET", `/users/c/volume?from=2026-12-01&to=2026-12-20`, undefined, cookie)).status, 404);
 });

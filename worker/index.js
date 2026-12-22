@@ -9,6 +9,8 @@
 //   POST   /api/users/:user/code              coach: replace a client's sign-in code
 //   GET    /api/users/:user/workouts          all of them, newest first, as summaries
 //                                             (see listWorkouts); open one for the rest
+//   GET    /api/users/:user/volume?from=&to=  sets per movement per workout in a date range
+//                                             (the coach's coverage grid)
 //   POST   /api/users/:user/workouts          a workout (see readWorkout)
 //   GET    /api/users/:user/workouts/:id
 //   PUT    /api/users/:user/workouts/:id      replaces the workout
@@ -57,16 +59,20 @@ async function route(request, env) {
   const me = await currentUser(db, request);
   if (url.pathname === "/api/me" && method === "GET") return json(me);
 
-  const m = url.pathname.match(/^\/api\/users(?:\/([^/]+)\/(?:(code)|workouts(?:\/([^/]+))?))?$/);
+  const m = url.pathname.match(/^\/api\/users(?:\/([^/]+)\/(?:(code)|(volume)|workouts(?:\/([^/]+))?))?$/);
   if (!m) throw new HttpError(404, "Not found.");
-  const [, userId, isCode, workoutId] = m;
+  const [, userId, isCode, isVolume, workoutId] = m;
 
   if (!userId || isCode) {
     if (!me.is_coach) throw new HttpError(403, "Only coaches can do that.");
     if (!userId && method === "GET") {
+      // Pain flags from the last two weeks, for the coach's client list.
       const { results } = await db.prepare(
-        "SELECT id, name, email, is_coach FROM users ORDER BY name COLLATE NOCASE").all();
-      return json(results.map(publicUser));
+        `SELECT u.id, u.name, u.email, u.is_coach,
+           (SELECT count(*) FROM pain_flags f JOIN workouts w ON w.id = f.workout_id
+            WHERE w.user_id = u.id AND w.workout_date >= date('now', '-14 days')) AS recent_pain_flags
+         FROM users u ORDER BY u.name COLLATE NOCASE`).all();
+      return json(results.map(u => ({ ...publicUser(u), recent_pain_flags: u.recent_pain_flags })));
     }
     if (method !== "POST") throw new HttpError(405, "Method not allowed.");
     return isCode ? json(await replaceCode(db, userId)) : json(await createClient(db, await body(request)), 201);
@@ -75,6 +81,10 @@ async function route(request, env) {
   if (userId !== me.id &&
       !(me.is_coach && await db.prepare("SELECT 1 FROM users WHERE id = ?").bind(userId).first())) {
     throw new HttpError(404, "No such person.");
+  }
+  if (isVolume) {
+    if (method !== "GET") throw new HttpError(405, "Method not allowed.");
+    return json(await volume(db, userId, url.searchParams.get("from"), url.searchParams.get("to")));
   }
   if (!workoutId) {
     if (method === "GET") return json(await listWorkouts(db, userId));
@@ -131,41 +141,101 @@ function number(value, label, { min = 0, max, integer = false }) {
   return value;
 }
 
-// {title, status: "planned" | "done", workout_date: "YYYY-MM-DD", notes?, is_favorite?, repeated_from_id?,
-//  movements: [{slug, target?, notes?, sets?: [{reps?, weight_lb?, seconds?, rpe?}]}]}
-function readWorkout(w) {
-  const day = w.workout_date;
-  if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
-      Number.isNaN(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day) {
-    throw bad("The date must look like 2026-12-31.");
+function day(value, label = "The date") {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+      Number.isNaN(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value) {
+    throw bad(`${label} must look like 2026-12-31.`);
   }
+  return value;
+}
+
+const KINDS = ["warmup", "activation", "straight", "superset", "circuit", "finisher", "cooldown"];
+
+// {title, status: "planned" | "done", workout_date: "YYYY-MM-DD", location?, phase?, goal?, notes?,
+//  session_rpe?, is_favorite?, repeated_from_id?,
+//  blocks: [{kind, title?, rounds?, rest_min_s?, rest_max_s?, notes?,
+//            movements: [{slug, reps?, tempo?, rpe?, load?, cue?, target?, notes?,
+//                         sets?: [{reps?, weight_lb?, seconds?, rpe?, skipped?}]}]}],
+//  pain_flags?: [{position?, note, severity?, created_at?}]}
+// A flag's position counts movements through the whole workout, from 1.
+// Anything else in the object, such as a movement's name or last time, is ignored.
+function readWorkout(w) {
+  const workout_date = day(w.workout_date);
   if (w.status !== "planned" && w.status !== "done") throw bad("Status must be planned or done.");
-  if (!Array.isArray(w.movements) || !w.movements.length) throw bad("A workout needs at least one movement.");
-  if (w.movements.length > 50) throw bad("A workout can have at most 50 movements.");
+  if (!Array.isArray(w.blocks) || !w.blocks.length) throw bad("A workout needs at least one block.");
+  if (w.blocks.length > 20) throw bad("A workout can have at most 20 blocks.");
+  const blocks = w.blocks.map(readBlock);
+  const count = blocks.reduce((n, b) => n + b.movements.length, 0);
+  if (count > 50) throw bad("A workout can have at most 50 movements.");
+  const flags = w.pain_flags ?? [];
+  if (!Array.isArray(flags) || flags.length > 50) throw bad("Pain flags must be a list of at most 50.");
   return {
     title: text(w.title, "Title", 100, true),
     status: w.status,
-    workout_date: day,
+    workout_date,
+    location: text(w.location, "Location", 100),
+    phase: text(w.phase, "Phase", 50),
+    goal: text(w.goal, "Goal", 300),
     notes: text(w.notes, "Notes", 2000),
+    session_rpe: number(w.session_rpe, "Session RPE", { min: 1, max: 10 }),
     is_favorite: w.is_favorite === true,
     repeated_from_id: text(w.repeated_from_id, "repeated_from_id", 64) || null,
-    movements: w.movements.map(mv => {
-      if (!mv || typeof mv !== "object") throw bad("Each movement must be an object.");
-      const sets = mv.sets ?? [];
-      if (!Array.isArray(sets) || sets.length > 50) throw bad("Sets must be a list of at most 50.");
+    blocks,
+    pain_flags: flags.map(f => {
+      if (!f || typeof f !== "object") throw bad("Each pain flag must be an object.");
+      const created = text(f.created_at, "created_at", 30);
+      if (created && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(created)) throw bad("created_at must look like 2026-12-31T09:30:00Z.");
       return {
-        slug: text(mv.slug, "Movement", 100, true),
-        target: text(mv.target, "Target", 200),
-        notes: text(mv.notes, "Movement notes", 1000),
-        sets: sets.map(s => {
-          if (!s || typeof s !== "object") throw bad("Each set must be an object.");
-          return {
-            reps: number(s.reps, "Reps", { max: 10000, integer: true }),
-            weight_lb: number(s.weight_lb, "Weight", { max: 5000 }),
-            seconds: number(s.seconds, "Seconds", { max: 86400, integer: true }),
-            rpe: number(s.rpe, "RPE", { min: 1, max: 10 }),
-          };
-        }),
+        position: number(f.position, "A pain flag's movement", { min: 1, max: count, integer: true }),
+        note: text(f.note, "Pain note", 500, true),
+        severity: number(f.severity, "Pain severity", { max: 10, integer: true }),
+        created_at: created || null,
+      };
+    }),
+  };
+}
+
+function readBlock(b) {
+  if (!b || typeof b !== "object") throw bad("Each block must be an object.");
+  if (!KINDS.includes(b.kind)) throw bad(`A block's kind must be one of: ${KINDS.join(", ")}.`);
+  if (!Array.isArray(b.movements) || !b.movements.length) throw bad("Each block needs at least one movement.");
+  const rest_min_s = number(b.rest_min_s, "Rest", { max: 3600, integer: true });
+  const rest_max_s = number(b.rest_max_s, "Rest", { max: 3600, integer: true }) ?? rest_min_s;
+  if (rest_max_s != null && (rest_min_s == null || rest_max_s < rest_min_s)) {
+    throw bad("A rest range needs a minimum no bigger than its maximum.");
+  }
+  return {
+    kind: b.kind,
+    title: text(b.title, "Block title", 100),
+    rounds: number(b.rounds, "Rounds", { min: 1, max: 20, integer: true }) ?? 1,
+    rest_min_s,
+    rest_max_s,
+    notes: text(b.notes, "Block notes", 300),
+    movements: b.movements.map(readMovement),
+  };
+}
+
+function readMovement(mv) {
+  if (!mv || typeof mv !== "object") throw bad("Each movement must be an object.");
+  const sets = mv.sets ?? [];
+  if (!Array.isArray(sets) || sets.length > 50) throw bad("Sets must be a list of at most 50.");
+  return {
+    slug: text(mv.slug, "Movement", 100, true),
+    reps: text(mv.reps, "Reps", 40),
+    tempo: text(mv.tempo, "Tempo", 20),
+    rpe: text(mv.rpe, "RPE", 20),
+    load: text(mv.load, "Load", 40),
+    cue: text(mv.cue, "Cue", 300),
+    target: text(mv.target, "Target", 200),
+    notes: text(mv.notes, "Movement notes", 1000),
+    sets: sets.map(s => {
+      if (!s || typeof s !== "object") throw bad("Each set must be an object.");
+      return {
+        reps: number(s.reps, "Reps", { max: 10000, integer: true }),
+        weight_lb: number(s.weight_lb, "Weight", { max: 5000 }),
+        seconds: number(s.seconds, "Seconds", { max: 86400, integer: true }),
+        rpe: number(s.rpe, "RPE", { min: 1, max: 10 }),
+        skipped: s.skipped === true,
       };
     }),
   };
@@ -252,12 +322,13 @@ async function replaceCode(db, userId) {
   return { code };
 }
 
-// Writes the workout, its movements and its sets together or not at all.
-// json_each keeps it to a few statements however long the workout is.
+// Writes the workout, its blocks, movements, sets and pain flags together or
+// not at all. json_each keeps it to a few statements however long it is.
 // Pass createdBy for a new workout; leave it out to replace an existing one.
 async function saveWorkout(db, userId, id, w, createdBy) {
   const isNew = createdBy !== undefined;
-  const slugs = JSON.stringify([...new Set(w.movements.map(mv => mv.slug))]);
+  const all = w.blocks.flatMap(b => b.movements);
+  const slugs = JSON.stringify([...new Set(all.map(mv => mv.slug))]);
   const unknown = await db.prepare(
     "SELECT value FROM json_each(?) WHERE value NOT IN (SELECT slug FROM movements)").bind(slugs).first("value");
   if (unknown != null) throw bad(`Unknown movement: ${unknown}.`);
@@ -266,55 +337,109 @@ async function saveWorkout(db, userId, id, w, createdBy) {
     throw bad("The workout being repeated doesn't exist.");
   }
 
-  const movements = JSON.stringify(w.movements.map((mv, i) => ({ position: i + 1, slug: mv.slug, target: mv.target, notes: mv.notes })));
-  const sets = JSON.stringify(w.movements.flatMap((mv, i) =>
-    mv.sets.map((s, n) => ({ position: i + 1, set_number: n + 1, ...s }))));
+  const blocks = JSON.stringify(w.blocks.map(({ movements, ...b }, i) => ({ ...b, position: i + 1 })));
+  const movements = [], sets = [];
+  w.blocks.forEach((b, bi) => b.movements.forEach(({ sets: done, ...mv }) => {
+    const position = movements.length + 1;
+    movements.push({ ...mv, position, block: bi + 1 });
+    done.forEach((s, n) => sets.push({ ...s, skipped: +s.skipped, position, set_number: n + 1 }));
+  }));
+  const flags = JSON.stringify(w.pain_flags.map((f, i) => ({ ...f, number: i + 1 })));
+  const fields = [w.status, w.title, w.workout_date, w.location, w.phase, w.goal, w.notes, w.session_rpe, +w.is_favorite];
   await db.batch([
     ...(isNew ? [
-      db.prepare(`INSERT INTO workouts (id, user_id, created_by, status, title, workout_date, notes, is_favorite, repeated_from_id)
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-        .bind(id, userId, createdBy, w.status, w.title, w.workout_date, w.notes, +w.is_favorite, w.repeated_from_id),
+      db.prepare(`INSERT INTO workouts (status, title, workout_date, location, phase, goal, notes, session_rpe, is_favorite,
+                    id, user_id, created_by, repeated_from_id)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(...fields, id, userId, createdBy, w.repeated_from_id),
     ] : [
-      db.prepare(`UPDATE workouts SET status = ?, title = ?, workout_date = ?, notes = ?, is_favorite = ?,
-                    updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+      db.prepare(`UPDATE workouts SET status = ?, title = ?, workout_date = ?, location = ?, phase = ?, goal = ?, notes = ?,
+                    session_rpe = ?, is_favorite = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
                   WHERE id = ? AND user_id = ?`)
-        .bind(w.status, w.title, w.workout_date, w.notes, +w.is_favorite, id, userId),
-      db.prepare("DELETE FROM workout_movements WHERE workout_id = ?").bind(id),
+        .bind(...fields, id, userId),
+      db.prepare("DELETE FROM workout_movements WHERE workout_id = ?").bind(id),  // and their sets
+      db.prepare("DELETE FROM workout_blocks WHERE workout_id = ?").bind(id),
+      db.prepare("DELETE FROM pain_flags WHERE workout_id = ?").bind(id),
     ]),
-    db.prepare(`INSERT INTO workout_movements (workout_id, position, movement_slug, target, notes)
-                SELECT ?, value ->> 'position', value ->> 'slug', value ->> 'target', value ->> 'notes' FROM json_each(?)`)
-      .bind(id, movements),
-    db.prepare(`INSERT INTO workout_sets (workout_id, position, set_number, reps, weight_lb, seconds, rpe)
+    db.prepare(`INSERT INTO workout_blocks (workout_id, position, kind, title, rounds, rest_min_s, rest_max_s, notes)
+                SELECT ?, value ->> 'position', value ->> 'kind', value ->> 'title', value ->> 'rounds',
+                       value ->> 'rest_min_s', value ->> 'rest_max_s', value ->> 'notes' FROM json_each(?)`)
+      .bind(id, blocks),
+    db.prepare(`INSERT INTO workout_movements (workout_id, position, block, movement_slug, reps, tempo, rpe, load, cue, target, notes)
+                SELECT ?, value ->> 'position', value ->> 'block', value ->> 'slug', value ->> 'reps', value ->> 'tempo',
+                       value ->> 'rpe', value ->> 'load', value ->> 'cue', value ->> 'target', value ->> 'notes' FROM json_each(?)`)
+      .bind(id, JSON.stringify(movements)),
+    db.prepare(`INSERT INTO workout_sets (workout_id, position, set_number, reps, weight_lb, seconds, rpe, skipped)
                 SELECT ?, value ->> 'position', value ->> 'set_number', value ->> 'reps',
-                       value ->> 'weight_lb', value ->> 'seconds', value ->> 'rpe' FROM json_each(?)`)
-      .bind(id, sets),
+                       value ->> 'weight_lb', value ->> 'seconds', value ->> 'rpe', value ->> 'skipped' FROM json_each(?)`)
+      .bind(id, JSON.stringify(sets)),
+    db.prepare(`INSERT INTO pain_flags (workout_id, number, position, note, severity, created_at)
+                SELECT ?, value ->> 'number', value ->> 'position', value ->> 'note', value ->> 'severity',
+                       coalesce(value ->> 'created_at', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) FROM json_each(?)`)
+      .bind(id, flags),
   ]);
 }
 
-// One workout with everything in it: movements in order, each with its sets.
+// One workout with everything in it: blocks in order, each with its movements
+// and their sets, the pain flags, and for each movement `last`: the sets from
+// the most recent earlier done workout that had it, or null.
 async function loadWorkout(db, userId, id) {
-  const [workout, movements, sets] = (await db.batch([
-    db.prepare(`SELECT id, status, title, workout_date, notes, is_favorite, repeated_from_id, created_at, updated_at
+  const [workout, blocks, movements, sets, flags, last] = (await db.batch([
+    db.prepare(`SELECT id, status, title, workout_date, location, phase, goal, notes, session_rpe, is_favorite,
+                       repeated_from_id, created_at, updated_at
                 FROM workouts WHERE id = ? AND user_id = ?`).bind(id, userId),
-    db.prepare(`SELECT wm.movement_slug AS slug, m.name, wm.target, wm.notes
+    db.prepare(`SELECT b.position, b.kind, b.title, b.rounds, b.rest_min_s, b.rest_max_s, b.notes
+                FROM workout_blocks b JOIN workouts w ON w.id = b.workout_id
+                WHERE b.workout_id = ? AND w.user_id = ? ORDER BY b.position`).bind(id, userId),
+    db.prepare(`SELECT wm.block, wm.movement_slug AS slug, m.name, wm.reps, wm.tempo, wm.rpe, wm.load, wm.cue, wm.target, wm.notes
                 FROM workout_movements wm JOIN movements m ON m.slug = wm.movement_slug
                 JOIN workouts w ON w.id = wm.workout_id
                 WHERE wm.workout_id = ? AND w.user_id = ? ORDER BY wm.position`).bind(id, userId),
-    db.prepare(`SELECT ws.position, ws.reps, ws.weight_lb, ws.seconds, ws.rpe
+    db.prepare(`SELECT ws.position, ws.reps, ws.weight_lb, ws.seconds, ws.rpe, ws.skipped
                 FROM workout_sets ws JOIN workouts w ON w.id = ws.workout_id
                 WHERE ws.workout_id = ? AND w.user_id = ? ORDER BY ws.position, ws.set_number`).bind(id, userId),
+    db.prepare(`SELECT f.position, f.note, f.severity, f.created_at
+                FROM pain_flags f JOIN workouts w ON w.id = f.workout_id
+                WHERE f.workout_id = ? AND w.user_id = ? ORDER BY f.number`).bind(id, userId),
+    // Earlier means an earlier date, or the same date and saved before this one.
+    db.prepare(`WITH this AS (SELECT workout_date, created_at FROM workouts WHERE id = ?1 AND user_id = ?2),
+                past AS (
+                  SELECT wm.movement_slug AS slug, w.id, w.workout_date, wm.position,
+                         row_number() OVER (PARTITION BY wm.movement_slug
+                                            ORDER BY w.workout_date DESC, w.created_at DESC, wm.position) AS n
+                  FROM workouts w JOIN workout_movements wm ON wm.workout_id = w.id, this
+                  WHERE w.user_id = ?2 AND w.status = 'done' AND w.id <> ?1
+                    AND (w.workout_date < this.workout_date OR
+                         (w.workout_date = this.workout_date AND w.created_at < this.created_at))
+                    AND wm.movement_slug IN (SELECT movement_slug FROM workout_movements WHERE workout_id = ?1)
+                    AND EXISTS (SELECT 1 FROM workout_sets s
+                                WHERE s.workout_id = w.id AND s.position = wm.position AND s.skipped = 0))
+                SELECT p.slug, p.workout_date, s.reps, s.weight_lb, s.seconds, s.rpe
+                FROM past p JOIN workout_sets s ON s.workout_id = p.id AND s.position = p.position AND s.skipped = 0
+                WHERE p.n = 1 ORDER BY p.slug, s.set_number`).bind(id, userId),
   ])).map(r => r.results);
   if (!workout.length) throw new HttpError(404, "No such workout.");
-  const full = { ...workout[0], is_favorite: !!workout[0].is_favorite, movements: movements.map(mv => ({ ...mv, sets: [] })) };
-  for (const { position, ...set } of sets) full.movements[position - 1].sets.push(set);
-  return full;
+
+  const lastBySlug = {};
+  for (const { slug, workout_date, ...set } of last) {
+    (lastBySlug[slug] ??= { workout_date, sets: [] }).sets.push(set);
+  }
+  const full = blocks.map(({ position, ...b }) => ({ ...b, movements: [] }));
+  const flat = movements.map(({ block, ...mv }) => {
+    const m = { ...mv, sets: [], last: lastBySlug[mv.slug] ?? null };
+    full[block - 1].movements.push(m);
+    return m;
+  });
+  for (const { position, skipped, ...set } of sets) flat[position - 1].sets.push({ ...set, skipped: !!skipped });
+  return { ...workout[0], is_favorite: !!workout[0].is_favorite, blocks: full, pain_flags: flags };
 }
 
 // Every workout a person has, newest first, with just what the list shows:
-// no notes, targets or sets, so years of history stay one small response.
+// no notes, blocks or sets, so years of history stay one small response.
 async function listWorkouts(db, userId) {
   const [workouts, names] = (await db.batch([
-    db.prepare(`SELECT id, status, title, workout_date, is_favorite, repeated_from_id, created_at, updated_at
+    db.prepare(`SELECT id, status, title, workout_date, is_favorite, repeated_from_id, created_at, updated_at,
+                  (SELECT count(*) FROM pain_flags f WHERE f.workout_id = workouts.id) AS pain_flag_count
                 FROM workouts WHERE user_id = ? ORDER BY workout_date DESC, created_at DESC`).bind(userId),
     db.prepare(`SELECT wm.workout_id, m.name FROM workout_movements wm
                 JOIN workouts w ON w.id = wm.workout_id JOIN movements m ON m.slug = wm.movement_slug
@@ -323,4 +448,21 @@ async function listWorkouts(db, userId) {
   const byId = new Map(workouts.map(w => [w.id, { ...w, is_favorite: !!w.is_favorite, movement_names: [] }]));
   for (const { workout_id, name } of names) byId.get(workout_id).movement_names.push(name);
   return [...byId.values()];
+}
+
+// How many sets of each movement each workout in a date range has: the sets
+// logged (not skipped) once it's done, the rounds planned until then.
+async function volume(db, userId, from, to) {
+  from = day(from, "from"); to = day(to, "to");
+  if (to < from || Date.parse(to) - Date.parse(from) > 366 * 86400e3) throw bad("Ask for at most a year, from before to.");
+  const { results } = await db.prepare(
+    `SELECT w.id AS workout_id, w.workout_date, w.status, wm.movement_slug AS slug,
+       CASE WHEN w.status = 'done'
+            THEN (SELECT count(*) FROM workout_sets s WHERE s.workout_id = w.id AND s.position = wm.position AND s.skipped = 0)
+            ELSE b.rounds END AS sets
+     FROM workouts w JOIN workout_movements wm ON wm.workout_id = w.id
+     JOIN workout_blocks b ON b.workout_id = w.id AND b.position = wm.block
+     WHERE w.user_id = ? AND w.workout_date BETWEEN ? AND ?
+     ORDER BY w.workout_date, w.created_at, wm.position`).bind(userId, from, to).all();
+  return results;
 }
