@@ -7,7 +7,8 @@
 //   GET    /api/users                         coach: everyone
 //   POST   /api/users                         coach: add a client {name, email?}
 //   POST   /api/users/:user/code              coach: replace a client's sign-in code
-//   GET    /api/users/:user/workouts          newest first
+//   GET    /api/users/:user/workouts          all of them, newest first, as summaries
+//                                             (see listWorkouts); open one for the rest
 //   POST   /api/users/:user/workouts          a workout (see readWorkout)
 //   GET    /api/users/:user/workouts/:id
 //   PUT    /api/users/:user/workouts/:id      replaces the workout
@@ -17,7 +18,6 @@
 // Clients can only reach their own workouts; coaches can reach everyone's.
 
 const SESSION_DAYS = 90;
-const MAX_WORKOUTS = 200;
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -77,7 +77,7 @@ async function route(request, env) {
     throw new HttpError(404, "No such person.");
   }
   if (!workoutId) {
-    if (method === "GET") return json(await loadWorkouts(db, userId));
+    if (method === "GET") return json(await listWorkouts(db, userId));
     if (method === "POST") {
       const id = crypto.randomUUID();
       await saveWorkout(db, userId, id, readWorkout(await body(request)), me.id);
@@ -291,27 +291,36 @@ async function saveWorkout(db, userId, id, w, createdBy) {
   ]);
 }
 
+// One workout with everything in it: movements in order, each with its sets.
 async function loadWorkout(db, userId, id) {
-  const [workout] = await loadWorkouts(db, userId, id);
-  if (!workout) throw new HttpError(404, "No such workout.");
-  return workout;
+  const [workout, movements, sets] = (await db.batch([
+    db.prepare(`SELECT id, status, title, workout_date, notes, is_favorite, repeated_from_id, created_at, updated_at
+                FROM workouts WHERE id = ? AND user_id = ?`).bind(id, userId),
+    db.prepare(`SELECT wm.movement_slug AS slug, m.name, wm.target, wm.notes
+                FROM workout_movements wm JOIN movements m ON m.slug = wm.movement_slug
+                JOIN workouts w ON w.id = wm.workout_id
+                WHERE wm.workout_id = ? AND w.user_id = ? ORDER BY wm.position`).bind(id, userId),
+    db.prepare(`SELECT ws.position, ws.reps, ws.weight_lb, ws.seconds, ws.rpe
+                FROM workout_sets ws JOIN workouts w ON w.id = ws.workout_id
+                WHERE ws.workout_id = ? AND w.user_id = ? ORDER BY ws.position, ws.set_number`).bind(id, userId),
+  ])).map(r => r.results);
+  if (!workout.length) throw new HttpError(404, "No such workout.");
+  const full = { ...workout[0], is_favorite: !!workout[0].is_favorite, movements: movements.map(mv => ({ ...mv, sets: [] })) };
+  for (const { position, ...set } of sets) full.movements[position - 1].sets.push(set);
+  return full;
 }
 
-async function loadWorkouts(db, userId, id = null) {
-  const picked = `SELECT id FROM workouts WHERE user_id = ?1 AND (?2 IS NULL OR id = ?2)
-                  ORDER BY workout_date DESC, created_at DESC LIMIT ${MAX_WORKOUTS}`;
-  const [workouts, movements, sets] = (await db.batch([
-    db.prepare(`SELECT id, status, title, workout_date, notes, is_favorite, repeated_from_id, created_at, updated_at
-                FROM workouts WHERE id IN (${picked}) ORDER BY workout_date DESC, created_at DESC`).bind(userId, id),
-    db.prepare(`SELECT wm.workout_id, wm.movement_slug AS slug, m.name, wm.target, wm.notes
-                FROM workout_movements wm JOIN movements m ON m.slug = wm.movement_slug
-                WHERE wm.workout_id IN (${picked}) ORDER BY wm.workout_id, wm.position`).bind(userId, id),
-    db.prepare(`SELECT workout_id, position, reps, weight_lb, seconds, rpe FROM workout_sets
-                WHERE workout_id IN (${picked}) ORDER BY workout_id, position, set_number`).bind(userId, id),
+// Every workout a person has, newest first, with just what the list shows:
+// no notes, targets or sets, so years of history stay one small response.
+async function listWorkouts(db, userId) {
+  const [workouts, names] = (await db.batch([
+    db.prepare(`SELECT id, status, title, workout_date, is_favorite, repeated_from_id, created_at, updated_at
+                FROM workouts WHERE user_id = ? ORDER BY workout_date DESC, created_at DESC`).bind(userId),
+    db.prepare(`SELECT wm.workout_id, m.name FROM workout_movements wm
+                JOIN workouts w ON w.id = wm.workout_id JOIN movements m ON m.slug = wm.movement_slug
+                WHERE w.user_id = ? ORDER BY wm.workout_id, wm.position`).bind(userId),
   ])).map(r => r.results);
-
-  const byId = new Map(workouts.map(w => [w.id, { ...w, is_favorite: !!w.is_favorite, movements: [] }]));
-  for (const { workout_id, ...mv } of movements) byId.get(workout_id).movements.push({ ...mv, sets: [] });
-  for (const { workout_id, position, ...set } of sets) byId.get(workout_id).movements[position - 1].sets.push(set);
+  const byId = new Map(workouts.map(w => [w.id, { ...w, is_favorite: !!w.is_favorite, movement_names: [] }]));
+  for (const { workout_id, name } of names) byId.get(workout_id).movement_names.push(name);
   return [...byId.values()];
 }

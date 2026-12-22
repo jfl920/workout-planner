@@ -11,7 +11,8 @@ const app = $("#app");
 
 let me, movements = [], bySlug = {}, people = [];
 let person = null;       // whose workouts are showing
-let workouts = [];
+let workouts = [];       // summaries for the list: no notes, targets or sets
+let shown = null;        // the full workout on screen, loaded when it's opened
 let draft = null;        // the workout being edited
 let link = null;         // a sign-in link to show once: {id, url}
 let changed = false;
@@ -72,7 +73,7 @@ function showSignIn(message) {
 
 // ---------- pages ----------
 async function openPerson(p) {
-  person = p; draft = null; changed = false;
+  person = p; draft = null; changed = false; shown = null;
   if (link?.id !== p?.id) link = null;
   workouts = p ? await api("GET", `/users/${p.id}/workouts`) : [];
   showList();
@@ -88,7 +89,7 @@ function page(html) {
 
 const card = w => `<button class="card" data-do="open" data-id="${w.id}">
   <b>${esc(w.title)}</b>${w.is_favorite ? ` <span class="star" title="Favorite">★</span>` : ""} <span class="muted">${niceDate(w.workout_date)}</span>
-  <div class="list">${w.movements.map(m => esc(m.name)).join(", ")}</div></button>`;
+  <div class="list">${w.movement_names.map(esc).join(", ")}</div></button>`;
 
 function showList() {
   draft = null; changed = false;
@@ -109,7 +110,7 @@ const setText = s => [
   s.seconds != null && `${s.seconds} s`, s.rpe != null && `RPE ${s.rpe}`].filter(Boolean).join(" · ") || "done";
 
 function showWorkout(w) {
-  draft = null; changed = false;
+  draft = null; changed = false; shown = w;
   const planned = w.status === "planned";
   page(`<button class="plain" data-do="list">← Back</button>
     <div data-id="${w.id}"><h2>${esc(w.title)}</h2>
@@ -235,7 +236,7 @@ const actions = {
   async copylink() { await navigator.clipboard.writeText(link.url); toast("Link copied"); },
   list() { showList(); },
   new() { edit(blank(), COACH ? "plan" : "log"); },
-  open(el) { showWorkout(workouts.find(w => w.id === el.dataset.id)); },
+  async open(el) { showWorkout(await api("GET", `/users/${person.id}/workouts/${el.dataset.id}`)); },
   log(el, w) { edit(w, "log"); },
   edit(el, w) { edit(w, "plan"); },
   repeat(el, w) {
@@ -246,6 +247,8 @@ const actions = {
   },
   async favorite(el, w) {
     w.is_favorite = (await api("PATCH", `/users/${person.id}/workouts/${w.id}`, { is_favorite: !w.is_favorite })).is_favorite;
+    const listed = workouts.find(x => x.id === w.id);
+    if (listed) listed.is_favorite = w.is_favorite;
     showWorkout(w);
   },
   async delete(el, w) {
@@ -255,8 +258,7 @@ const actions = {
   },
   cancel() {
     if (!okToLeave()) return;
-    const w = workouts.find(x => x.id === draft.id);
-    w ? showWorkout(w) : showList();
+    draft.id && shown?.id === draft.id ? showWorkout(shown) : showList();
   },
   async later() { await save("planned"); },
   add(el) {
@@ -288,7 +290,8 @@ document.addEventListener("click", async e => {
   const el = e.target.closest("[data-do]");
   if (!el) return;
   const id = el.closest("div[data-id]")?.dataset.id;
-  try { await actions[el.dataset.do](el, workouts.find(w => w.id === id)); }
+  // Buttons inside an open workout act on the full workout, not its list summary.
+  try { await actions[el.dataset.do](el, id && shown?.id === id ? shown : undefined); }
   catch (err) { err.status === 401 ? showSignIn(err.message) : toast(err.message); }
 });
 
