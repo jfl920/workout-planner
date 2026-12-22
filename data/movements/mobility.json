@@ -16,6 +16,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "A thoracic spine rotation done on all fours with the hips sat back toward the heels. Sitting back locks the lower back, so the rotation has to come from the mid-back, where most people are stiff.",
     "form": [
       "Start on all fours, then sit your hips back toward your heels with your chest low.",
@@ -85,6 +86,7 @@
       "dumbbell"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal", "transverse"], "resists": []},
     "description": "A deep lunge from a push-up position with the foot outside the hand, followed by rotating the torso and lifting a light dumbbell toward the ceiling. It opens the hips and groin and rotates the thoracic spine in one move; a popular loaded warm-up.",
     "form": [
       "Start in a push-up position holding a light dumbbell in one hand.",
@@ -148,6 +150,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal", "transverse"], "resists": []},
     "description": "A multi-part warm-up stretch: a deep lunge, elbow to instep, a thoracic rotation, then straightening the front leg. It covers the hip flexors, groin, hamstrings and mid-back in one move.",
     "form": [
       "From a push-up position, step one foot up outside the same-side hand into a deep lunge.",
@@ -208,6 +211,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "Sitting with both knees bent at 90 degrees, one leg in front and one to the side, then rotating both knees over to the other side. It trains hip internal and external rotation, which tight hips usually lack.",
     "form": [
       "Sit on the floor with your front leg bent 90 degrees in front of you and your back leg bent 90 degrees out to the side.",
@@ -268,6 +272,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "Lying on your side with knees bent and arms together, then opening the top arm across like a book cover. A gentle thoracic rotation and chest stretch.",
     "form": [
       "Lie on your side with your hips and knees bent to 90 degrees, arms straight out in front, palms together.",
@@ -324,6 +329,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "On all fours, slowly alternating between rounding the spine up (cat) and letting it arch down (cow). A gentle warm-up for the whole spine.",
     "form": [
       "Start on all fours, hands under shoulders and knees under hips.",
@@ -373,6 +379,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A stretch for the front of the hip done kneeling on one knee. Squeezing the glute on the kneeling side tilts the pelvis back and gives a much stronger stretch than just leaning forward.",
     "form": [
       "Kneel on one knee with the other foot flat in front, both knees bent about 90 degrees; pad the knee if needed.",
@@ -422,6 +429,7 @@
       "wall"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Standing with your back against a wall and sliding the arms up and down it like a snow angel. It trains overhead shoulder mobility and the lower traps, and shows quickly if your chest or lats are tight.",
     "form": [
       "Stand with your back against a wall, feet a few inches out, knees soft.",
@@ -473,6 +481,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal", "frontal"], "resists": []},
     "description": "On all fours with one leg straight out to the side, rocking the hips back toward the heel. A dynamic groin stretch often used before squats and lateral work.",
     "form": [
       "Start on all fours, then straighten one leg out to the side with the foot flat and toes pointing forward.",
@@ -530,6 +539,7 @@
       "wall"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Driving the knee forward over the toes toward a wall with the heel down. It improves ankle dorsiflexion, which limits squat depth and knee-over-toe positions.",
     "form": [
       "Face a wall in a split stance with the front toes a few inches from the wall.",

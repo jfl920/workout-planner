@@ -5,6 +5,7 @@
     "aliases": ["Burpees", "Squat Thrust"],
     "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "bodyweight",
     "equipment": ["bodyweight"], "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A squat, kick back to a plank, push-up, jump the feet back in, and jump up. A full-body conditioning exercise.",
     "form": [
       "Stand with feet shoulder-width apart.",
@@ -22,6 +23,7 @@
     "aliases": ["Jumping Jacks", "Star Jump"],
     "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "bodyweight",
     "equipment": ["bodyweight"], "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Jumping your feet out wide while raising your arms overhead, then back together. A simple warm-up and cardio move.",
     "form": [
       "Stand with feet together and arms at your sides.",
@@ -39,6 +41,7 @@
     "aliases": ["High Knee Run", "Running in Place"],
     "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "bodyweight",
     "equipment": ["bodyweight"], "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Running in place while driving your knees up to hip height. A cardio and warm-up drill.",
     "form": [
       "Stand tall with feet hip-width apart.",
@@ -56,6 +59,7 @@
     "aliases": ["Barbell Thruster", "Dumbbell Thruster", "Squat to Press"],
     "body_region": "full", "pattern": "squat", "mechanic": "compound", "load": "weighted",
     "equipment": ["barbell", "dumbbell"], "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A front squat that flows straight into an overhead press in one movement. Popular in CrossFit and conditioning circuits.",
     "form": [
       "Hold a barbell in the front rack (or dumbbells at your shoulders), feet shoulder-width.",
@@ -73,6 +77,7 @@
     "aliases": ["Clean", "Barbell Clean", "Hang Clean"],
     "body_region": "full", "pattern": "olympic", "mechanic": "compound", "load": "weighted",
     "equipment": ["barbell"], "difficulty": "advanced",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "An Olympic lift where you pull the barbell explosively from the floor and catch it on your front shoulders in a quarter squat. It builds power for sports.",
     "form": [
       "Set up as for a deadlift with a shoulder-width grip, bar over mid-foot.",
@@ -91,6 +96,7 @@
     "aliases": ["TGU", "Get-Up", "Kettlebell Get-Up"],
     "body_region": "full", "pattern": "carry", "mechanic": "compound", "load": "weighted",
     "equipment": ["kettlebell", "dumbbell"], "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal", "frontal", "transverse"], "resists": []},
     "description": "Holding a kettlebell overhead with a locked arm, you move from lying down to standing and back in a set sequence. It builds shoulder stability and whole-body control.",
     "form": [
       "Lie on your back with a kettlebell pressed up in one hand, same-side knee bent.",
@@ -108,6 +114,7 @@
     "aliases": ["Wall Ball Shot", "Wall Balls"],
     "body_region": "full", "pattern": "squat", "mechanic": "compound", "load": "weighted",
     "equipment": ["medicine ball", "wall"], "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Squatting with a medicine ball at your chest and throwing it to a target high on a wall as you stand, then catching it into the next squat.",
     "form": [
       "Stand an arm's length from a wall holding a medicine ball at your chest.",
@@ -125,6 +132,7 @@
     "aliases": ["Ball Slam", "Slam Ball", "Med Ball Slam"],
     "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "weighted",
     "equipment": ["medicine ball"], "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Lifting a slam ball overhead and throwing it into the ground as hard as you can. A power and conditioning exercise.",
     "form": [
       "Stand with feet shoulder-width apart holding a slam ball at your waist.",
@@ -142,6 +150,7 @@
     "aliases": ["Battle Ropes", "Rope Waves", "Alternating Waves"],
     "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "weighted",
     "equipment": ["battle rope"], "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Holding the ends of a heavy anchored rope, you whip your arms up and down to send waves along it. A high-intensity upper-body conditioning drill.",
     "form": [
       "Hold one end of the rope in each hand and step back until there's slight slack.",
@@ -159,6 +168,7 @@
     "aliases": ["Bear Crawls", "Bear Walk"],
     "body_region": "full", "pattern": "crawl", "mechanic": "compound", "load": "bodyweight",
     "equipment": ["bodyweight"], "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["transverse"]},
     "description": "Crawling on hands and feet with your knees hovering just off the floor. It builds core stability, shoulder endurance and coordination.",
     "form": [
       "Start on hands and knees, then lift your knees an inch or two off the floor.",
@@ -176,6 +186,7 @@
     "aliases": ["Prowler Push", "Sled Drive"],
     "body_region": "full", "pattern": "conditioning", "mechanic": "compound", "load": "weighted",
     "equipment": ["sled"], "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Leaning into a weighted sled and driving it across the floor with powerful steps. It builds leg drive and conditioning with very little soreness, because there is almost no eccentric phase.",
     "form": [
       "Grip the sled's poles with arms extended (or bent for a lower position), body leaning forward at about 45 degrees.",

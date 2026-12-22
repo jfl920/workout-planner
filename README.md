@@ -2,7 +2,7 @@
 
 A database of common workout movements: names, nicknames, form instructions,
 muscles worked, how each muscle is worked (concentric / eccentric / isometric),
-and a YouTube form demo under 60 seconds.
+the planes of motion each one trains, and a YouTube form demo under 60 seconds.
 
 - `workouts.db`: the SQLite database, built from the JSON in `data/`
 - `data/movements/*.json`: the movements, one file per body area (edit these)
@@ -21,15 +21,18 @@ videos of 60 s or longer) and refuses to write the database if anything is off.
 ## Explore
 
 ```bash
-python3 scripts/explore.py          # opens http://127.0.0.1:8765
+python3 scripts/explore.py          # opens http://127.0.0.1:8765 (or $PORT)
 ```
 
 A local page for browsing the database (`explorer/index.html`, served by
 `scripts/explore.py` over a read-only connection):
 
-- **Movements**: search names, nicknames and muscles; filter by muscle (and its
-  role and contraction type), body region, difficulty, mechanic, load, pattern,
-  equipment, contraction and range emphasis. Each movement shows its stimulus,
+- **Movements**: search names, nicknames, muscles and planes; filter by muscle
+  (and its role and contraction type), plane of motion (moved through or
+  resisted, or multi-planar only), body region, difficulty, mechanic, load, pattern,
+  equipment, contraction and range emphasis. The list marks each movement's
+  planes (S / F / T: filled = moves through it, outlined = braces to stop movement in it). Each movement
+  shows its planes of motion, its stimulus,
   muscles with concentric / eccentric / isometric marks, form steps, mistakes
   and the demo video. `/` focuses search, ↑/↓ move through the list.
 - **Muscles**: how often each muscle is trained as primary, secondary or
@@ -69,8 +72,9 @@ searches unless named with `--only`.
 | `movement_mistakes` | common form mistakes |
 | `movement_equipment` | equipment used |
 | `muscles` | muscle groups with anatomical names and region |
+| `movement_planes` | which planes of motion a movement trains (sagittal / frontal / transverse), and whether it moves through each or resists motion in it |
 | `movement_muscles` | which muscles a movement works, their role (primary / secondary / stabilizer), and whether each works concentrically, eccentrically and/or isometrically, or is stretched |
-| `movement_overview` (view) | one flattened row per movement, for browsing |
+| `movement_overview` (view) | one flattened row per movement, for browsing (includes `planes_moved` and `planes_resisted`) |
 | `movement_muscle_actions` (view) | one row per movement-muscle pair with the contraction spelled out |
 | `movement_search` (FTS5) | full-text search over names, nicknames and descriptions |
 
@@ -88,6 +92,32 @@ What a movement does to the muscles is recorded at two levels:
   movers in dynamic exercises work both concentrically and eccentrically,
   stabilizers isometrically, holds (plank, wall sit) isometrically, and the
   Nordic curl's hamstrings eccentrically only.
+
+## Planes of motion
+
+For functional strength, each movement records the planes it trains, written
+`"planes": {"moves": [...], "resists": [...]}` in the JSON:
+
+- **sagittal**: forward and back (flexion / extension): squats, hinges, lunges,
+  presses, rows, curls
+- **frontal**: side to side (abduction / adduction, side bending): lateral
+  lunges, Cossack squats, lateral raises, wide-grip pull-ups
+- **transverse**: rotation (twisting, horizontal arm sweeps): woodchops,
+  Russian twists, flys, face pulls
+
+`moves` lists the planes the main joint actions travel through under load.
+`resists` lists the planes the movement makes you hold still against a force:
+anti-extension (plank, dead bug), anti-lateral flexion (side plank, suitcase
+carry, one-arm overhead work), anti-rotation (Pallof press, renegade row,
+one-arm presses and rows), and keeping the pelvis level and square over one
+leg (split squats, lunges, single-leg RDLs and bridges). Either list may be
+empty: a plank moves in no plane, and a dead hang has neither.
+
+Conventions where sources differ: presses and rows count as sagittal (elbows
+near 45°, mostly shoulder flexion / extension); flys, reverse flys, pull-aparts
+and face pulls are transverse (horizontal adduction / abduction); wide-grip
+pull-ups and pulldowns, dumbbell and machine shoulder presses, upright rows and
+shrugs are frontal; chin-ups are sagittal.
 
 ## Example queries
 
@@ -113,6 +143,15 @@ WHERE m.load_type = 'bodyweight' AND mu.slug = 'abs' AND mm.isometric = 1;
 -- Full-text search
 SELECT m.name FROM movement_search s JOIN movements m ON m.id = s.rowid
 WHERE movement_search MATCH 'butterfly';
+
+-- Anti-rotation work
+SELECT m.name FROM movements m JOIN movement_planes p ON p.movement_id = m.id
+WHERE p.plane = 'transverse' AND p.demand = 'resists';
+
+-- Lower-body work outside the sagittal plane
+SELECT m.name, p.plane, p.demand
+FROM movements m JOIN movement_planes p ON p.movement_id = m.id
+WHERE m.body_region = 'lower' AND p.plane <> 'sagittal';
 
 -- Form steps for one movement
 SELECT step, instruction FROM movement_form_steps

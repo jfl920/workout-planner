@@ -14,6 +14,7 @@
       "barbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Standing with a barbell in an underhand grip, you curl it from your thighs to your shoulders. The classic heavy biceps builder.",
     "form": [
       "Stand tall holding the bar with an underhand grip at shoulder width, arms straight.",
@@ -61,6 +62,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Curling a dumbbell in each hand, together or alternating, rotating the palms up as you lift. Each arm works independently.",
     "form": [
       "Stand holding dumbbells at your sides, palms facing in or forward.",
@@ -106,6 +108,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A dumbbell curl with palms facing each other the whole time, like holding a hammer. It shifts work to the brachialis and forearms.",
     "form": [
       "Stand holding dumbbells at your sides with palms facing your body.",
@@ -151,6 +154,7 @@
       "ez bar"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A curl with the angled EZ bar, which puts the wrists in a more comfortable semi-supinated position than a straight barbell.",
     "form": [
       "Grip the EZ bar on the inner or outer angled grips, arms straight.",
@@ -199,6 +203,7 @@
       "preacher bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Curling with your upper arms resting on an angled preacher pad. The pad stops cheating and makes the bottom, stretched part of the curl the hardest.",
     "form": [
       "Sit at a preacher bench with the back of your upper arms flat on the pad.",
@@ -243,6 +248,7 @@
       "incline bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Sitting back on an incline bench with arms hanging behind your body, you curl the dumbbells. The arm position stretches the long head of the biceps.",
     "form": [
       "Set a bench to about 45-60 degrees and sit back with dumbbells hanging straight down.",
@@ -287,6 +293,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Seated with your elbow braced against your inner thigh, you curl one dumbbell. It locks the arm in place for strict, focused biceps work.",
     "form": [
       "Sit on a bench, legs apart, and brace the back of your upper arm against your inner thigh.",
@@ -331,6 +338,7 @@
       "cable"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A curl with a bar or handle attached to a low cable pulley. The cable keeps tension on the biceps through the whole range.",
     "form": [
       "Attach a straight or EZ bar to a low pulley and stand facing it.",
@@ -379,6 +387,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A curl with an overhand (palms-down) grip. It targets the brachioradialis and brachialis and builds the forearms.",
     "form": [
       "Hold a barbell or EZ bar with an overhand grip, hands shoulder-width apart.",
@@ -424,6 +433,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "With forearms resting on a bench or your thighs, you curl a weight using only your wrists. It isolates the forearm flexors for grip and forearm size.",
     "form": [
       "Sit and rest your forearms on your thighs or a bench, palms up, wrists just past the edge.",
@@ -467,6 +477,7 @@
       "rope"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Standing at a high cable, you push a bar or rope down by straightening your elbows. The most common triceps isolation exercise.",
     "form": [
       "Attach a rope or straight bar to a high pulley and grab it with elbows at your sides.",
@@ -513,6 +524,7 @@
       "cable"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "With the weight behind your head and elbows pointing up, you straighten your arms overhead. The overhead position stretches the long head of the triceps.",
     "form": [
       "Hold one dumbbell with both hands (or a rope on a cable) overhead, arms straight.",
@@ -559,6 +571,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Lying on a bench, you lower an EZ bar or dumbbells toward your forehead by bending the elbows, then extend back up. A heavy triceps builder.",
     "form": [
       "Lie on a flat bench holding an EZ bar over your chest with a narrow grip, arms straight.",
@@ -611,6 +624,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "With your hands on the edge of a bench behind you, you lower your hips toward the floor and press back up. A simple bodyweight triceps exercise.",
     "form": [
       "Sit on the edge of a bench, hands beside your hips with fingers forward.",
@@ -654,6 +668,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Bent over with your upper arm held parallel to the floor, you straighten your elbow to push a dumbbell back. It hits the triceps hardest at full lockout.",
     "form": [
       "Hinge forward with a flat back, one hand on a bench if you like.",
@@ -699,6 +714,7 @@
       "kettlebell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Walking with a heavy weight in each hand. A simple full-body exercise for grip, traps and core stability.",
     "form": [
       "Deadlift a heavy dumbbell or kettlebell in each hand to standing.",
@@ -749,6 +765,7 @@
       "pull-up bar"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": [], "resists": []},
     "description": "Hanging from a pull-up bar with straight arms for time. It builds grip strength and decompresses the shoulders and spine.",
     "form": [
       "Grip a pull-up bar overhand at shoulder width.",

@@ -15,6 +15,16 @@ Muscle contraction types are derived per muscle:
   - stabilizers -> isometric
   - movements whose emphasis is "isometric" -> isometric
   - everything else -> concentric + eccentric
+
+Planes of motion ("planes": {"moves": [...], "resists": [...]}):
+  - moves:   the planes the main joint actions travel through under load
+  - resists: the planes the movement makes you hold still against a force
+             (anti-extension, anti-lateral flexion, anti-rotation, keeping
+             the pelvis level over one leg)
+  Either list may be empty (a plank moves in no plane, a dead hang has
+  neither); a plane may be in both
+  (a dead bug's limbs move in the sagittal plane while the trunk resists
+  extension in it).
 """
 import argparse
 import json
@@ -34,6 +44,8 @@ ENUMS = {
     "range": {"lengthened", "mid", "shortened", "full"},
 }
 ROLES = ("primary", "secondary", "stabilizer")
+PLANES = ("sagittal", "frontal", "transverse")
+PLANE_DEMANDS = ("moves", "resists")
 
 SCHEMA = """
 CREATE TABLE muscles (
@@ -105,6 +117,18 @@ CREATE TABLE movement_muscles (
   PRIMARY KEY (movement_id, muscle_id)
 );
 
+-- Planes of motion: sagittal (forward/back), frontal (side to side),
+-- transverse (rotation). demand = 'moves' when the main joint actions travel
+-- through the plane, 'resists' when the movement makes you hold still against
+-- a force in it (anti-rotation, anti-lateral flexion, anti-extension).
+CREATE TABLE movement_planes (
+  movement_id INTEGER NOT NULL REFERENCES movements(id) ON DELETE CASCADE,
+  plane       TEXT NOT NULL CHECK (plane IN ('sagittal','frontal','transverse')),
+  demand      TEXT NOT NULL CHECK (demand IN ('moves','resists')),
+  PRIMARY KEY (movement_id, plane, demand)
+);
+
+CREATE INDEX movement_planes_plane ON movement_planes(plane, demand);
 CREATE INDEX movement_muscles_muscle ON movement_muscles(muscle_id, role);
 CREATE INDEX movement_aliases_alias ON movement_aliases(alias COLLATE NOCASE);
 
@@ -115,6 +139,8 @@ SELECT
   (SELECT group_concat(alias, ', ') FROM movement_aliases a WHERE a.movement_id = m.id) AS nicknames,
   m.body_region, m.load_type, m.difficulty,
   (SELECT group_concat(equipment, ', ') FROM movement_equipment e WHERE e.movement_id = m.id) AS equipment,
+  (SELECT group_concat(plane, ', ') FROM movement_planes p WHERE p.movement_id = m.id AND p.demand = 'moves') AS planes_moved,
+  (SELECT group_concat(plane, ', ') FROM movement_planes p WHERE p.movement_id = m.id AND p.demand = 'resists') AS planes_resisted,
   (SELECT group_concat(mu.name, ', ') FROM movement_muscles mm JOIN muscles mu ON mu.id = mm.muscle_id
      WHERE mm.movement_id = m.id AND mm.role = 'primary') AS primary_muscles,
   (SELECT group_concat(mu.name, ', ') FROM movement_muscles mm JOIN muscles mu ON mu.id = mm.muscle_id
@@ -167,7 +193,7 @@ def validate(muscles, movements, videos):
     for m in movements:
         where = f"{m.get('_file')}:{m.get('slug')}"
         for key in ("slug", "name", "description", "form", "mistakes", "muscles",
-                    "contraction", "equipment", "aliases", "pattern"):
+                    "contraction", "equipment", "aliases", "pattern", "planes"):
             if key not in m:
                 errors.append(f"{where}: missing {key}")
         for key, allowed in (("body_region", ENUMS["body_region"]), ("mechanic", ENUMS["mechanic"]),
@@ -181,6 +207,17 @@ def validate(muscles, movements, videos):
             errors.append(f"{where}: range={c.get('range')!r}")
         if not c.get("stimulus"):
             errors.append(f"{where}: missing stimulus")
+        planes = m.get("planes", {})
+        if not isinstance(planes, dict) or set(planes) != set(PLANE_DEMANDS):
+            errors.append(f"{where}: planes must be {{\"moves\": [...], \"resists\": [...]}}")
+        else:
+            for demand in PLANE_DEMANDS:
+                vals = planes[demand]
+                bad = [p for p in vals if p not in PLANES]
+                if bad:
+                    errors.append(f"{where}: planes.{demand} has {bad}, expected {list(PLANES)}")
+                if len(set(vals)) != len(vals):
+                    errors.append(f"{where}: planes.{demand} lists a plane twice")
         if m["slug"] in seen_slug:
             errors.append(f"{where}: duplicate slug (also in {seen_slug[m['slug']]})")
         seen_slug[m["slug"]] = m["_file"]
@@ -282,6 +319,8 @@ def build(out):
                        [(mid, i + 1, s) for i, s in enumerate(m["mistakes"])])
         db.executemany("INSERT INTO movement_equipment VALUES (?,?)",
                        [(mid, e) for e in dict.fromkeys(m["equipment"])])
+        db.executemany("INSERT INTO movement_planes VALUES (?,?,?)",
+                       [(mid, p, d) for d in PLANE_DEMANDS for p in m["planes"][d]])
         for role in ROLES:
             for entry in m["muscles"].get(role, []):
                 slug, flag = parse_muscle(entry)

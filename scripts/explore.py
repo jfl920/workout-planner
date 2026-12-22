@@ -8,7 +8,8 @@
 Serves explorer/index.html plus a small JSON API over a read-only connection:
 
     GET  /api/data   every movement with its nicknames, form steps, mistakes,
-                     equipment and muscles; the muscles; the tables and views
+                     equipment, planes of motion and muscles; the muscles;
+                     the tables and views
     POST /api/query  {"sql": "..."} -> {"columns", "rows", "truncated", "ms"}
 
 The database is reopened on every request, so after `build_db.py` a page
@@ -16,6 +17,7 @@ refresh shows the new data. Writes are refused (the connection is read-only).
 """
 import argparse
 import json
+import os
 import sqlite3
 import time
 import webbrowser
@@ -39,7 +41,8 @@ def dataset(con):
     movements = [dict(r) for r in con.execute("SELECT * FROM movements ORDER BY id")]
     by_id = {}
     for m in movements:
-        m.update(aliases=[], form=[], mistakes=[], equipment=[], muscles=[])
+        m.update(aliases=[], form=[], mistakes=[], equipment=[], muscles=[],
+                 planes={"moves": [], "resists": []})
         by_id[m["id"]] = m
 
     for r in con.execute("SELECT movement_id, alias FROM movement_aliases ORDER BY rowid"):
@@ -50,6 +53,13 @@ def dataset(con):
         by_id[r[0]]["mistakes"].append(r[1])
     for r in con.execute("SELECT movement_id, equipment FROM movement_equipment ORDER BY rowid"):
         by_id[r[0]]["equipment"].append(r[1])
+    try:
+        for r in con.execute("""SELECT movement_id, plane, demand FROM movement_planes
+                                ORDER BY movement_id, CASE plane WHEN 'sagittal' THEN 0
+                                  WHEN 'frontal' THEN 1 ELSE 2 END"""):
+            by_id[r[0]]["planes"][r[2]].append(r[1])
+    except sqlite3.OperationalError:
+        pass  # database built before planes were added
     for r in con.execute("""SELECT movement_id, muscle_id, role, concentric, eccentric, isometric, stretched
                             FROM movement_muscles ORDER BY rowid"""):
         by_id[r["movement_id"]]["muscles"].append({
@@ -144,7 +154,8 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--db", type=Path, default=ROOT / "workouts.db")
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8765)),
+                    help="default: $PORT, else 8765")
     ap.add_argument("--no-open", action="store_true", help="don't open a browser tab")
     args = ap.parse_args()
 

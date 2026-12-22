@@ -17,6 +17,7 @@
       "power rack"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "With a barbell across your upper back, you sit down between your heels and stand back up. The foundational lower-body strength lift and one of the three powerlifts.",
     "form": [
       "Set the bar on your upper traps (high bar) or rear delts (low bar), hands just outside shoulders, and unrack it.",
@@ -69,6 +70,7 @@
       "power rack"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A squat with the barbell racked on the front of the shoulders. The upright torso makes it more quad-dominant and demands a strong upper back.",
     "form": [
       "Rest the bar on your front delts, close to your throat, with fingertips under the bar and elbows high (or arms crossed).",
@@ -118,6 +120,7 @@
       "kettlebell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A squat holding one dumbbell or kettlebell against your chest. The front-loaded weight makes it easy to stay upright, which makes it the best way to learn squatting.",
     "form": [
       "Hold a dumbbell vertically or a kettlebell by the horns against your chest.",
@@ -164,6 +167,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A squat with no added weight. A basic movement for warm-ups, conditioning and building the squat pattern.",
     "form": [
       "Stand with feet shoulder-width apart, toes turned out slightly.",
@@ -213,6 +217,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "A one-leg squat with your rear foot up on a bench behind you. It trains each leg alone with a deep stretch on the quads and glutes.",
     "form": [
       "Stand about two feet in front of a bench and rest the top of your back foot on it.",
@@ -263,6 +268,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "Stepping forward into a split stance and lowering until both knees are bent about 90 degrees, then pushing back to the start.",
     "form": [
       "Stand tall with feet hip-width apart (hold dumbbells if you like).",
@@ -312,6 +318,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "Stepping backward into a lunge instead of forward. It is easier on the knees than a forward lunge and biases the glutes of the front leg.",
     "form": [
       "Stand tall, feet hip-width apart.",
@@ -360,6 +367,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "Continuous forward lunges, stepping through each rep so you travel across the floor.",
     "form": [
       "Stand tall holding dumbbells at your sides or no weight.",
@@ -408,6 +416,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Stepping out to the side and sitting into that hip while the other leg stays straight. It trains the legs side to side and stretches the inner thighs.",
     "form": [
       "Stand with feet together.",
@@ -455,6 +464,7 @@
       "kettlebell"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "From a very wide stance, you squat deep onto one leg while the other leg straightens with toes pointing up. It builds lateral strength and adductor and hip mobility.",
     "form": [
       "Stand with feet about twice shoulder width, toes slightly out.",
@@ -507,6 +517,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "Stepping up onto a box or bench with one leg and standing up fully, then stepping back down. A functional single-leg strength exercise.",
     "form": [
       "Stand facing a box or bench about knee height, holding dumbbells if you like.",
@@ -554,6 +565,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Seated in a machine, you push a weighted sled away with your feet. It lets you load the legs heavily without balancing a bar.",
     "form": [
       "Sit with your back and hips flat against the pad and feet shoulder-width on the platform.",
@@ -599,6 +611,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A squat on an angled machine with shoulder pads, your back supported against a sled. It isolates the quads with a deep, stable squat.",
     "form": [
       "Step in with your back against the pad and shoulders under the pads, feet shoulder-width and mid-platform.",
@@ -644,6 +657,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Seated in a machine, you straighten your knees against a padded lever. It isolates the quadriceps.",
     "form": [
       "Adjust the back pad so your knees line up with the machine's pivot and the roller sits on your lower shins.",
@@ -684,6 +698,7 @@
       "bodyweight"
     ],
     "difficulty": "advanced",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal", "transverse"]},
     "description": "A full-depth squat on one leg with the other leg held straight out in front. It demands strength, balance and ankle mobility.",
     "form": [
       "Stand on one leg with the other leg slightly lifted in front.",
@@ -735,6 +750,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A bodyweight squat that finishes with an explosive jump. It builds leg power and conditioning.",
     "form": [
       "Stand with feet shoulder-width apart.",
@@ -780,6 +796,7 @@
       "box"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Jumping from the floor onto a sturdy box and landing softly. A plyometric exercise for lower-body power.",
     "form": [
       "Stand about a foot away from a stable box.",
@@ -826,6 +843,7 @@
       "wall"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": [], "resists": ["sagittal"]},
     "description": "With your back against a wall, you hold a seated position with your thighs parallel to the floor. A static exercise that burns the quads.",
     "form": [
       "Stand with your back against a wall and feet about two feet in front of you.",
@@ -875,6 +893,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Standing with the balls of your feet on a step or platform, you raise your heels as high as possible. It trains the calves, mostly the gastrocnemius.",
     "form": [
       "Stand with the balls of your feet on the edge of a step or calf machine platform, legs straight.",
@@ -916,6 +935,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A calf raise done seated with a pad over your knees. Bent knees shift the work to the soleus.",
     "form": [
       "Sit with the balls of your feet on the platform and the pad snug on your lower thighs.",
@@ -958,6 +978,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Leaning your back against a wall with heels out in front, you lift your toes toward your shins. It strengthens the front of the shin, which helps with knee and shin-splint resilience.",
     "form": [
       "Lean your back against a wall with your feet about a foot or two in front.",
@@ -1001,6 +1022,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Seated in a machine with pads on your inner knees, you squeeze your legs together. It isolates the adductors (inner thighs).",
     "form": [
       "Sit with your back against the pad and set the pads on the insides of your knees.",
@@ -1042,6 +1064,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Seated in a machine with pads on the outside of your knees, you push your legs apart. It isolates the side glutes (gluteus medius and minimus).",
     "form": [
       "Sit with your back on the pad and the pads on the outsides of your knees.",

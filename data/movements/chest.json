@@ -17,6 +17,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "The classic upper-body strength lift: lying on a flat bench, you lower a barbell to the chest and press it back to arm's length. It builds the chest, front delts and triceps and is one of the three powerlifts.",
     "form": [
       "Lie with eyes under the bar, feet flat on the floor, and squeeze your shoulder blades together and down so your upper back is tight and your chest is up.",
@@ -69,6 +70,7 @@
       "incline bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A bench press done on a bench set to roughly 30-45 degrees. The incline shifts more work to the upper (clavicular) chest and front delts.",
     "form": [
       "Set the bench to 30-45 degrees and lie back with your feet planted and shoulder blades pinched together.",
@@ -117,6 +119,7 @@
       "decline bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A bench press on a head-down decline bench. The shorter range of motion and angle emphasize the lower chest fibers and allow heavy loads.",
     "form": [
       "Hook your legs under the pads and lie back on the decline bench, shoulder blades retracted.",
@@ -165,6 +168,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A flat bench press with a dumbbell in each hand. It allows a deeper stretch than the barbell and makes each side work on its own.",
     "form": [
       "Sit with the dumbbells on your thighs, then lie back and kick them up to your chest.",
@@ -213,6 +217,7 @@
       "incline bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A dumbbell press on a 30-45 degree incline bench, one of the most popular upper-chest builders.",
     "form": [
       "Set the bench to 30-45 degrees, sit back and bring the dumbbells to your shoulders.",
@@ -262,6 +267,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "A chest isolation move where you open your arms wide in an arc and bring the dumbbells back together over your chest, like hugging a barrel.",
     "form": [
       "Lie on a flat bench with dumbbells pressed over your chest, palms facing each other and elbows slightly bent.",
@@ -311,6 +317,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "A seated machine fly. The arms sweep forward and together against resistance, isolating the chest with constant tension and little need for balance.",
     "form": [
       "Adjust the seat so the handles are at chest height; sit with your back flat against the pad.",
@@ -364,6 +371,7 @@
       "cable"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "A standing fly between two cable stacks. Changing the pulley height lets you bias the upper (low-to-high) or lower (high-to-low) chest.",
     "form": [
       "Set both pulleys at shoulder height or above, grab a handle in each hand and take a step forward into a split stance.",
@@ -410,6 +418,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "The fundamental bodyweight press. From a high plank you lower your chest to the floor and push back up, training the chest, shoulders and triceps while the core holds a rigid plank.",
     "form": [
       "Start in a high plank with hands slightly wider than shoulders, body in a straight line from head to heels.",
@@ -460,6 +469,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A push-up with the hands on a bench, box or wall. Raising the hands reduces the load, making it the standard way to build up to full push-ups.",
     "form": [
       "Place your hands on a bench or box slightly wider than your shoulders and walk your feet back into a plank.",
@@ -506,6 +516,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A push-up with the feet raised on a bench or box. It adds load and shifts work toward the upper chest and shoulders.",
     "form": [
       "Place your feet on a bench and hands on the floor slightly wider than shoulder width.",
@@ -553,6 +564,7 @@
       "bodyweight"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A push-up with the hands together under the chest, thumbs and index fingers forming a diamond. The narrow hand position makes the triceps do most of the work.",
     "form": [
       "Get into a plank with your hands together under your chest, forming a diamond with your thumbs and index fingers.",
@@ -600,6 +612,7 @@
       "dip bars"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A bodyweight press on parallel bars where you lower your body by bending the elbows and push back up. Leaning forward biases the chest; staying upright biases the triceps.",
     "form": [
       "Grip the bars and jump or step up to straight arms, shoulders down away from your ears.",
@@ -660,6 +673,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A seated pressing machine that follows a fixed path, making it a safe way to train the chest hard without a spotter.",
     "form": [
       "Set the seat so the handles line up with the middle of your chest.",
@@ -704,6 +718,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A bench press with the hands about shoulder width apart. The narrower grip and tucked elbows make it one of the best heavy triceps builders.",
     "form": [
       "Lie on a flat bench and grip the bar about shoulder-width apart.",
@@ -751,6 +766,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Lying on a bench, you lower one dumbbell in an arc behind your head and pull it back over your chest. It works the lats and chest through a big stretch.",
     "form": [
       "Lie on a bench and hold one dumbbell with both hands over your chest, palms against the inside of the top plate.",
@@ -799,6 +815,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": ["transverse"]},
     "description": "A flat dumbbell bench press with a weight in only one hand. The uneven load makes the core and the opposite hip work to keep you from rolling off the bench.",
     "form": [
       "Lie on a flat bench with one dumbbell at the side of your chest, feet planted wide.",

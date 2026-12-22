@@ -15,6 +15,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Lying on your back with knees bent, you curl your shoulders off the floor toward your hips. The classic ab exercise.",
     "form": [
       "Lie on your back with knees bent, feet flat, hands lightly behind your head or crossed on your chest.",
@@ -58,6 +59,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A full-range version of the crunch where you come all the way up to sitting. It works the abs and hip flexors.",
     "form": [
       "Lie on your back with knees bent and feet flat (anchored if needed).",
@@ -102,6 +104,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal", "transverse"], "resists": []},
     "description": "Lying on your back, you alternate bringing each elbow toward the opposite knee in a pedaling motion. It works the abs and obliques.",
     "form": [
       "Lie on your back with hands lightly behind your head and legs raised, knees bent at 90 degrees.",
@@ -147,6 +150,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Lying on your back with knees bent, you curl your hips off the floor toward your chest. It targets the lower part of the abs.",
     "form": [
       "Lie on your back with arms at your sides and knees bent at 90 degrees, thighs vertical.",
@@ -191,6 +195,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": [], "resists": ["sagittal"]},
     "description": "Holding a straight push-up-like position on your forearms. The fundamental anti-extension core exercise.",
     "form": [
       "Place your forearms on the floor with elbows under your shoulders.",
@@ -240,6 +245,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": [], "resists": ["frontal"]},
     "description": "Holding your body in a straight line on one forearm and the side of one foot. It trains the obliques and side glutes.",
     "form": [
       "Lie on your side with your elbow under your shoulder and legs stacked.",
@@ -287,6 +293,7 @@
       "pull-up bar"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Hanging from a pull-up bar, you raise your legs (straight or bent) up in front of you. A challenging exercise for the abs and hip flexors.",
     "form": [
       "Hang from a pull-up bar with an overhand grip and shoulders engaged.",
@@ -334,6 +341,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Lying on your back, you raise your straight legs to vertical and lower them back down. It works the lower abs and hip flexors.",
     "form": [
       "Lie flat on your back with legs straight and hands at your sides or under your hips.",
@@ -379,6 +387,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "Sitting leaned back with feet up or down, you rotate your torso side to side, often holding a weight. It targets the obliques.",
     "form": [
       "Sit with knees bent and lean back to about 45 degrees with a straight back.",
@@ -423,6 +432,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "From a high plank, you drive your knees toward your chest one at a time at speed. A core and conditioning exercise.",
     "form": [
       "Start in a high plank with hands under your shoulders.",
@@ -472,6 +482,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["sagittal"]},
     "description": "Lying on your back with arms and legs up, you slowly extend opposite arm and leg while keeping your lower back pinned. It teaches core bracing.",
     "form": [
       "Lie on your back with arms pointing to the ceiling and knees bent at 90 degrees over your hips.",
@@ -516,6 +527,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["sagittal", "transverse"]},
     "description": "On hands and knees, you extend one arm forward and the opposite leg back while keeping the torso still. It builds back and core stability.",
     "form": [
       "Start on all fours with hands under shoulders and knees under hips.",
@@ -564,6 +576,7 @@
       "ab wheel"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": ["sagittal"]},
     "description": "Kneeling with an ab wheel, you roll forward until your body is nearly flat and pull back. One of the hardest anti-extension core exercises.",
     "form": [
       "Kneel holding the ab wheel under your shoulders.",
@@ -618,6 +631,7 @@
       "rope"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Kneeling below a high cable and holding a rope at your head, you crunch your ribs toward your hips. It lets you add load to ab training.",
     "form": [
       "Kneel facing a high pulley, holding a rope beside your head.",
@@ -662,6 +676,7 @@
       "band"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["transverse"]},
     "description": "Standing side-on to a cable or band, you press the handle straight out from your chest and resist being twisted. A core anti-rotation exercise.",
     "form": [
       "Stand side-on to a cable at chest height, holding the handle at your chest with both hands.",
@@ -709,6 +724,7 @@
       "bodyweight"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": [], "resists": ["sagittal"]},
     "description": "Lying on your back, you lift your shoulders and straight legs off the floor and hold a banana shape. A gymnastics staple for core strength.",
     "form": [
       "Lie on your back and press your lower back firmly into the floor.",
@@ -756,6 +772,7 @@
       "bodyweight"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Lying flat, you lift your straight legs and torso at the same time to meet in a V shape. An advanced crunch variation.",
     "form": [
       "Lie flat on your back with arms overhead and legs straight.",
@@ -801,6 +818,7 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["sagittal"]},
     "description": "Lying on your back with legs just off the floor, you kick them up and down in small, quick alternating movements. It works the lower abs and hip flexors.",
     "form": [
       "Lie on your back with hands under your hips and legs straight.",
@@ -847,6 +865,7 @@
       "cable"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal", "transverse"], "resists": []},
     "description": "Standing side-on to a cable, you pull the handle diagonally across your body from high to low (or low to high), rotating through your torso and hips.",
     "form": [
       "Set a cable high, stand side-on and grab the handle with both hands, arms straight.",
@@ -895,6 +914,7 @@
       "kettlebell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "Walking with a heavy weight in one hand, like carrying a suitcase. The core, especially the obliques on the opposite side, works hard to keep you from leaning toward the weight.",
     "form": [
       "Pick up a heavy dumbbell or kettlebell in one hand as if deadlifting it.",
@@ -948,6 +968,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": [], "resists": ["frontal"]},
     "description": "A side plank with the top leg resting on a bench and the bottom leg hanging free. The inner thigh of the top leg holds you up, making it one of the best exercises for adductor strength and groin-injury prevention.",
     "form": [
       "Lie on your side next to a bench, propped on your forearm with your elbow under your shoulder.",

@@ -145,6 +145,13 @@ select.fsel {
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
 .d-beginner { background: var(--beginner); } .d-intermediate { background: var(--intermediate); } .d-advanced { background: var(--advanced); }
 .sep { color: var(--line-strong); }
+.pm { display: inline-flex; gap: 2px; margin-left: auto; }
+.pm span {
+  width: 16px; height: 16px; border-radius: 3px; font-size: 10px; font-weight: 700;
+  display: inline-grid; place-items: center; background: var(--sunken); color: var(--faint); opacity: 0.5;
+}
+.pm .mv { background: var(--accent-soft); color: var(--accent-text); opacity: 1; }
+.pm .rs { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent-text); opacity: 1; }
 .empty { padding: 40px 20px; color: var(--muted); text-align: center; }
 
 /* ---------- detail ---------- */
@@ -160,6 +167,20 @@ select.fsel {
 .fact { background: var(--panel); padding: 9px 12px; }
 .fact dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); font-weight: 600; }
 .fact dd { margin: 2px 0 0; font-weight: 540; display: flex; align-items: center; gap: 6px; }
+.planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.plane { background: var(--panel); padding: 9px 12px 10px; }
+.plane.off { background: var(--sunken); }
+.plane .pn { font-weight: 560; }
+.plane.off .pn { color: var(--faint); }
+.plane .pd { color: var(--faint); font-size: 12px; }
+.plane .ps { margin-top: 6px; display: flex; gap: 4px; flex-wrap: wrap; min-height: 21px; }
+.p-moves { background: var(--accent-soft); color: var(--accent-text); }
+.p-resists { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent-text); }
+.p-none { color: var(--faint); font-size: 12.5px; }
+.plane .anti { color: var(--muted); font-size: 12px; align-self: center; }
+.pcap { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; max-width: 72ch; }
+.pcap b { color: var(--text); font-weight: 560; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
 @media (max-width: 1300px) { .cols { grid-template-columns: minmax(0, 1fr); } }
 section.block { margin-bottom: 28px; }
@@ -371,6 +392,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const ROLES = ["primary", "secondary", "stabilizer"];
 const DIFF = { beginner: 0, intermediate: 1, advanced: 2 };
+const PLANES = ["sagittal", "frontal", "transverse"];
+const PLANE_INFO = {
+  sagittal: ["S", "Forward & back", "flexion and extension: squats, hinges, presses, rows"],
+  frontal: ["F", "Side to side", "abduction, adduction and side bending: lateral lunges, raises"],
+  transverse: ["T", "Rotation", "twisting and horizontal arm sweeps: chops, flys, rotations"],
+};
+const ANTI = { sagittal: "anti-arch / anti-round", frontal: "anti-side-bend", transverse: "anti-rotation" };
+const DEMAND_LABEL = { moves: "Moves through the plane", resists: "Resists (brace against it)" };
 const REGION_LABEL = { upper: "Upper body", lower: "Lower body", core: "Core", full: "Full body" };
 
 const FACETS = [
@@ -397,6 +426,12 @@ const EXAMPLES = [
    "SELECT mu.name, mu.region,\n  sum(mm.role = 'primary') AS primary_,\n  sum(mm.role = 'secondary') AS secondary,\n  sum(mm.role = 'stabilizer') AS stabilizer\nFROM muscles mu LEFT JOIN movement_muscles mm ON mm.muscle_id = mu.id\nGROUP BY mu.id ORDER BY primary_ DESC;"],
   ["Eccentric-only muscle work",
    "SELECT movement, muscle, role FROM movement_muscle_actions\nWHERE contraction = 'eccentric';"],
+  ["Movements per plane of motion",
+   "SELECT p.plane, p.demand, count(*) AS movements,\n       group_concat(m.name, ', ') AS examples\nFROM movement_planes p JOIN movements m ON m.id = p.movement_id\nGROUP BY p.plane, p.demand ORDER BY p.demand, movements DESC;"],
+  ["Anti-rotation work (resists transverse)",
+   "SELECT m.name, m.pattern, m.body_region\nFROM movements m JOIN movement_planes p ON p.movement_id = m.id\nWHERE p.plane = 'transverse' AND p.demand = 'resists';"],
+  ["Lower-body work outside the sagittal plane",
+   "SELECT m.name, p.plane, p.demand\nFROM movements m JOIN movement_planes p ON p.movement_id = m.id\nWHERE m.body_region = 'lower' AND p.plane <> 'sagittal'\nORDER BY p.plane, p.demand, m.name;"],
   ["Overview (flattened)", "SELECT * FROM movement_overview;"],
 ];
 
@@ -409,6 +444,7 @@ const state = {
   q: "",
   facets: Object.fromEntries(FACETS.map(f => [f.key, new Set()])),
   pattern: "", equipment: "", muscle: "", role: "", action: "",
+  planes: new Set(), demand: "", multi: false,
   sort: "db",
   selected: null,       // movement slug
   muscleSel: null,      // muscle slug
@@ -431,7 +467,10 @@ function init(data) {
     for (const mm of mv.muscles) { mm.m = MUSCLE[mm.muscle_id]; mm.m.uses[mm.role].push({ mv, mm }); }
     mv._name = mv.name.toLowerCase();
     mv._aliases = mv.aliases.map(a => a.toLowerCase());
-    mv._hay = [mv.name, ...mv.aliases, mv.description, mv.pattern, mv.stimulus, ...mv.equipment,
+    mv.planes ||= { moves: [], resists: [] };
+    mv._planes = [...new Set([...mv.planes.moves, ...mv.planes.resists])];
+    mv._hay = [mv.name, ...mv.aliases, mv.description, mv.pattern, mv.stimulus, ...mv.equipment, ...mv._planes,
+               mv.planes.moves.length > 1 ? "multi-planar multiplanar" : "",
                ...mv.muscles.map(x => x.m.name + " " + x.m.anatomy)].join(" \u0001 ").toLowerCase();
   }
   $("#loading").remove();
@@ -483,6 +522,12 @@ function matches(mv, skip) {
   }
   if (skip !== "pattern" && state.pattern && mv.pattern !== state.pattern) return false;
   if (skip !== "equipment" && state.equipment && !mv.equipment.includes(state.equipment)) return false;
+  if (skip !== "plane") {
+    const pool = state.demand ? mv.planes[state.demand] : mv._planes;
+    if (state.demand && !pool.length) return false;
+    if (state.planes.size && !pool.some(x => state.planes.has(x))) return false;
+  }
+  if (skip !== "multi" && state.multi && mv.planes.moves.length < 2) return false;
   if (skip !== "muscle" && state.muscle) {
     const hit = mv.muscles.find(x => x.m.slug === state.muscle);
     if (!hit) return false;
@@ -516,7 +561,8 @@ function sorted(list) {
 
 function activeFilterCount() {
   let n = FACETS.reduce((s, f) => s + state.facets[f.key].size, 0);
-  return n + [state.pattern, state.equipment, state.muscle, state.q].filter(Boolean).length;
+  n += state.planes.size;
+  return n + [state.pattern, state.equipment, state.muscle, state.q, state.demand, state.multi].filter(Boolean).length;
 }
 
 // ---------- movements: render ----------
@@ -533,6 +579,7 @@ function renderMovements() {
       <div class="meta">
         <span class="dot d-${mv.difficulty}" title="${mv.difficulty}"></span>${esc(cap(mv.pattern))}
         <span class="sep">·</span>${esc(mv.muscles.filter(x => x.role === "primary").map(x => x.m.name).join(", "))}
+        ${planeMarks(mv)}
       </div>
     </button>`).join("") : `<div class="empty">No movements match these filters.</div>`;
 
@@ -550,6 +597,34 @@ function chipGroup(f) {
     const n = counts[v] || 0, on = s.has(v);
     return `<button class="chip" data-facet="${f.key}" data-val="${v}" aria-pressed="${on}" ${!n && !on ? "disabled" : ""}>${esc(cap(v))}<span class="n">${n}</span></button>`;
   }).join("")}</div></div>`;
+}
+
+function planeMarks(mv) {
+  return `<span class="pm">${PLANES.map(p => {
+    const mo = mv.planes.moves.includes(p), rs = mv.planes.resists.includes(p);
+    const r = `resists (${ANTI[p]}: you brace to stop movement)`;
+    const t = `${cap(p)}: ${mo && rs ? "moves through it and " + r : mo ? "moves through it" : rs ? r : "not trained"}`;
+    return `<span class="${mo ? "mv" : ""} ${rs ? "rs" : ""}" title="${t}">${PLANE_INFO[p][0]}</span>`;
+  }).join("")}</span>`;
+}
+
+function planeGroup() {
+  const counts = {};
+  let multi = 0;
+  for (const mv of DATA.movements) {
+    if (matches(mv, "plane")) for (const x of (state.demand ? mv.planes[state.demand] : mv._planes)) counts[x] = (counts[x] || 0) + 1;
+    if (matches(mv, "multi") && mv.planes.moves.length > 1) multi++;
+  }
+  return `<div class="fgroup"><h3>Plane of motion</h3>
+    <div class="chips">${PLANES.map(x => {
+      const n = counts[x] || 0, on = state.planes.has(x);
+      return `<button class="chip" data-plane="${x}" aria-pressed="${on}" title="${esc(PLANE_INFO[x][1] + ": " + PLANE_INFO[x][2])}" ${!n && !on ? "disabled" : ""}>${cap(x)}<span class="n">${n}</span></button>`;
+    }).join("")}
+    <button class="chip" data-multi="1" aria-pressed="${state.multi}" title="Moves through two or more planes" ${!multi && !state.multi ? "disabled" : ""}>Multi-planar<span class="n">${multi}</span></button></div>
+    <select class="fsel" id="f-demand" aria-label="Moves through or resists" style="margin-top:6px">
+      <option value="">Moves through or resists</option>${Object.entries(DEMAND_LABEL).map(([k, l]) => `<option value="${k}" ${k === state.demand ? "selected" : ""}>${l}</option>`).join("")}
+    </select>
+  </div>`;
 }
 
 function selectOptions(values, current, counts, allLabel) {
@@ -573,7 +648,7 @@ function renderFilters() {
       `<option value="${m.slug}" ${m.slug === state.muscle ? "selected" : ""}>${esc(m.name)} (${mc[m.slug] || 0})</option>`).join("")}</optgroup>`).join("");
 
   $("#filters").innerHTML = `
-    <input class="search" id="q" type="search" placeholder="Search names, nicknames, muscles…  /" value="${esc(state.q)}" autocomplete="off">
+    <input class="search" id="q" type="search" placeholder="Search names, nicknames, muscles, planes…  /" value="${esc(state.q)}" autocomplete="off">
     <div class="fgroup"><h3>Muscle worked</h3>
       <select class="fsel" id="f-muscle">${muscleOpts}</select>
       <div class="row2">
@@ -585,6 +660,7 @@ function renderFilters() {
         </select>
       </div>
     </div>
+    ${planeGroup()}
     ${FACETS.slice(0, 4).map(chipGroup).join("")}
     <div class="fgroup"><h3>Movement pattern</h3><select class="fsel" id="f-pattern">${selectOptions(patterns, state.pattern, pc, "Any pattern")}</select></div>
     <div class="fgroup"><h3>Equipment</h3><select class="fsel" id="f-equipment">${selectOptions(equipment, state.equipment, ec, "Any equipment")}</select></div>
@@ -629,6 +705,17 @@ function renderDetail() {
       <div class="fact"><dt>Load</dt><dd>${cap(mv.load_type)}</dd></div>
       <div class="fact"><dt>Equipment</dt><dd>${esc(mv.equipment.map(cap).join(", ") || "—")}</dd></div>
     </dl>
+    <section class="block"><h4>Plane of motion</h4>
+      <div class="planes">${PLANES.map(p => {
+        const mo = mv.planes.moves.includes(p), rs = mv.planes.resists.includes(p);
+        return `<div class="plane ${mo || rs ? "" : "off"}" title="${esc(PLANE_INFO[p][2])}">
+          <div class="pn">${cap(p)}</div><div class="pd">${PLANE_INFO[p][1]}</div>
+          <div class="ps">${mo ? `<span class="pill p-moves">Moves</span>` : ""}${rs ? `<span class="pill p-resists">Resists</span><span class="anti">${ANTI[p]}</span>` : ""}${mo || rs ? "" : `<span class="p-none">—</span>`}</div>
+        </div>`;
+      }).join("")}</div>
+      <p class="pcap"><b>Moves:</b> your body moves through this plane during the rep.
+        <b>Resists:</b> the load tries to bend, twist or tip you in this plane and you brace to stop it.</p>
+    </section>
     <div class="cols">
       <div>
         <section class="block"><h4>Stimulus</h4>
@@ -767,11 +854,18 @@ function bindStatic() {
     else if (id === "f-action") state.action = e.target.value;
     else if (id === "f-pattern") state.pattern = e.target.value;
     else if (id === "f-equipment") state.equipment = e.target.value;
+    else if (id === "f-demand") state.demand = e.target.value;
     else return;
     renderMovements();
   });
   filters.addEventListener("click", e => {
     const chip = e.target.closest(".chip");
+    if (chip?.dataset.plane) {
+      const p = chip.dataset.plane;
+      state.planes.has(p) ? state.planes.delete(p) : state.planes.add(p);
+      return renderMovements();
+    }
+    if (chip?.dataset.multi) { state.multi = !state.multi; return renderMovements(); }
     if (chip) {
       const s = state.facets[chip.dataset.facet];
       s.has(chip.dataset.val) ? s.delete(chip.dataset.val) : s.add(chip.dataset.val);
@@ -779,7 +873,8 @@ function bindStatic() {
     }
     if (e.target.id === "clear") {
       for (const f of FACETS) state.facets[f.key].clear();
-      Object.assign(state, { q: "", pattern: "", equipment: "", muscle: "", role: "", action: "" });
+      state.planes.clear();
+      Object.assign(state, { q: "", pattern: "", equipment: "", muscle: "", role: "", action: "", demand: "", multi: false });
       renderMovements();
     }
   });
@@ -806,7 +901,8 @@ function bindStatic() {
     if (g) { state.selected = g.dataset.goto; setTab("movements"); selectMovement(g.dataset.goto, true); return; }
     if (e.target.id === "filter-by-muscle") {
       for (const f of FACETS) state.facets[f.key].clear();
-      Object.assign(state, { q: "", pattern: "", equipment: "", muscle: state.muscleSel, role: "", action: "", selected: null });
+      state.planes.clear();
+      Object.assign(state, { q: "", pattern: "", equipment: "", muscle: state.muscleSel, demand: "", multi: false, role: "", action: "", selected: null });
       setTab("movements");
     }
   });

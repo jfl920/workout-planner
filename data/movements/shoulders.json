@@ -17,6 +17,7 @@
       "barbell"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Standing with a barbell at your collarbones, you press it straight overhead to lockout. The main barbell lift for shoulder strength, it also demands a strong, braced core.",
     "form": [
       "Hold the bar on your front shoulders with hands just outside shoulder width, elbows slightly in front of the bar.",
@@ -72,6 +73,7 @@
       "bench"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Pressing a pair of dumbbells overhead, usually seated on an upright bench. The back support makes it easy to focus on the shoulders.",
     "form": [
       "Sit on an upright bench and bring the dumbbells to shoulder height, palms forward, elbows slightly in front of your body.",
@@ -119,6 +121,7 @@
       "bench"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal", "frontal"], "resists": []},
     "description": "A dumbbell shoulder press that starts with palms facing you and rotates to palms forward as you press. Named after Arnold Schwarzenegger.",
     "form": [
       "Sit tall holding the dumbbells in front of your shoulders, palms facing you, as at the top of a curl.",
@@ -164,6 +167,7 @@
       "barbell"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "An overhead press that starts with a short knee dip and leg drive. The legs move the bar past the hardest point, so you can handle more weight than a strict press.",
     "form": [
       "Hold the bar on your front shoulders as for an overhead press.",
@@ -214,6 +218,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "A seated overhead press on a guided machine. Stable and simple, it lets you train the shoulders hard without balancing a weight.",
     "form": [
       "Adjust the seat so the handles start at about shoulder height.",
@@ -258,6 +263,7 @@
       "barbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["transverse"]},
     "description": "Pressing the end of a barbell anchored in a landmine up and forward. The angled path is easy on the shoulders, making it a good option for people who can't press straight overhead.",
     "form": [
       "Stand facing the landmine and hold the end of the bar at your shoulder with one hand.",
@@ -308,6 +314,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Raising dumbbells out to your sides to shoulder height. The go-to exercise for building the side delts and wider-looking shoulders.",
     "form": [
       "Stand holding light dumbbells at your sides, slight bend in the elbows.",
@@ -356,6 +363,7 @@
       "band"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "A lateral raise one arm at a time using a low cable pulley or a resistance band anchored under the foot. The cable or band keeps the side delt loaded at the bottom where dumbbells go slack.",
     "form": [
       "Set a handle on the lowest pulley (or stand on one end of a band) and stand side-on, holding it with the far hand in front of your body.",
@@ -400,6 +408,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "Raising a dumbbell, plate or cable handle straight in front of you to shoulder height. It isolates the front delts.",
     "form": [
       "Stand holding dumbbells in front of your thighs, palms facing your body.",
@@ -448,6 +457,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "Bent over at the hips, you raise light dumbbells out to the sides. It isolates the rear delts and upper back.",
     "form": [
       "Hinge forward until your torso is nearly parallel to the floor, dumbbells hanging under your chest.",
@@ -494,6 +504,7 @@
       "machine"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "Sitting facing the pec deck machine, you push the handles back and apart. A stable way to isolate the rear delts.",
     "form": [
       "Sit facing the pad with the handles set to the back position at shoulder height.",
@@ -539,6 +550,7 @@
       "cable"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Pulling a barbell, dumbbells or cable straight up along your body to about chest height with the elbows leading. It trains the side delts and traps.",
     "form": [
       "Hold the weight in front of your thighs with a grip at or slightly wider than shoulder width.",
@@ -589,6 +601,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
     "description": "Holding heavy weights at your sides or in front of you, you raise your shoulders toward your ears. It directly trains the upper traps.",
     "form": [
       "Stand tall holding dumbbells at your sides or a barbell in front of your thighs.",
@@ -632,6 +645,7 @@
       "bodyweight"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A push-up with the hips raised high so your body forms an upside-down V. Lowering the head toward the floor makes it a bodyweight shoulder press.",
     "form": [
       "Start in a push-up position and walk your feet in, lifting your hips until your body forms an inverted V.",
@@ -680,6 +694,7 @@
       "wall"
     ],
     "difficulty": "advanced",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "In a handstand against a wall, you lower your head to the floor and press back up. An advanced bodyweight overhead press.",
     "form": [
       "Kick up into a handstand with your heels against a wall, hands shoulder-width apart.",
@@ -739,6 +754,7 @@
       "band"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "With your elbow pinned at your side, you rotate a cable or band handle outward. A light accessory move for the rotator cuff and shoulder health.",
     "form": [
       "Set a cable or band at elbow height and stand side-on with the handle in your far hand.",
@@ -786,6 +802,7 @@
       "dumbbell"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
     "description": "A strict overhead press done sitting on the floor with the legs straight out in front. With no legs or backrest to help, any lack of core strength or shoulder and upper-back mobility shows up as leaning back, so it builds a cleaner, stricter press.",
     "form": [
       "Sit on the floor with your legs straight and about hip-width apart, a barbell racked in a rack at shoulder height or dumbbells at your shoulders.",
@@ -844,6 +861,7 @@
       "kettlebell"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "A single-arm overhead press holding a kettlebell upside down by the handle, bell on top. Keeping the bell balanced forces a hard grip and a centred wrist and shoulder, which trains the rotator cuff and shoulder stability as much as strength.",
     "form": [
       "Hold a light kettlebell by the handle with the bell pointing up, forearm vertical and elbow under the wrist.",
@@ -897,6 +915,7 @@
       "dumbbell"
     ],
     "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
     "description": "Walking while holding one weight locked out overhead. It trains shoulder stability and overhead posture, with the core resisting the uneven load.",
     "form": [
       "Press a kettlebell or dumbbell overhead with one arm and lock out the elbow, biceps next to your ear.",
@@ -949,6 +968,7 @@
       "band"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
     "description": "Pulling a resistance band apart in front of the chest until it touches. A common warm-up and posture exercise for the rear delts and upper back.",
     "form": [
       "Stand tall holding a band at shoulder height with straight arms, hands about shoulder-width apart.",
@@ -1000,6 +1020,7 @@
       "dumbbell"
     ],
     "difficulty": "beginner",
+    "planes": {"moves": ["frontal", "transverse"], "resists": []},
     "description": "Lying face down and lifting the arms into Y, T and W shapes. It trains the lower and middle traps, rear delts and rotator cuff for shoulder health and posture.",
     "form": [
       "Lie face down on the floor or an incline bench, arms hanging or resting overhead, thumbs up.",
