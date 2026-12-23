@@ -142,7 +142,7 @@ test("the list has every workout, newest first, as summaries", async () => {
   const u = await person("History");
   const w = (await call("POST", `/users/${u}/workouts`, workout({ notes: "felt good" }))).body;
   const [summary] = (await call("GET", `/users/${u}/workouts`)).body;
-  const { notes, blocks, pain_flags, location, phase, goal, session_rpe, ...rest } = w;
+  const { notes, blocks, pain_flags, location, phase, goal, session_rpe, revision, ...rest } = w;
   assert.deepEqual(summary, { ...rest, movement_names: ["Beta", "Alpha", "Beta"], pain_flag_count: 0 });
 
   // More than the old cap of 200, straight into the database to keep the test quick.
@@ -176,9 +176,9 @@ test("edit, favorite, repeat, delete", async () => {
   const u = await person("Edit");
   const w = (await call("POST", `/users/${u}/workouts`, workout())).body;
   const at = `/users/${u}/workouts/${w.id}`;
-  const edited = await call("PUT", at, workout({ title: "New", blocks: moves({ slug: "a" }) }));
+  const edited = await call("PUT", at, workout({ revision: w.revision, title: "New", blocks: moves({ slug: "a" }) }));
   assert.deepEqual([edited.body.title, allMoves(edited.body).length, allMoves(edited.body)[0].sets], ["New", 1, []]);
-  assert.equal((await call("PUT", at, workout({ blocks: [] }))).status, 400);
+  assert.equal((await call("PUT", at, workout({ revision: 2, blocks: [] }))).status, 400);
   await call("PATCH", at, { is_favorite: true });
   assert.equal((await call("GET", at)).body.is_favorite, true);
 
@@ -187,6 +187,25 @@ test("edit, favorite, repeat, delete", async () => {
   assert.equal((await call("DELETE", at)).status, 204);
   assert.equal((await call("GET", at)).status, 404);
   assert.equal((await call("GET", `/users/${u}/workouts/${again.id}`)).body.repeated_from_id, null);
+});
+
+test("a save from an out-of-date copy is refused and changes nothing", async () => {
+  const u = await person("Stale");
+  const w = (await call("POST", `/users/${u}/workouts`, workout())).body;
+  const at = `/users/${u}/workouts/${w.id}`;
+  assert.equal(w.revision, 1);
+  assert.equal((await call("PUT", at, workout())).status, 400);
+  // Two people save the same copy at once: one wins, the other is told.
+  const both = await Promise.all(["One", "Two"].map(title => call("PUT", at, { ...w, title })));
+  assert.deepEqual(both.map(r => r.status).sort(), [200, 409]);
+  const won = both.find(r => r.status === 200).body;
+  assert.equal(won.revision, 2);
+  assert.equal((await call("PUT", at, { ...w, blocks: moves({ slug: "a" }), pain_flags: [{ note: "x" }] })).status, 409);
+  assert.deepEqual((await call("GET", at)).body, won);
+  // A favorite isn't a save, and a save doesn't undo it.
+  await call("PATCH", at, { is_favorite: true });
+  const again = await call("PUT", at, won);
+  assert.deepEqual([again.status, again.body.is_favorite], [200, true]);
 });
 
 test("a workout can't be reached through someone else", async () => {

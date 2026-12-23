@@ -109,11 +109,88 @@ function payload(w, extra = {}) {
   return {
     ...rest, ...extra,
     blocks: w.blocks.map(({ movements, ...b }) => ({
-      ...b, movements: movements.map(({ name, last, _was, ...mv }) => ({
+      ...b, movements: movements.map(({ name, last, _was, _pos, ...mv }) => ({
         ...mv, sets: Array.from(mv.sets, s => s ?? { skipped: true }),
       })),
     })),
   };
+}
+
+// ---------- when someone else saved the workout first ----------
+// The coach writes the plan; the client logs sets, pain flags and how it went.
+// So when a save is refused because the workout changed since it was loaded,
+// the two can be put together. `base` is the workout as it was last loaded or
+// saved here, and shows which changes were made on this page.
+const clone = x => JSON.parse(JSON.stringify(x));
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const flat = w => w.blocks.flatMap(b => b.movements);
+const setKey = s => s ? [s.reps, s.weight_lb, s.seconds, s.rpe, !!s.skipped].map(x => x ?? null).join("|") : "";
+const isLogged = s => !!s && !s.skipped;
+const flagKey = f => JSON.stringify([f.note, f.severity ?? null, f.created_at ?? null]);
+
+// Just what the coach decides, to tell whether the plan changed.
+const planOf = w => [w.title, w.location, w.phase, w.goal, w.blocks.map(({ movements, ...b }) =>
+  [b.kind, b.title, b.rounds, b.rest_min_s, b.rest_max_s, b.notes,
+   movements.map(m => [m.slug, m.reps, m.tempo, m.rpe, m.load, m.cue, m.target, m.notes])])];
+
+// For each movement in `to`, the index of the same one in `from`, or -1. A
+// movement that's in a workout twice pairs first with first, second with second.
+function matchMovements(from, to) {
+  const used = new Set();
+  return to.map(m => {
+    const i = from.findIndex((f, n) => f.slug === m.slug && !used.has(n));
+    if (i >= 0) used.add(i);
+    return i;
+  });
+}
+
+// The latest workout with what the client logged here since `base` put on it.
+// `lost` names movements logged here that the coach has since removed.
+function mergeLogged(mine, base, latest) {
+  const w = clone(latest), from = flat(mine), was = flat(base), to = flat(w);
+  const pairs = matchMovements(from, to);
+  const edited = (i, n) => setKey(from[i].sets[n]) !== setKey(was[i].sets[n]);
+  to.forEach((mv, t) => {
+    const i = pairs[t];
+    if (i < 0) return;
+    const n = Math.max(from[i].sets.length, was[i].sets.length, mv.sets.length);
+    mv.sets = Array.from({ length: n }, (_, s) => (edited(i, s) ? from[i] : mv).sets[s] ?? null);
+    while (mv.sets.length && !mv.sets.at(-1)) mv.sets.pop();
+  });
+  for (const k of ["status", "workout_date", "notes", "session_rpe"]) if (!same(mine[k], base[k])) w[k] = mine[k];
+  const keys = list => new Set(list.map(flagKey));
+  const mineKeys = keys(mine.pain_flags), baseKeys = keys(base.pain_flags), latestKeys = keys(latest.pain_flags);
+  w.pain_flags = [
+    ...w.pain_flags.filter(f => mineKeys.has(flagKey(f)) || !baseKeys.has(flagKey(f))),
+    ...mine.pain_flags.filter(f => !baseKeys.has(flagKey(f)) && !latestKeys.has(flagKey(f)))
+      .map(f => ({ ...f, position: f.position ? pairs.indexOf(f.position - 1) + 1 || null : null })),
+  ];
+  const lost = from.filter((m, i) => !pairs.includes(i) && m.sets.some((s, n) => isLogged(s) && edited(i, n))).map(m => m.name);
+  return { w, lost };
+}
+
+// The coach's page notes where each movement was when the workout was loaded,
+// so the client's sets find their movement after it's moved.
+function markPositions(w) { flat(w).forEach((m, i) => { m._pos = i; }); return w; }
+
+// The coach's plan from this page with everything the client has logged since.
+// `clash`: someone also changed the plan. `lost` names movements this plan
+// drops that the client has logged since `base`.
+function mergePlan(mine, base, latest) {
+  const theirs = flat(latest), was = flat(base), list = flat(mine);
+  const slugs = l => l.map(m => m.slug);
+  const pairs = same(slugs(was), slugs(theirs)) ? list.map(m => m._pos ?? -1) : matchMovements(theirs, list);
+  let n = 0;
+  const w = { ...mine, revision: latest.revision, session_rpe: latest.session_rpe, is_favorite: latest.is_favorite,
+    blocks: mine.blocks.map(b => ({ ...b, movements: b.movements.map(({ _pos, ...m }) => {
+      const i = pairs[n++];
+      return i < 0 ? { ...m, sets: [] } : { ...m, sets: clone(theirs[i].sets), _pos: i };
+    }) })),
+    pain_flags: latest.pain_flags.map(f => ({ ...f, position: f.position ? pairs.indexOf(f.position - 1) + 1 || null : null })) };
+  for (const k of ["status", "workout_date", "notes"]) if (same(mine[k], base[k])) w[k] = latest[k];
+  const lost = theirs.filter((m, i) => !pairs.includes(i) &&
+    m.sets.some((s, k) => isLogged(s) && setKey(s) !== setKey(was[i]?.sets[k]))).map(m => m.name);
+  return { w, lost, clash: !same(planOf(base), planOf(latest)) };
 }
 
 // ---------- the muscle diagram (from pages/yang-monday.html) ----------

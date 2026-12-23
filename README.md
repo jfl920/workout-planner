@@ -92,8 +92,12 @@ rebuilt from `data/` and committed to this public repo, so nothing personal
 belongs in it. Workouts point at movements by `slug`, so don't rename a slug
 once it's in use.
 
+Each save of a workout raises its `revision`, and a save made from an older
+revision is refused. The pages then combine the two: the coach's plan with what
+the client logged (`mergeLogged` and `mergePlan` in `explorer/common.js`).
+
 Change the D1 schema by adding the next numbered file to `migrations/`
-(`0003_….sql`). Wrangler applies new files in order and records each one in the
+(`0004_….sql`). Wrangler applies new files in order and records each one in the
 database, so `npm run setup` locally, or
 `wrangler d1 migrations apply DB --remote` for Cloudflare, runs only what's new.
 Never edit a migration once it has run anywhere; prefer changes that only add

@@ -13,7 +13,8 @@
 //                                             (the coach's coverage grid)
 //   POST   /api/users/:user/workouts          a workout (see readWorkout)
 //   GET    /api/users/:user/workouts/:id
-//   PUT    /api/users/:user/workouts/:id      replaces the workout
+//   PUT    /api/users/:user/workouts/:id      replaces the workout, all but is_favorite; send the
+//                                             `revision` you loaded. 409 if it's been saved since
 //   PATCH  /api/users/:user/workouts/:id      {is_favorite}
 //   DELETE /api/users/:user/workouts/:id
 //
@@ -90,7 +91,7 @@ async function route(request, env) {
     if (method === "GET") return json(await listWorkouts(db, userId));
     if (method === "POST") {
       const id = crypto.randomUUID();
-      await saveWorkout(db, userId, id, readWorkout(await body(request)), me.id);
+      await saveWorkout(db, userId, id, readWorkout(await body(request)), { createdBy: me.id });
       return json(await loadWorkout(db, userId, id), 201);
     }
     throw new HttpError(405, "Method not allowed.");
@@ -99,7 +100,10 @@ async function route(request, env) {
   const current = await loadWorkout(db, userId, workoutId);
   if (method === "GET") return json(current);
   if (method === "PUT") {
-    await saveWorkout(db, userId, workoutId, readWorkout(await body(request)));
+    const sent = await body(request);
+    const revision = number(sent.revision, "Revision", { min: 1, max: Number.MAX_SAFE_INTEGER, integer: true });
+    if (revision == null) throw bad("Send the revision of the workout you're replacing.");
+    await saveWorkout(db, userId, workoutId, readWorkout(sent), { revision });
     return json(await loadWorkout(db, userId, workoutId));
   }
   if (method === "PATCH") {
@@ -324,8 +328,8 @@ async function replaceCode(db, userId) {
 
 // Writes the workout, its blocks, movements, sets and pain flags together or
 // not at all. json_each keeps it to a few statements however long it is.
-// Pass createdBy for a new workout; leave it out to replace an existing one.
-async function saveWorkout(db, userId, id, w, createdBy) {
+// Pass createdBy for a new workout, or the revision being replaced for an existing one.
+async function saveWorkout(db, userId, id, w, { createdBy, revision }) {
   const isNew = createdBy !== undefined;
   const all = w.blocks.flatMap(b => b.movements);
   const slugs = JSON.stringify([...new Set(all.map(mv => mv.slug))]);
@@ -345,18 +349,20 @@ async function saveWorkout(db, userId, id, w, createdBy) {
     done.forEach((s, n) => sets.push({ ...s, skipped: +s.skipped, position, set_number: n + 1 }));
   }));
   const flags = JSON.stringify(w.pain_flags.map((f, i) => ({ ...f, number: i + 1 })));
-  const fields = [w.status, w.title, w.workout_date, w.location, w.phase, w.goal, w.notes, w.session_rpe, +w.is_favorite];
-  await db.batch([
+  const fields = [w.status, w.title, w.workout_date, w.location, w.phase, w.goal, w.notes, w.session_rpe];
+  const statements = [
     ...(isNew ? [
       db.prepare(`INSERT INTO workouts (status, title, workout_date, location, phase, goal, notes, session_rpe, is_favorite,
                     id, user_id, created_by, repeated_from_id)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-        .bind(...fields, id, userId, createdBy, w.repeated_from_id),
+        .bind(...fields, +w.is_favorite, id, userId, createdBy, w.repeated_from_id),
     ] : [
+      // An outdated revision becomes NULL, which the column refuses, so the whole batch is undone.
       db.prepare(`UPDATE workouts SET status = ?, title = ?, workout_date = ?, location = ?, phase = ?, goal = ?, notes = ?,
-                    session_rpe = ?, is_favorite = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                    session_rpe = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+                    revision = CASE revision WHEN ? THEN revision + 1 END
                   WHERE id = ? AND user_id = ?`)
-        .bind(...fields, id, userId),
+        .bind(...fields, revision, id, userId),
       db.prepare("DELETE FROM workout_movements WHERE workout_id = ?").bind(id),  // and their sets
       db.prepare("DELETE FROM workout_blocks WHERE workout_id = ?").bind(id),
       db.prepare("DELETE FROM pain_flags WHERE workout_id = ?").bind(id),
@@ -377,7 +383,13 @@ async function saveWorkout(db, userId, id, w, createdBy) {
                 SELECT ?, value ->> 'number', value ->> 'position', value ->> 'note', value ->> 'severity',
                        coalesce(value ->> 'created_at', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) FROM json_each(?)`)
       .bind(id, flags),
-  ]);
+  ];
+  try { await db.batch(statements); } catch (e) {
+    if (/NOT NULL constraint failed: workouts\.revision/.test(e.message)) {
+      throw new HttpError(409, "This workout was changed somewhere else since you opened it.");
+    }
+    throw e;
+  }
 }
 
 // One workout with everything in it: blocks in order, each with its movements
@@ -386,7 +398,7 @@ async function saveWorkout(db, userId, id, w, createdBy) {
 async function loadWorkout(db, userId, id) {
   const [workout, blocks, movements, sets, flags, last] = (await db.batch([
     db.prepare(`SELECT id, status, title, workout_date, location, phase, goal, notes, session_rpe, is_favorite,
-                       repeated_from_id, created_at, updated_at
+                       repeated_from_id, revision, created_at, updated_at
                 FROM workouts WHERE id = ? AND user_id = ?`).bind(id, userId),
     db.prepare(`SELECT b.position, b.kind, b.title, b.rounds, b.rest_min_s, b.rest_max_s, b.notes
                 FROM workout_blocks b JOIN workouts w ON w.id = b.workout_id
