@@ -73,12 +73,13 @@ test("a coach preps a workout; the client logs it and the plan is kept", async (
   const cookie = await signIn(client.code);
   const list = `/users/${client.id}/workouts`;
   await call("POST", list, workout({ status: "planned", movements: [{ slug: "a", target: "3 x 8" }] }));
-  const [w] = (await call("GET", list, undefined, cookie)).body;
+  const [summary] = (await call("GET", list, undefined, cookie)).body;
+  const w = (await call("GET", `${list}/${summary.id}`, undefined, cookie)).body;
   assert.deepEqual([w.status, w.movements[0].target], ["planned", "3 x 8"]);
   w.status = "done";
   w.movements[0].sets = [{ reps: 8 }];
   assert.equal((await call("PUT", `${list}/${w.id}`, w, cookie)).status, 200);
-  const [done] = (await call("GET", list)).body;
+  const done = (await call("GET", `${list}/${w.id}`)).body;
   assert.deepEqual([done.status, done.movements[0].target, done.movements[0].sets[0].reps], ["done", "3 x 8", 8]);
 });
 
@@ -115,7 +116,23 @@ test("a workout keeps its movements in order, with sets", async () => {
   assert.deepEqual(body.movements.map(m => m.name), ["Beta", "Alpha", "Beta"]);
   assert.deepEqual(body.movements[0].sets[0], { reps: 8, weight_lb: 52.5, seconds: null, rpe: 7.5 });
   assert.equal(body.movements[1].notes, "slow");
-  assert.deepEqual((await call("GET", `/users/${u}/workouts`)).body, [body]);
+  assert.deepEqual((await call("GET", `/users/${u}/workouts/${body.id}`)).body, body);
+});
+
+test("the list has every workout, newest first, as summaries", async () => {
+  const u = await person("History");
+  const w = (await call("POST", `/users/${u}/workouts`, workout({ notes: "felt good" }))).body;
+  const [summary] = (await call("GET", `/users/${u}/workouts`)).body;
+  const { notes, movements, ...rest } = w;
+  assert.deepEqual(summary, { ...rest, movement_names: ["Beta", "Alpha", "Beta"] });
+
+  // More than the old cap of 200, straight into the database to keep the test quick.
+  await env.DB.prepare(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 250)
+    INSERT INTO workouts (id, user_id, status, title, workout_date)
+    SELECT 'old-' || i, ?, 'done', 'Old ' || i, date('2020-01-01', '+' || i || ' days') FROM n`).bind(u).run();
+  const all = (await call("GET", `/users/${u}/workouts`)).body;
+  assert.equal(all.length, 251);
+  assert.deepEqual([all[0].id, all[1].id, all.at(-1).id], [w.id, "old-250", "old-1"]);
 });
 
 test("rejects bad workouts and saves nothing", async () => {
