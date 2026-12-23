@@ -7,6 +7,7 @@ let me, people = [], person = null;
 let summaries = [];             // the client's workouts as summaries
 let week = mondayOf(today());   // Monday of the week on screen
 let w = null;                   // the session open: a full workout, or a new one with no id
+let base = null;                // the session as it was last loaded or saved, to combine changes
 let dirty = false;
 let showDetails = false, editBlock = null;
 let lib = null;                 // the library panel: {mode: "add" | "swap", bi, mi, plane, region}
@@ -41,6 +42,9 @@ function signInForm(message) {
 
 const okToLeave = () => !dirty || confirm("Leave this session without saving your changes?");
 
+// Put a session from the app on screen.
+function take(full) { base = full && clone(full); w = full && markPositions(full); dirty = false; }
+
 async function openPerson(p) {
   person = p; w = null; dirty = false; lib = null; editBlock = null; cell = null; adding = false;
   if (link?.id !== p?.id) link = null;
@@ -57,15 +61,15 @@ const inWeek = () => summaries.filter(s => s.workout_date >= week && s.workout_d
 async function openWeek(pick) {
   const list = inWeek();
   const chosen = list.find(s => s.id === pick) ?? list.find(s => s.workout_date >= today()) ?? list[0];
-  w = chosen ? await api("GET", `/users/${person.id}/workouts/${chosen.id}`) : null;
-  dirty = false; lib = null; editBlock = null; showDetails = false;
+  take(chosen ? await api("GET", `/users/${person.id}/workouts/${chosen.id}`) : null);
+  lib = null; editBlock = null; showDetails = false;
   await loadVolume();
   render();
 }
 
 async function openSession(id) {
-  w = await api("GET", `/users/${person.id}/workouts/${id}`);
-  dirty = false; lib = null; editBlock = null; showDetails = false;
+  take(await api("GET", `/users/${person.id}/workouts/${id}`));
+  lib = null; editBlock = null; showDetails = false;
   render();
 }
 
@@ -331,16 +335,32 @@ async function save() {
   if (empty) return problem(`“${empty.title || KIND[empty.kind]}” has no exercises. Add one or remove the block.`);
   const button = $("#savebtn"); button.disabled = true;
   try {
-    const base = `/users/${person.id}/workouts`;
-    const saved = await (w.id ? api("PUT", `${base}/${w.id}`, payload(w)) : api("POST", base, payload(w)));
-    w = saved; dirty = false;
-    summaries = await api("GET", base);
+    const path = `/users/${person.id}/workouts`;
+    take(await (w.id ? replace(`${path}/${w.id}`) : api("POST", path, payload(w))));
+    summaries = await api("GET", path);
     week = mondayOf(w.workout_date);
     await loadVolume();
     render(); toast("Session saved");
   } catch (e) {
     button.disabled = false;
     problem(e.status === 401 ? "You've been signed out. Sign in again in another tab, then save." : e.message);
+  }
+}
+
+// Saves over the session in the app. If it was saved since it was loaded here,
+// usually by the client logging sets, keep what they logged and try again.
+async function replace(path) {
+  for (let refused = 0; ; refused++) {
+    try { return await api("PUT", path, payload(w)); }
+    catch (e) { if (e.status !== 409 || refused > 3) throw e; }
+    const latest = await api("GET", path), merged = mergePlan(w, base, latest);
+    if (merged.clash && !confirm("Someone else changed this session's plan since you opened it. Replace their plan with yours? What the client logged is kept where the exercise is still there.")) {
+      throw new Error("Not saved: someone else changed this session's plan. Save again to replace it, or reload to see theirs.");
+    }
+    if (merged.lost.length && !confirm(`${person.name} has just logged sets for ${merged.lost.join(", ")}, which your plan no longer has. Save anyway and delete those sets?`)) {
+      throw new Error(`Not saved: ${person.name} has logged sets for ${merged.lost.join(", ")}. Add it back, or save again to delete them.`);
+    }
+    w = merged.w; base = latest;
   }
 }
 

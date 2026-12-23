@@ -13,7 +13,7 @@ let saveNote = "";
 
 const LOGGED = ["straight", "superset", "circuit"];   // blocks with reps, load and RPE to log
 const view$ = () => $("#view");
-const pendingKey = () => `opt-pending-${person.id}-${w.id}`;
+const pendingKey = x => `opt-pending-${person.id}-${x.id}`;
 
 // ---------- starting ----------
 async function start() {
@@ -61,13 +61,17 @@ function failed(e) {
 
 async function open(id, v = "overview") {
   w = await api("GET", `/users/${person.id}/workouts/${id}`);
+  sync.set(w, { base: clone(w), unsaved: false });
   // Sets logged on this phone that didn't reach the app yet.
   if (!preview) {
-    try {
-      const kept = JSON.parse(localStorage.getItem(pendingKey()) || "null");
-      if (kept?.base === w.updated_at) { w = kept.w; queueSave(); }
-      else if (kept) { localStorage.removeItem(pendingKey()); toast("Your coach changed this workout, so sets kept on this phone were dropped."); }
-    } catch { /* storage off */ }
+    let kept = null;
+    try { kept = JSON.parse(localStorage.getItem(pendingKey(w)) || "null"); } catch { /* storage off */ }
+    if (kept?.base?.blocks) {
+      const latest = w, merged = mergeLogged(kept.w, kept.base, latest);
+      w = merged.w;
+      sync.set(w, { base: latest, unsaved: true });
+      keep(w); queueSave(); tellMerged(merged.lost, kept.base, latest);
+    }
   }
   O = steps(w);
   const n = nextOpen(0);
@@ -106,35 +110,93 @@ function restAfter(o) {
 }
 
 // ---------- saving: the app first, this phone if that fails ----------
-let saveTimer = 0, saving = false, again = false;
+// For each workout: `base`, as the app last had it, and whether there's
+// anything here it doesn't have. Nothing is sent unless there is.
+const sync = new WeakMap();
+let saveTimer = 0, saving = null;
 function changed() {
   progress();
   if (preview) return;
-  try { localStorage.setItem(pendingKey(), JSON.stringify({ base: w.updated_at, w })); } catch { /* storage off */ }
+  sync.get(w).unsaved = true;
+  keep(w);
   note("Saving…");
   queueSave();
 }
+function keep(mine) {
+  try { localStorage.setItem(pendingKey(mine), JSON.stringify({ base: sync.get(mine).base, w: mine })); } catch { /* storage off */ }
+}
 function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 600); }
-async function save() {
+function save() {
   clearTimeout(saveTimer); saveTimer = 0;
   if (preview || !w) return;
-  if (saving) { again = true; return; }
-  saving = true;
-  const sending = w;
+  return saving ??= push(w).finally(() => { saving = null; });
+}
+
+// Sends a workout until the app has everything logged here, including what's
+// logged while it's sending.
+async function push(mine) {
+  let refused = 0;
   try {
-    const saved = await api("PUT", `/users/${person.id}/workouts/${sending.id}`, payload(sending));
-    sending.updated_at = saved.updated_at;
-    if (!again) { try { localStorage.removeItem(`opt-pending-${person.id}-${sending.id}`); } catch { /* storage off */ } }
-    const listed = summaries.find(s => s.id === sending.id);
-    if (listed) Object.assign(listed, { status: saved.status, title: saved.title, workout_date: saved.workout_date });
-    note(sending.status === "done" ? "Sent to your coach" : "Saved · your coach can see this");
+    if (!sync.get(mine).unsaved) return;
+    while (sync.get(mine).unsaved) {
+      const state = sync.get(mine);
+      let saved;
+      state.unsaved = false;
+      try { saved = await api("PUT", `/users/${person.id}/workouts/${mine.id}`, payload(mine)); }
+      catch (e) {
+        state.unsaved = true;
+        if (e.status !== 409 || ++refused > 3) throw e;
+        mine = await catchUp(mine);
+        continue;
+      }
+      state.base = saved; mine.revision = saved.revision;
+      if (state.unsaved) keep(mine);
+      else { try { localStorage.removeItem(pendingKey(mine)); } catch { /* storage off */ } }
+      const listed = summaries.find(s => s.id === mine.id);
+      if (listed) Object.assign(listed, { status: saved.status, title: saved.title, workout_date: saved.workout_date });
+    }
+    if (mine === w) note(mine.status === "done" ? "Sent to your coach" : "Saved · your coach can see this");
+    else if (w && sync.get(w).unsaved) queueSave();
   } catch (e) {
-    note(e.status === 401 ? "You've been signed out. Open your link again; your sets are kept on this phone."
-      : `Saved on this phone · ${e.status >= 400 && e.status < 500 ? e.message : "will retry"}`);
-    if (!e.status || e.status >= 500) setTimeout(queueSave, 15000);
+    if (mine === w) note(e.status === 401 ? "You've been signed out. Open your link again; your sets are kept on this phone."
+      : `Saved on this phone · ${e.status >= 400 && e.status < 500 && e.status !== 409 ? e.message : "will retry"}`);
+    if (!e.status || e.status >= 500 || e.status === 409) setTimeout(queueSave, 15000);
   }
-  saving = false;
-  if (again) { again = false; save(); }
+}
+
+// The workout changed since it was loaded, usually by the coach: get the
+// latest and put what was logged here on it.
+async function catchUp(mine) {
+  const latest = await api("GET", `/users/${person.id}/workouts/${mine.id}`);
+  const { base } = sync.get(mine);
+  const merged = mergeLogged(mine, base, latest);
+  sync.set(merged.w, { base: latest, unsaved: true });
+  keep(merged.w);
+  if (mine === w) { adopt(merged.w); tellMerged(merged.lost, base, latest); }
+  return merged.w;
+}
+function tellMerged(lost, base, latest) {
+  if (lost.length) toast(`Your coach removed ${lost.join(", ")}, so the sets you logged for it weren't kept.`);
+  else if (!same(planOf(base), planOf(latest))) toast("Your coach updated this workout. Your sets are kept.");
+}
+
+// Swap in a newer copy of the open workout, staying on the same set.
+function adopt(next) {
+  const before = O, from = flat(w), pairs = matchMovements(from, flat(next));
+  w = next; O = steps(w);
+  const moved = o => {
+    const mv = o && flat(w)[pairs.indexOf(from.indexOf(o.mv))];
+    return mv ? O.findIndex(x => x.mv === mv && x.round === o.round) : -1;
+  };
+  const sameSteps = before.length === O.length && before.every((o, i) => moved(o) === i);
+  const at = moved(before[cur]);
+  cur = at >= 0 ? at : Math.max(0, nextOpen(0));
+  if (rest) { const r = moved(rest.o); if (r < 0) { stopRest(); rest = null; } else rest.o = O[r]; }
+  if (hold) { const h = moved(before[hold.i]); if (h < 0) stopHold(); else hold.i = h; }
+  if (building || view === "history") return;
+  // Don't wipe what's being typed unless the exercises themselves changed.
+  if (sameSteps && document.activeElement?.matches("#view input, #view textarea")) progress();
+  else show(view);
 }
 function note(text) { saveNote = text; for (const el of $$(".sv")) el.textContent = text; }
 document.addEventListener("visibilitychange", () => { if (document.hidden && saveTimer) save(); });
@@ -524,7 +586,7 @@ const actions = {
     if (!confirm(`Delete "${w.title}"? This can't be undone.`)) return;
     clearTimeout(saveTimer);
     await api("DELETE", `/users/${person.id}/workouts/${w.id}`);
-    try { localStorage.removeItem(pendingKey()); } catch { /* storage off */ }
+    try { localStorage.removeItem(pendingKey(w)); } catch { /* storage off */ }
     summaries = summaries.filter(s => s.id !== w.id); w = null;
     const next = upNext();
     next ? await open(next.id) : show("history");
