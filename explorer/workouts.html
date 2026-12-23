@@ -4,17 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#F6F5F1">
 <title>My workouts</title>
-<link rel="stylesheet" href="/app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/opt.css">
 </head>
-<body data-portal="workouts">
-<header>
-  <h1>My workouts</h1>
-  <a href="/">Movements</a>
-  <span id="who"></span>
-</header>
-<main id="app"><p class="muted">Loading…</p></main>
+<body class="client">
+<div class="app">
+  <header class="hd" id="hd" hidden>
+    <div class="eye"><span id="eye"></span><span class="pill" id="phase" hidden></span></div>
+    <h1 id="title"></h1>
+    <div class="prog" id="prog" role="img"></div>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+  <main id="view" aria-live="polite"><p class="empty" style="padding:24px 4px">Loading…</p></main>
+  <nav class="bot" id="nav" aria-label="Workout" hidden>
+    <button type="button" data-v="overview">Overview</button>
+    <button type="button" data-v="train">Train</button>
+    <button type="button" data-v="review">Review</button>
+    <button type="button" data-v="history">History</button>
+  </nav>
+</div>
 <div id="toast" role="status" hidden></div>
-<script src="/app.js"></script>
+<script src="/common.js"></script>
+<script src="/client.js"></script>
 </body>
 </html>

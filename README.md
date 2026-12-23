@@ -56,27 +56,49 @@ npm test
 ```
 
 - `/`: the movement explorer, open to everyone (no SQL console)
-- `/coach`: coaches sign in with an email and password, add clients, and prep
-  workouts for them. `add_coach.py` saves the password to `build/` (gitignored);
-  move it to 1Password. Re-run it to replace a password.
-- `/workouts`: a client's own workouts. They sign in by opening the private link
-  the coach portal gives when a client is added. **New sign-in link** replaces it.
+- `/coach`: the week builder. Coaches sign in with an email and password, add
+  clients, and plan each client's week: sessions made of blocks (warm-up,
+  activation, supersets, straight sets…), each with an exercise table of reps,
+  tempo, RPE, load and a cue. **+ Exercise** and **Swap** search the movement
+  catalogue. The coverage grid counts the client's sets per plane of motion over
+  the last three weeks. **Preview as client** opens the session as the client
+  sees it. `add_coach.py` saves the password to `build/` (gitignored); move it
+  to 1Password. Re-run it to replace a password.
+- `/workouts`: a client's own workouts on their phone: one exercise at a time
+  with a muscle diagram, the coach's cue and last time's numbers; sets saved as
+  they're logged; a rest timer between rounds; a pain flag; and a review to send
+  the coach. They sign in by opening the private link the coach portal gives
+  when a client is added. **New sign-in link** replaces it.
+
+The design comes from `mockups/opt-app/` and `pages/yang-monday.html`. The
+pages are `explorer/coach.html` and `explorer/workouts.html`, with
+`explorer/common.js`, `coach.js`, `client.js` and `opt.css`.
 
 After changing `data/`, run `npm run setup` again; it never touches people or workouts.
 
 | table | what's in it |
 | --- | --- |
 | `users` | everyone who can sign in; `is_coach` marks coaches |
-| `workouts` | one row per workout: who it's for, who made it, `planned` or `done`, date, notes, favorite, and which workout it repeats |
-| `workout_movements` | the movements in a workout, in order, each with its target ("3 x 8-10") and notes |
-| `workout_sets` | what was done: reps, weight, seconds, RPE |
+| `workouts` | one row per workout: who it's for, who made it, `planned` or `done`, date, place, phase, goal, notes, how hard the whole session felt, favorite, and which workout it repeats |
+| `workout_blocks` | the blocks of a workout, in order: kind (`warmup`, `activation`, `straight`, `superset`, `circuit`, `finisher`, `cooldown`), title, rounds and rest range |
+| `workout_movements` | the movements in a workout, in order, each in a block, with reps, tempo, RPE, load and cue as the coach wrote them ("6–8", "2 / 0 / 1", "45 → 50 lb") |
+| `workout_sets` | what was done: reps, weight, seconds, RPE, or skipped |
+| `pain_flags` | pain a client reported during a workout, about one movement or none |
 | `movements` | the movements a workout can use, copied from the catalogue |
 | `sessions` | who is signed in |
 
 People's data is only ever in D1. `workouts.db` is the movement catalogue: it's
 rebuilt from `data/` and committed to this public repo, so nothing personal
 belongs in it. Workouts point at movements by `slug`, so don't rename a slug
-once it's in use. Change the D1 schema by adding a file to `migrations/`.
+once it's in use.
+
+Change the D1 schema by adding the next numbered file to `migrations/`
+(`0003_….sql`). Wrangler applies new files in order and records each one in the
+database, so `npm run setup` locally, or
+`wrangler d1 migrations apply DB --remote` for Cloudflare, runs only what's new.
+Never edit a migration once it has run anywhere; prefer changes that only add
+tables or columns, so older data keeps working. `npm test` runs every migration
+in order on an empty database.
 
 ## Videos
 

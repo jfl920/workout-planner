@@ -1,0 +1,585 @@
+"use strict";
+// /workouts: a client's workouts, one exercise at a time, as in the OPT Train
+// screen and rest timer (mockups/opt-app, pages/yang-monday.html).
+// A coach can open /workouts#preview=<client id>/<workout id> to see a
+// client's workout as they will; nothing is saved then.
+
+let me, person, preview = false;
+let summaries = [];      // the workout list: summaries, no blocks or sets
+let w = null;            // the full workout open, loaded when it's opened
+let O = [];              // steps(w): every set in order
+let view = "overview", cur = 0, panel = "", flagOpen = false, building = null;
+let saveNote = "";
+
+const LOGGED = ["straight", "superset", "circuit"];   // blocks with reps, load and RPE to log
+const view$ = () => $("#view");
+const pendingKey = () => `opt-pending-${person.id}-${w.id}`;
+
+// ---------- starting ----------
+async function start() {
+  const hash = location.hash;
+  const code = hash.match(/^#code=(\w+)$/)?.[1];
+  try {
+    if (code) {
+      history.replaceState(null, "", location.pathname);
+      await api("POST", "/session", { code });
+    }
+    me = await api("GET", "/me");
+  } catch (e) { return signedOut(e.status === 401 && !code ? "" : e.message); }
+  const pv = hash.match(/^#preview=([\w-]+)\/([\w-]+)$/);
+  preview = !!(pv && me.is_coach);
+  person = preview ? { id: pv[1] } : me;
+  try {
+    await loadCatalogue();
+    summaries = await api("GET", `/users/${person.id}/workouts`);
+    if (preview) {
+      $("#banner").hidden = false;
+      $("#banner").textContent = "Preview: this is what your client sees. Nothing you log here is saved.";
+      return open(pv[2]);
+    }
+    const next = upNext();
+    if (next) await open(next.id); else show("history");
+  } catch (e) { failed(e); }
+}
+
+// Today's planned workout, else the next one, else the latest one not done.
+function upNext() {
+  const planned = summaries.filter(s => s.status === "planned").sort((a, b) => a.workout_date.localeCompare(b.workout_date));
+  return planned.find(s => s.workout_date >= today()) ?? planned.at(-1);
+}
+
+function signedOut(message) {
+  $("#hd").hidden = $("#nav").hidden = true;
+  view$().innerHTML = `<div class="signin"><h2>Sign in</h2>
+    <p>Open the private link your coach sent you.</p><p class="err" role="alert">${esc(message)}</p></div>`;
+}
+
+function failed(e) {
+  if (e.status === 401) return signedOut(e.message);
+  view$().innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><button class="big alt" type="button" onclick="location.reload()">Try again</button></div>`;
+}
+
+async function open(id, v = "overview") {
+  w = await api("GET", `/users/${person.id}/workouts/${id}`);
+  // Sets logged on this phone that didn't reach the app yet.
+  if (!preview) {
+    try {
+      const kept = JSON.parse(localStorage.getItem(pendingKey()) || "null");
+      if (kept?.base === w.updated_at) { w = kept.w; queueSave(); }
+      else if (kept) { localStorage.removeItem(pendingKey()); toast("Your coach changed this workout, so sets kept on this phone were dropped."); }
+    } catch { /* storage off */ }
+  }
+  O = steps(w);
+  const n = nextOpen(0);
+  cur = n < 0 ? 0 : n;
+  panel = ""; flagOpen = false; building = null;
+  saveNote = preview ? "Preview · nothing is saved" : w.status === "done" ? "Finished" : "Sets save as you log them";
+  show(v);
+}
+
+// ---------- steps ----------
+const setOf = o => o.mv.sets[o.round - 1];
+const isDone = o => !!setOf(o) && !setOf(o).skipped;
+const isSkip = o => !!setOf(o)?.skipped;
+function nextOpen(from) {
+  for (let i = from; i < O.length; i++) if (!setOf(O[i])) return i;
+  for (let i = 0; i < Math.min(from, O.length); i++) if (!setOf(O[i])) return i;
+  return -1;
+}
+const position = o => w.blocks.slice(0, o.bi).reduce((n, b) => n + b.movements.length, 0) + o.mi + 1;
+
+// Seconds in a hold or a timed dose: "30 sec", "20–30 s", "3 min" (the longest).
+function holdSeconds(text) {
+  const m = /(\d+)(?:\s*[–-]\s*(\d+))?\s*(s|secs?|seconds?|min|mins|minutes?)\b/i.exec(text || "");
+  if (!m) return 0;
+  const n = Number(m[2] || m[1]);
+  return /^m/i.test(m[3]) ? n * 60 : n;
+}
+
+// Logging o finishes a round that's followed by rest.
+function restAfter(o) {
+  const { b } = o;
+  if (o.round >= b.rounds || !LOGGED.includes(b.kind)) return false;
+  if (!alternates(b) && b.rest_min_s == null) return false;
+  return O.filter(p => p.bi === o.bi && p.round === o.round && (alternates(b) || p.mi === o.mi))
+    .every(p => p === o || setOf(p));
+}
+
+// ---------- saving: the app first, this phone if that fails ----------
+let saveTimer = 0, saving = false, again = false;
+function changed() {
+  progress();
+  if (preview) return;
+  try { localStorage.setItem(pendingKey(), JSON.stringify({ base: w.updated_at, w })); } catch { /* storage off */ }
+  note("Saving…");
+  queueSave();
+}
+function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 600); }
+async function save() {
+  clearTimeout(saveTimer); saveTimer = 0;
+  if (preview || !w) return;
+  if (saving) { again = true; return; }
+  saving = true;
+  const sending = w;
+  try {
+    const saved = await api("PUT", `/users/${person.id}/workouts/${sending.id}`, payload(sending));
+    sending.updated_at = saved.updated_at;
+    if (!again) { try { localStorage.removeItem(`opt-pending-${person.id}-${sending.id}`); } catch { /* storage off */ } }
+    const listed = summaries.find(s => s.id === sending.id);
+    if (listed) Object.assign(listed, { status: saved.status, title: saved.title, workout_date: saved.workout_date });
+    note(sending.status === "done" ? "Sent to your coach" : "Saved · your coach can see this");
+  } catch (e) {
+    note(e.status === 401 ? "You've been signed out. Open your link again; your sets are kept on this phone."
+      : `Saved on this phone · ${e.status >= 400 && e.status < 500 ? e.message : "will retry"}`);
+    if (!e.status || e.status >= 500) setTimeout(queueSave, 15000);
+  }
+  saving = false;
+  if (again) { again = false; save(); }
+}
+function note(text) { saveNote = text; for (const el of $$(".sv")) el.textContent = text; }
+document.addEventListener("visibilitychange", () => { if (document.hidden && saveTimer) save(); });
+
+// ---------- drawing ----------
+function show(v) {
+  view = v;
+  if (v !== "rest") stopRest();
+  const hasWorkout = !!w && !building && v !== "history";
+  $("#hd").hidden = !hasWorkout;
+  $("#nav").hidden = false;
+  for (const b of $$("nav.bot button")) {
+    b.setAttribute("aria-current", b.dataset.v === (v === "rest" ? "train" : v) ? "page" : "false");
+    b.disabled = !w && b.dataset.v !== "history";
+  }
+  if (hasWorkout) {
+    $("#eye").textContent = [weekday(w.workout_date), w.location].filter(Boolean).join(" · ");
+    $("#phase").hidden = !w.phase; $("#phase").textContent = w.phase;
+    $("#title").textContent = w.title;
+    progress();
+  }
+  if (building) drawBuilder();
+  else if (v === "history" || !w) drawHistory();
+  else if (v === "train") drawTrain();
+  else if (v === "rest") drawRest();
+  else if (v === "review") drawReview();
+  else drawOverview();
+}
+
+function progress() {
+  if (!w) return;
+  const p = $("#prog");
+  p.innerHTML = O.map(o => `<i class="${isDone(o) ? "d" : isSkip(o) ? "k" : ""}"></i>`).join("");
+  const d = O.filter(isDone).length, k = O.filter(isSkip).length;
+  p.setAttribute("aria-label", `${O.length ? Math.round(100 * (d + k) / O.length) : 0}% through the workout, ${d} of ${O.length} sets done${k ? `, ${k} skipped` : ""}`);
+}
+
+// ---------- train ----------
+function drawTrain() {
+  if (!O.length) return show("overview");
+  if (cur < 0 || cur >= O.length) cur = 0;
+  const o = O[cur], { b, mv } = o, cat = catalogue.bySlug[mv.slug] ?? {}, s = setOf(o);
+  const sib = alternates(b), logs = LOGGED.includes(b.kind);
+  const right = b.rounds > 1 ? `${sib ? "Round" : "Set"} ${o.round} of ${b.rounds}`
+    : b.movements.length > 1 ? `${o.mi + 1} of ${b.movements.length}` : "";
+  const tabs = sib ? `<div class="tabs2" role="tablist">${b.movements.map((m, mi) => {
+    const t = O.find(x => x.bi === o.bi && x.mi === mi && x.round === o.round);
+    return `<button type="button" role="tab" data-step="${t.i}" aria-selected="${mi === o.mi}" class="${mi === o.mi ? "sel" : ""} ${isDone(t) ? "ok" : ""}">${LETTERS[mi]} · ${esc(m.name)}</button>`;
+  }).join("")}</div>` : "";
+  const chips = [mv.reps && repsText(mv.reps), mv.tempo && `Tempo ${mv.tempo}`, mv.rpe && `RPE ${mv.rpe}`,
+    mv.load, mv.target].filter(Boolean);
+  const how = `${cat.form?.length ? `<ol>${cat.form.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
+    ${cat.video_url ? `<a href="${esc(cat.video_url)}" target="_blank" rel="noopener">${ICON.play}Watch: ${esc(cat.video_title || "demo")}</a>` : ""}
+    <a href="/#/movements/${encodeURIComponent(mv.slug)}" target="_blank">More in the movement library</a>`;
+  const why = [cat.description, cat.stimulus].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("") || "<p>Your coach picked this for today's session.</p>";
+  const nx = O.find(p => p.i > o.i && !setOf(p));
+  const after = restAfter(o) && !isDone(o) ? "Rest" : nx ? nx.mv.name : "Review";
+  const nextBlock = O.find(p => p.bi > o.bi)?.b;
+  const secs = holdSeconds(mv.reps);
+  let act;
+  if (logs) {
+    const sameEarlier = mv.sets.slice(0, o.round - 1).filter(x => x && !x.skipped).at(-1);
+    const planned = Number((mv.load.match(/\d+(?:\.\d+)?/g) || []).at(-1));
+    const lastMax = mv.last && Math.max(...mv.last.sets.map(x => x.weight_lb ?? 0));
+    const loadGuess = sameEarlier?.weight_lb ?? (planned || lastMax || "");
+    const bodyweight = cat.load_type === "bodyweight" && !planned;
+    act = `${mv.last ? `<div class="last"><span>Last time · ${shortDate(mv.last.workout_date)}</span><b>${esc(setsLine(mv.last.sets))}</b></div>` : ""}
+      <div class="ins">
+        <label>Reps${/side/i.test(mv.reps) ? " / side" : ""}<input id="in-r" inputmode="numeric" autocomplete="off" placeholder="${esc((mv.reps.match(/\d+(?:\s*[–-]\s*\d+)?/) || [""])[0])}" value="${esc(s?.reps ?? "")}"></label>
+        ${bodyweight ? `<label>Load<span class="bw">Body weight</span></label>`
+          : `<label>Load (lb)<input id="in-l" inputmode="decimal" autocomplete="off" placeholder="lb" value="${esc(s ? s.weight_lb ?? "" : loadGuess)}"></label>`}
+        <label>RPE<input id="in-e" inputmode="decimal" autocomplete="off" placeholder="${esc(mv.rpe || "1–10")}" value="${esc(s?.rpe ?? "")}"></label>
+      </div>
+      <p class="err" id="problem" role="alert" hidden></p>
+      <button class="big" type="button" data-do="log">${isDone(o) ? "Logged ✓ · update set" : `Log set → ${esc(after)}`}</button>
+      <div class="foot" style="padding:0"><button class="lnk m" type="button" data-do="skip">${isSkip(o) ? "Unskip this set" : "Skip this set"}</button>
+        ${isDone(o) ? `<button class="lnk m" type="button" data-do="undo">Undo log</button>` : ""}</div>`;
+  } else {
+    act = `${secs ? `<button class="tmr" type="button" data-do="hold" id="tmb"></button>` : ""}
+      <button class="big${isDone(o) ? " alt" : ""}" type="button" data-do="done">${isDone(o) ? "Done ✓ · go to next" : `Done → ${esc(after)}`}</button>
+      ${isDone(o) ? "" : `<div class="foot" style="padding:0"><button class="lnk m" type="button" data-do="skip">${isSkip(o) ? "Unskip" : "Skip"}</button></div>`}`;
+  }
+  const strip = LOGGED.includes(b.kind) && o.round < b.rounds && (sib || b.rest_min_s != null)
+    ? `<button class="strip" type="button" data-do="restpreview"><span><b>${b.rest_min_s != null ? esc(restText(b).replace("rest", "Rest")) : "Rest as needed"}</b> after this ${sib ? "round" : "set"} · timer opens when you log ${sib ? LETTERS[b.movements.length - 1] : "the set"}</span><span>Preview</span></button>` : "";
+  view$().innerHTML = `<div class="card">
+    <div class="lab"><span>${esc(KIND[b.kind])}${b.title && b.title !== KIND[b.kind] ? ` · ${esc(b.title)}` : ""}</span><span>${right}</span></div>${tabs}
+    <div class="ex"><h2>${esc(mv.name)}</h2>${chips.length ? `<div class="chips">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
+      ${muscleDiagram(mv.slug)}
+      ${mv.cue ? `<div class="cue"><div class="h">${ICON.cue}COACH'S CUE</div><p>${esc(mv.cue)}</p></div>` : ""}
+      ${mv.notes ? `<p class="muted" style="font-size:14px">${esc(mv.notes)}</p>` : ""}
+      <div class="pl"><button type="button" data-panel="why" aria-expanded="${panel === "why"}">Why this exercise</button>
+        <button type="button" data-panel="how" aria-expanded="${panel === "how"}">How to do it</button></div>
+      ${panel === "why" ? `<div class="panel">${why}</div>` : panel === "how" ? `<div class="panel">${how}</div>` : ""}</div>
+    ${act}</div>
+    ${strip}
+    ${flagOpen ? `<div class="flag">
+      <label class="fl" style="color:var(--aink)">Where does it hurt, and when?<textarea id="in-flag" maxlength="500" placeholder="e.g. right shoulder, front, at the bottom of the press"></textarea></label>
+      <label class="fl" style="color:var(--aink)">How bad, from 0 to 10 (optional)<input class="txt" id="in-sev" inputmode="numeric" autocomplete="off"></label>
+      <div class="row2"><button class="big" type="button" data-do="flagsave">Tell my coach</button><button class="big alt" type="button" data-do="flag">Cancel</button></div></div>` : ""}
+    <div class="foot"><div>Up next · <b>${esc(nextBlock ? nextBlock.title || KIND[nextBlock.kind] : "Review")}</b></div>
+      <div>Pain? <button class="lnk" type="button" data-do="flag">Flag it</button></div></div>
+    <p class="sv note">${esc(saveNote)}</p>`;
+  holdLabel();
+}
+
+function advance() {
+  cur = nextOpen(cur + 1);
+  panel = ""; flagOpen = false;
+  if (cur < 0) { cur = O.length - 1; show("review"); } else show("train");
+  scrollTo(0, 0);
+}
+
+// A number from an input, or null if it's empty; undefined if it's wrong.
+function field(id, { min = 0, max, integer }) {
+  const el = $(id);
+  const v = el?.value.trim().replace(",", ".");
+  if (!v) return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= min && n <= max && (!integer || Number.isInteger(n)) ? n : undefined;
+}
+
+function logSet() {
+  const o = O[cur], was = isDone(o);
+  const set = {
+    reps: field("#in-r", { max: 10000, integer: true }),
+    weight_lb: field("#in-l", { max: 5000 }),
+    seconds: null,
+    rpe: field("#in-e", { min: 1, max: 10 }),
+    skipped: false,
+  };
+  const wrong = [set.reps === undefined && "reps as a whole number", set.weight_lb === undefined && "load in lb",
+    set.rpe === undefined && "RPE from 1 to 10"].filter(Boolean);
+  if (wrong.length) { const p = $("#problem"); p.hidden = false; p.textContent = `Enter ${wrong.join(", ")}.`; return; }
+  o.mv.sets[o.round - 1] = set;
+  changed();
+  if (!was && restAfter(o)) return openRest(o);
+  advance();
+}
+
+function markDone() {
+  const o = O[cur];
+  if (!isDone(o)) {
+    o.mv.sets[o.round - 1] = { reps: null, weight_lb: null, seconds: hold?.i === o.i ? holdSeconds(o.mv.reps) : null, rpe: null, skipped: false };
+    changed();
+  }
+  stopHold();
+  advance();
+}
+
+// ---------- rest timer ----------
+let rest = null, restTick = 0;
+function openRest(o, isPreview = false) {
+  rest = { o, t0: Date.now(), add: 0, paused: false, pausedAt: 0, beeped1: false, beeped2: false, preview: isPreview };
+  show("rest");
+}
+function stopRest() { clearInterval(restTick); }
+const restElapsed = () => rest ? ((rest.paused ? rest.pausedAt : Date.now()) - rest.t0) / 1000 : 0;
+function tickRest() {
+  if (!rest || view !== "rest") return clearInterval(restTick);
+  const { b } = rest.o, t = $("#rt"), c = $("#rc");
+  if (!t) return;
+  const el = restElapsed();
+  if (b.rest_min_s != null) {
+    const end = Math.max(0, b.rest_max_s + rest.add), left = end - el;
+    t.textContent = left > 0 ? clock(left) : "Go";
+    c.setAttribute("stroke-dashoffset", String(603 * (1 - Math.max(0, left) / (end || 1))));
+    $(".ring svg").setAttribute("aria-label", left > 0 ? `${clock(left)} of rest left` : "Rest is over");
+    if (!rest.preview) {
+      if (el >= b.rest_min_s && !rest.beeped1) { rest.beeped1 = true; beep(660, 0.2); }
+      if (left <= 0 && !rest.beeped2) { rest.beeped2 = true; beep(880, 0.5); }
+    }
+  } else {
+    t.textContent = clock(Math.floor(el));
+    c.setAttribute("stroke-dashoffset", "603");
+  }
+}
+function drawRest() {
+  if (!rest) return show("train");
+  const { o } = rest, { b } = o, sib = alternates(b);
+  const round = b.movements.map((m, mi) => [mi, m]).filter(([mi]) => sib || mi === o.mi);
+  const first = sib ? b.movements[0] : o.mv;
+  const nextLoad = first.sets[o.round - 1]?.weight_lb;
+  view$().innerHTML = `<div class="card" style="padding:20px 16px;gap:16px">
+    <div class="lab"><span>Rest${b.title ? ` · ${esc(b.title)}` : ""}</span><span>${rest.preview ? "Preview" : `${sib ? "Round" : "Set"} ${o.round} of ${b.rounds} done`}</span></div>
+    <div class="ring"><svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Rest timer">
+      <circle cx="110" cy="110" r="96" fill="none" stroke="var(--chip)" stroke-width="14"/>
+      <circle id="rc" cx="110" cy="110" r="96" fill="none" stroke="var(--amb)" stroke-width="14" stroke-linecap="round" stroke-dasharray="603" stroke-dashoffset="0" transform="rotate(-90 110 110)"/></svg>
+      <div><span id="rt">${b.rest_min_s != null ? clock(b.rest_max_s) : "0:00"}</span><small>${b.rest_min_s != null ? `Target ${esc(restText(b).replace("rest ", ""))}` : "Rest as needed"}</small></div></div>
+    <div class="r3"><button type="button" data-do="restless" ${b.rest_min_s != null ? "" : "disabled"}>−15s</button>
+      <button type="button" data-do="restpause">${rest.paused ? "Resume" : "Pause"}</button>
+      <button type="button" data-do="restmore" ${b.rest_min_s != null ? "" : "disabled"}>+15s</button></div>
+    <div class="box"><div class="h">THIS ${sib ? "ROUND" : "SET"}</div>
+      ${round.map(([mi, m]) => `<div><span>${sib ? `${LETTERS[mi]} · ` : ""}${esc(m.name)}</span><b>${esc(setText(m.sets[o.round - 1]))}</b></div>`).join("")}</div>
+    <div class="foot" style="padding:0"><div>Next · <b>${sib ? "Round" : "Set"} ${o.round + 1} · ${esc(first.name)}${nextLoad ? ` ${nextLoad} lb` : ""}</b></div></div>
+    <button class="big" type="button" data-do="restskip">${rest.preview ? "Back to set" : `Skip rest · start ${sib ? "round" : "set"} ${o.round + 1}`}</button></div>
+    <p class="note">${b.rest_min_s != null ? `Beeps at ${b.rest_min_s}s and ${b.rest_max_s}s while this page is open.` : "Counts up so you can see how long you've rested."}</p>`;
+  clearInterval(restTick); restTick = setInterval(tickRest, 250);
+  tickRest();
+}
+function closeRest() {
+  clearInterval(restTick);
+  const r = rest; rest = null;
+  if (r && !r.preview) { const n = nextOpen(r.o.i + 1); cur = n < 0 ? r.o.i : n; }
+  show("train");
+}
+
+// ---------- sound ----------
+let audio = null;
+function unlockAudio() {
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch { /* no audio */ }
+}
+function beep(freq = 880, secs = 0.15) {
+  try {
+    if (audio) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = freq; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(0.25, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + secs);
+      o.start(); o.stop(audio.currentTime + secs);
+    }
+  } catch { /* no audio */ }
+  try { navigator.vibrate?.(Math.round(secs * 1000)); } catch { /* no vibration */ }
+}
+
+// ---------- hold timer for timed warm-up and cooldown work ----------
+let hold = null;
+function holdLabel() {
+  const b = $("#tmb");
+  if (!b) return;
+  const o = O[cur], secs = holdSeconds(o.mv.reps);
+  if (hold?.i === o.i) { b.classList.add("on"); b.textContent = `${hold.tick ? "Pause" : "Resume"} · ${clock(hold.left)}`; }
+  else { b.classList.remove("on"); b.textContent = `Start ${clock(secs)} timer`; }
+}
+function stopHold() { if (hold) clearInterval(hold.tick); hold = null; holdLabel(); }
+function runHold() {
+  hold.end = Date.now() + hold.left * 1000;
+  hold.tick = setInterval(() => {
+    hold.left = (hold.end - Date.now()) / 1000;
+    if (hold.left <= 0) {
+      const o = O[hold.i];
+      beep(880, 0.5); clearInterval(hold.tick); hold = null;
+      if (!isDone(o)) { o.mv.sets[o.round - 1] = { reps: null, weight_lb: null, seconds: holdSeconds(o.mv.reps), rpe: null, skipped: false }; changed(); }
+      if (view === "train" && cur === o.i) drawTrain();
+      return;
+    }
+    holdLabel();
+  }, 250);
+  holdLabel();
+}
+function toggleHold() {
+  const o = O[cur];
+  if (hold?.i === o.i) {
+    if (hold.tick) { clearInterval(hold.tick); hold.tick = 0; holdLabel(); } else runHold();
+    return;
+  }
+  stopHold();
+  hold = { i: o.i, left: holdSeconds(o.mv.reps), tick: 0 };
+  runHold();
+}
+
+// ---------- overview ----------
+function drawOverview() {
+  const nxt = nextOpen(0), started = O.some(o => setOf(o));
+  const done = w.status === "done";
+  view$().innerHTML = `<div class="card">
+    <div class="lab"><span>${done ? `Done · ${shortDate(w.workout_date)}` : "Session goals"}</span><span>${w.is_favorite ? "★ Favorite" : ""}</span></div>
+    ${w.goal ? `<p class="goal">${esc(w.goal)}</p>` : ""}${w.notes && !done ? `<p class="goal muted">${esc(w.notes)}</p>` : ""}
+    ${done ? `<div class="row2"><button class="big" type="button" data-do="again">Do it again</button><button class="big alt" type="button" data-do="review">See how it went</button></div>`
+      : `<button class="big" type="button" data-start="${nxt < 0 ? 0 : nxt}">${started ? (nxt < 0 ? "Review workout" : "Continue workout") : "Start workout"}</button>`}
+    <p class="sv">${esc(saveNote)}</p></div>
+    ${w.blocks.map((b, bi) => {
+      const all = O.filter(o => o.bi === bi), d = all.filter(isDone).length;
+      return `<div class="card"><div class="lab"><span>${esc(b.title || KIND[b.kind])}</span><span>${d} of ${all.length}</span></div>
+        <div class="note" style="padding:0">${esc(blockMeta(b))}</div>
+        ${b.movements.map((mv, mi) => {
+          const mine = all.filter(o => o.mi === mi), dn = mine.filter(isDone).length, first = mine.find(o => !setOf(o)) ?? mine[0];
+          const detail = [b.rounds > 1 && mv.reps ? `${b.rounds} × ${mv.reps}` : mv.reps, mv.tempo && `tempo ${mv.tempo}`, mv.load].filter(Boolean).join(" · ");
+          return `<button type="button" class="it${dn === mine.length ? " ok" : ""}${O[cur]?.bi === bi && O[cur]?.mi === mi ? " cur" : ""}" data-start="${first.i}">
+            <span class="tag">${alternates(b) ? LETTERS[mi] : mi + 1}</span><span class="t"><b>${esc(mv.name)}</b><span>${esc(detail)}</span></span>
+            <span class="n">${dn}/${mine.length} ›</span></button>`;
+        }).join("")}</div>`;
+    }).join("")}
+    ${preview ? "" : `<div class="foot"><button class="lnk m" type="button" data-do="favorite">${w.is_favorite ? "★ Unfavorite" : "☆ Favorite"}</button>
+      <button class="lnk danger" type="button" data-do="delete">Delete workout</button></div>`}`;
+}
+
+// ---------- review ----------
+function drawReview() {
+  const flags = w.pain_flags;
+  const names = w.blocks.flatMap(b => b.movements.map(m => m.name));
+  view$().innerHTML = `${w.blocks.map((b, bi) => `<div class="card">
+      <div class="lab"><span>${esc(b.title || KIND[b.kind])}</span><span>${O.filter(o => o.bi === bi && isDone(o)).length} of ${O.filter(o => o.bi === bi).length}</span></div>
+      ${b.movements.map(mv => {
+        const shown = Array.from({ length: Math.max(b.rounds, mv.sets.length) }, (_, r) => mv.sets[r]);
+        const skipped = shown.some(s => s?.skipped);
+        const text = LOGGED.includes(b.kind) ? shown.map(shortSet).join(", ")
+          : shown.every(s => s && !s.skipped) ? "Done" : shown.some(s => s && !s.skipped) ? "Part done" : skipped ? "Skipped" : "Not done";
+        return `<div class="sum${skipped ? " k" : ""}"><span>${esc(mv.name)}</span><span>${esc(text)}</span></div>`;
+      }).join("")}</div>`).join("")}
+    ${flags.length ? `<div class="card"><div class="lab"><span>Pain flags</span></div>${flags.map((f, i) => `<div class="sum k"><span>${esc(f.position ? names[f.position - 1] : "General")}${f.severity != null ? ` · ${f.severity}/10` : ""}</span>
+      <span>${esc(f.note)} ${preview || w.status === "done" ? "" : `<button class="lnk m" type="button" data-unflag="${i}" aria-label="Remove this flag">Remove</button>`}</span></div>`).join("")}</div>` : ""}
+    <div class="card"><div class="lab"><span>How did it go?</span></div>
+      <div class="fl" id="rpe-l">Whole-session effort (RPE)<div class="rpe" role="radiogroup" aria-labelledby="rpe-l">
+        ${Array.from({ length: 10 }, (_, i) => i + 1).map(n => `<label><input type="radio" name="rpe" value="${n}"${w.session_rpe === n ? " checked" : ""}><span>${n}</span></label>`).join("")}</div></div>
+      <label class="fl">Notes for your coach<textarea id="rv-notes" maxlength="2000" placeholder="Weights that felt light or heavy, swaps you made, energy today…">${esc(w.notes)}</textarea></label>
+      <p class="note" style="padding:0">Something hurt? Use <b>Pain? Flag it</b> on the exercise in Train, so your coach sees where.</p>
+      <button class="big" type="button" data-do="finish">${w.status === "done" ? "Update and send" : "Finish workout"}</button>
+      <p class="sv">${esc(saveNote)}</p></div>`;
+}
+
+// ---------- history ----------
+function drawHistory() {
+  const planned = summaries.filter(s => s.status === "planned").sort((a, b) => a.workout_date.localeCompare(b.workout_date));
+  const done = summaries.filter(s => s.status === "done");
+  const row = s => `<button type="button" class="wk" data-open="${s.id}"><b>${esc(s.title)}${s.is_favorite ? " ★" : ""}</b>
+    <span>${weekday(s.workout_date)}, ${shortDate(s.workout_date)} · ${esc(s.movement_names.slice(0, 4).join(", "))}${s.movement_names.length > 4 ? "…" : ""}</span></button>`;
+  view$().innerHTML = `${!w ? `<div class="card"><div class="lab"><span>Hi ${esc(me.name)}</span></div><p class="empty">Nothing planned right now. Your coach's next session shows up here, or log one of your own.</p></div>` : ""}
+    <div class="card"><div class="lab"><span>Up next</span></div>${planned.map(row).join("") || `<p class="empty">Nothing planned.</p>`}</div>
+    <div class="card"><div class="lab"><span>Done</span><span>${done.length}</span></div>${done.map(row).join("") || `<p class="empty">No workouts logged yet.</p>`}</div>
+    ${preview ? "" : `<button class="big alt" type="button" data-do="build">Log a workout of your own</button>
+    <div class="foot"><span>Signed in as ${esc(me.name)}</span><span><a href="/">Movements</a> · <button class="lnk" type="button" data-do="signout">Sign out</button></span></div>`}`;
+}
+
+// ---------- your own workout ----------
+function drawBuilder() {
+  $("#hd").hidden = true;
+  view$().innerHTML = `<div class="card"><div class="lab"><span>Your own workout</span></div>
+    <label class="fl">Name<input class="txt" id="b-title" maxlength="100" value="${esc(building.title)}" placeholder="Upper body"></label>
+    ${building.movements.map((m, i) => `<div class="sum"><span>${esc(catalogue.bySlug[m].name)}</span><span><button class="lnk m" type="button" data-unpick="${i}">Remove</button></span></div>`).join("")}
+    <label class="fl">Add an exercise<input class="txt" id="b-find" type="search" autocomplete="off" placeholder="Search by name or nickname"></label>
+    <div class="found" id="b-found"></div>
+    <p class="err" id="problem" role="alert"></p>
+    <div class="row2"><button class="big" type="button" data-do="buildgo" ${building.movements.length ? "" : "disabled"}>Start</button>
+      <button class="big alt" type="button" data-do="buildcancel">Cancel</button></div></div>`;
+}
+
+// ---------- events ----------
+const actions = {
+  log: logSet,
+  done: markDone,
+  skip() {
+    const o = O[cur];
+    if (isSkip(o)) delete o.mv.sets[o.round - 1];
+    else o.mv.sets[o.round - 1] = { skipped: true };
+    trimSets(o.mv);
+    changed();
+    isSkip(o) ? advance() : drawTrain();
+  },
+  undo() { const o = O[cur]; delete o.mv.sets[o.round - 1]; trimSets(o.mv); changed(); drawTrain(); },
+  hold: toggleHold,
+  restpreview() { openRest(O[cur], true); },
+  restskip: closeRest,
+  restpause(el) {
+    if (rest.paused) { rest.t0 += Date.now() - rest.pausedAt; rest.paused = false; } else { rest.paused = true; rest.pausedAt = Date.now(); }
+    el.textContent = rest.paused ? "Resume" : "Pause"; tickRest();
+  },
+  restmore() { rest.add += 15; rest.beeped2 = false; tickRest(); },
+  restless() { rest.add -= 15; tickRest(); },
+  flag() { flagOpen = !flagOpen; drawTrain(); if (flagOpen) $("#in-flag").focus(); },
+  flagsave() {
+    const noteText = $("#in-flag").value.trim();
+    const sev = field("#in-sev", { max: 10, integer: true });
+    if (!noteText) return $("#in-flag").focus();
+    w.pain_flags.push({ position: position(O[cur]), note: noteText, severity: sev ?? null, created_at: new Date().toISOString().slice(0, 19) + "Z" });
+    flagOpen = false; changed(); drawTrain(); toast("Flag added. Your coach will see it.");
+  },
+  async finish() {
+    w.status = "done";
+    if (!w.workout_date || w.workout_date > today()) w.workout_date = today();
+    changed(); await save();
+    toast(preview ? "Preview: not saved" : "Workout finished. Nice work!");
+    show("overview"); scrollTo(0, 0);
+  },
+  review() { show("review"); },
+  async again() {
+    const copy = payload(w, { status: "planned", workout_date: today(), repeated_from_id: w.id, session_rpe: null, notes: "", pain_flags: [], is_favorite: false });
+    for (const b of copy.blocks) for (const m of b.movements) m.sets = [];
+    const made = await api("POST", `/users/${person.id}/workouts`, copy);
+    summaries = await api("GET", `/users/${person.id}/workouts`);
+    await open(made.id);
+  },
+  async favorite() {
+    w.is_favorite = (await api("PATCH", `/users/${person.id}/workouts/${w.id}`, { is_favorite: !w.is_favorite })).is_favorite;
+    const listed = summaries.find(s => s.id === w.id); if (listed) listed.is_favorite = w.is_favorite;
+    drawOverview();
+  },
+  async delete() {
+    if (!confirm(`Delete "${w.title}"? This can't be undone.`)) return;
+    clearTimeout(saveTimer);
+    await api("DELETE", `/users/${person.id}/workouts/${w.id}`);
+    try { localStorage.removeItem(pendingKey()); } catch { /* storage off */ }
+    summaries = summaries.filter(s => s.id !== w.id); w = null;
+    const next = upNext();
+    next ? await open(next.id) : show("history");
+    toast("Workout deleted");
+  },
+  build() { building = { title: "", movements: [] }; show(view); $("#b-title").focus(); },
+  buildcancel() { building = null; show(w ? "overview" : "history"); },
+  async buildgo() {
+    const made = await api("POST", `/users/${person.id}/workouts`, {
+      title: building.title.trim() || "My workout", status: "planned", workout_date: today(),
+      blocks: building.movements.map(slug => ({ kind: "straight", rounds: 3, movements: [{ slug }] })),
+    });
+    summaries = await api("GET", `/users/${person.id}/workouts`);
+    await open(made.id, "train");
+  },
+  async signout() { await save(); await api("DELETE", "/session"); location.reload(); },
+};
+// Logged sets stay in order; drop empty slots at the end.
+function trimSets(mv) { while (mv.sets.length && !mv.sets.at(-1)) mv.sets.pop(); }
+
+document.addEventListener("click", async e => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  unlockAudio();
+  const d = el.dataset;
+  try {
+    if (d.v) { if (d.v === "train" && rest) return show("rest"); building = null; show(d.v); return scrollTo(0, 0); }
+    if (d.start != null) { cur = +d.start; panel = ""; flagOpen = false; show("train"); return scrollTo(0, 0); }
+    if (d.step != null) { cur = +d.step; panel = ""; return drawTrain(); }
+    if (d.panel) { panel = panel === d.panel ? "" : d.panel; return drawTrain(); }
+    if (d.open) { await save(); return open(d.open); }
+    if (d.unflag != null) { w.pain_flags.splice(+d.unflag, 1); changed(); return drawReview(); }
+    if (d.pick) { building.movements.push(d.pick); drawBuilder(); return $("#b-find").focus(); }
+    if (d.unpick != null) { building.movements.splice(+d.unpick, 1); return drawBuilder(); }
+    if (d.do) await actions[d.do](el);
+  } catch (err) { err.status === 401 ? signedOut(err.message) : toast(err.message); }
+});
+
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.name === "rpe") { w.session_rpe = Number(el.value); changed(); }
+  else if (el.id === "rv-notes") { w.notes = el.value; changed(); }
+  else if (el.id === "b-title") building.title = el.value;
+  else if (el.id === "b-find") {
+    const hits = el.value.trim() ? searchMovements(el.value) : [];
+    $("#b-found").innerHTML = hits.map(m => `<button type="button" data-pick="${esc(m.slug)}">${esc(m.name)}<span>${esc([m.pattern, ...m.equipment].join(" · "))}</span></button>`).join("")
+      || (el.value.trim() ? `<p class="empty">No exercise by that name.</p>` : "");
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+  if (e.target.id === "b-find") { e.preventDefault(); $("#b-found button")?.click(); }
+  else if (/^in-[rle]$/.test(e.target.id)) { e.preventDefault(); logSet(); }
+});
+
+window.addEventListener("beforeunload", e => { if (saveTimer || saving) { save(); e.preventDefault(); } });
+start();
