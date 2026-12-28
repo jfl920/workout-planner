@@ -69,6 +69,16 @@ npm test
   they're logged; a rest timer between rounds; a pain flag; and a review to send
   the coach. They sign in by opening the private link the coach portal gives
   when a client is added. **New sign-in link** replaces it.
+- **If it hurts…** on an exercise in the week builder names a swap for pain
+  (push-ups → incline push-ups). After the first set of that exercise the
+  client is asked whether it hurt; if it did, the rest of its sets are done as
+  the swap, a pain flag tells the coach, and each set records whether it was
+  swapped (`⇄` in the logged sets). Swapped sets don't count as "last time" for
+  either exercise.
+- Timed doses get a timer on the client's phone, in any block: `2 min` or
+  `30 s` counts down; `30–40 s / side` times each side with 5 s to switch;
+  intervals written as `1 min hard / 1 min easy × 4`, with the RPE as `8 / 2`,
+  run each phase with beeps before it changes.
 
 The design comes from `mockups/opt-app/` and `pages/yang-monday.html`. The
 pages are `explorer/coach.html` and `explorer/workouts.html`, with

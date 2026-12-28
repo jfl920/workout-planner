@@ -100,8 +100,18 @@ textarea { min-height: 84px; resize: vertical; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 4px; font-size: 13px; color: var(--mute); }
 .foot b { color: var(--ink); font-weight: 600; }
 .flag { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--abg); }
-.tmr { height: 44px; border: 1.5px solid var(--bd); border-radius: 12px; background: var(--card); font-size: 15px; font-weight: 600; }
-.tmr.on { background: var(--abg); border-color: var(--amb); color: var(--aink); }
+.tmr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; padding: 6px 12px;
+  border: 1.5px solid var(--bd); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; }
+.tmr span { font-size: 12px; font-weight: 500; color: var(--mute); }
+.tmr.on { min-height: 64px; background: var(--abg); border-color: var(--amb); color: var(--aink); font-size: 18px; font-variant-numeric: tabular-nums; }
+.tmr.on span { color: var(--aink); }
+/* The coach's swap for pain, on the Train screen */
+.swp { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px;
+  border: 1px dashed var(--abd); font-size: 14px; color: var(--mute); }
+.swp b { color: var(--ink); font-weight: 600; }
+.swp.on { border-style: solid; background: var(--abg); color: var(--aink); }
+.swp .lnk { flex: none; color: var(--alink); }
+h2.q { font-family: "Space Grotesk", Inter, sans-serif; font-size: 24px; line-height: 1.2; }
 .ring { position: relative; width: 220px; height: 220px; align-self: center; }
 .ring div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 #rt { font: 600 56px/1 "Space Grotesk", Inter, sans-serif; }

@@ -87,7 +87,7 @@ const setText = s => !s ? "—" : s.skipped ? "Skipped" :
 
 // One set in a few characters, for lists: "45×8 @8", "30s", "skip".
 const shortSet = s => !s ? "–" : s.skipped ? "skip" :
-  `${s.weight_lb != null ? `${s.weight_lb}×` : ""}${s.reps ?? (s.seconds != null ? `${s.seconds}s` : "✓")}${s.rpe != null ? ` @${s.rpe}` : ""}`;
+  `${s.swapped ? "⇄" : ""}${s.weight_lb != null ? `${s.weight_lb}×` : ""}${s.reps ?? (s.seconds != null ? `${s.seconds}s` : "✓")}${s.rpe != null ? ` @${s.rpe}` : ""}`;
 
 // "45 lb × 8, 8, 7 · RPE 8": a short line for a list of sets.
 function setsLine(sets) {
@@ -109,7 +109,7 @@ function payload(w, extra = {}) {
   return {
     ...rest, ...extra,
     blocks: w.blocks.map(({ movements, ...b }) => ({
-      ...b, movements: movements.map(({ name, last, _was, _pos, ...mv }) => ({
+      ...b, movements: movements.map(({ name, last, swap_name, _was, _pos, _swap, ...mv }) => ({
         ...mv, sets: Array.from(mv.sets, s => s ?? { skipped: true }),
       })),
     })),
@@ -124,14 +124,14 @@ function payload(w, extra = {}) {
 const clone = x => JSON.parse(JSON.stringify(x));
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const flat = w => w.blocks.flatMap(b => b.movements);
-const setKey = s => s ? [s.reps, s.weight_lb, s.seconds, s.rpe, !!s.skipped].map(x => x ?? null).join("|") : "";
+const setKey = s => s ? [s.reps, s.weight_lb, s.seconds, s.rpe, !!s.skipped, !!s.swapped].map(x => x ?? null).join("|") : "";
 const isLogged = s => !!s && !s.skipped;
 const flagKey = f => JSON.stringify([f.note, f.severity ?? null, f.created_at ?? null]);
 
 // Just what the coach decides, to tell whether the plan changed.
 const planOf = w => [w.title, w.location, w.phase, w.goal, w.blocks.map(({ movements, ...b }) =>
   [b.kind, b.title, b.rounds, b.rest_min_s, b.rest_max_s, b.notes,
-   movements.map(m => [m.slug, m.reps, m.tempo, m.rpe, m.load, m.cue, m.target, m.notes])])];
+   movements.map(m => [m.slug, m.reps, m.tempo, m.rpe, m.load, m.cue, m.target, m.notes, m.swap_slug ?? null])])];
 
 // For each movement in `to`, the index of the same one in `from`, or -1. A
 // movement that's in a workout twice pairs first with first, second with second.

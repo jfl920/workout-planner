@@ -77,3 +77,12 @@ test("coach: warned about a clashing plan, or dropping sets just logged", () => 
   assert.deepEqual(mergePlan(mine, base, make([mv("a"), mv("b", [set(5)])], { revision: 2 })).lost, ["B"]);
   assert.equal(mergePlan(mine, base, make([mv("a", [], { load: "50 lb" }), mv("b")], { revision: 2 })).clash, true);
 });
+
+test("client: switching to the swap after the coach's save is kept", () => {
+  const base = make([mv("a", [set(8)], { swap_slug: "b" })]);
+  const mine = copy(base);
+  mine.blocks[0].movements[0].sets[0] = set(8, { swapped: true });
+  const latest = make([mv("a", [set(8)], { swap_slug: "b", cue: "Wide hands" })], { revision: 2 });
+  const { w } = mergeLogged(mine, base, latest);
+  assert.equal(w.blocks[0].movements[0].sets[0].swapped, true);
+});

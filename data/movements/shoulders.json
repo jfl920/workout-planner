@@ -742,8 +742,7 @@
     "name": "Cable External Rotation",
     "aliases": [
       "External Rotation",
-      "Rotator Cuff External Rotation",
-      "Band External Rotation"
+      "Rotator Cuff External Rotation"
     ],
     "body_region": "upper",
     "pattern": "shoulder rotation",
@@ -1061,5 +1060,156 @@
       "YTWs",
       "Y T W Raise"
     ]
+  },
+  {
+    "slug": "scap-push-up",
+    "name": "Scap Push-Up",
+    "aliases": [
+      "Scapular Push-Up",
+      "Scap Push Up",
+      "Push-Up Plus"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "In a high plank with straight arms, you let the shoulder blades pinch together, then push the floor away to spread them apart. A small movement that wakes up the serratus and the muscles that steady the shoulder blades before pressing.",
+    "form": [
+      "Start in a high plank, hands under your shoulders, body in one straight line.",
+      "Keep your elbows straight the whole time.",
+      "Let your chest sink a few centimetres between your hands as your shoulder blades come together.",
+      "Push the floor away to spread your shoulder blades apart and round your upper back slightly.",
+      "Make it easier with your knees down or hands on a bench."
+    ],
+    "mistakes": [
+      "Bending the elbows, turning it into a push-up",
+      "Letting the hips sag",
+      "Shrugging the shoulders toward the ears",
+      "Rushing the reps"
+    ],
+    "muscles": {
+      "primary": [
+        "serratus"
+      ],
+      "secondary": [
+        "upper_back",
+        "rotator_cuff"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "triceps"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "The serratus protracts the shoulder blades against body weight and the mid traps and rhomboids control them back; the arms stay straight so the shoulder joint isn't loaded through range."
+    }
+  },
+  {
+    "slug": "band-external-rotation",
+    "name": "Band External Rotation",
+    "aliases": [
+      "Mini-Band External Rotation",
+      "Banded External Rotation",
+      "Band ER"
+    ],
+    "body_region": "upper",
+    "pattern": "shoulder rotation",
+    "mechanic": "isolation",
+    "load": "weighted",
+    "equipment": [
+      "band"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
+    "description": "With a light loop band around both wrists and elbows by your sides, you turn your forearms out against the band. It strengthens the rotator cuff muscles that steady the shoulder.",
+    "form": [
+      "Loop a light mini-band around both wrists and stand tall.",
+      "Bend your elbows to 90 degrees and tuck them against your ribs, palms facing each other.",
+      "Turn your forearms out, away from each other, keeping the elbows pinned.",
+      "Pause for a second, then return slowly against the band."
+    ],
+    "mistakes": [
+      "Elbows drifting away from the ribs",
+      "Arching the back to get more range",
+      "Using a band that's too strong",
+      "Letting the band snap the arms back"
+    ],
+    "muscles": {
+      "primary": [
+        "rotator_cuff"
+      ],
+      "secondary": [
+        "rear_delts",
+        "upper_back"
+      ],
+      "stabilizer": [
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Concentric external rotation by the infraspinatus and teres minor, with a slow eccentric back against the band."
+    },
+    "video_query": "banded external rotation shoulder"
+  },
+  {
+    "slug": "v-sit-dumbbell-press",
+    "name": "V-Sit Dumbbell Press",
+    "aliases": [
+      "V-Sit Shoulder Press",
+      "Seated V-Sit Press"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical push",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Balancing on your sit bones in a V-sit, you press a pair of dumbbells overhead. The abs and hip flexors hold the V while the shoulders press, so it trains pressing and core together.",
+    "form": [
+      "Sit on the floor and lean back until you balance on your sit bones, chest tall, knees bent and feet lifted (or heels down to make it easier).",
+      "Hold the dumbbells at shoulder height, palms facing in or forward.",
+      "Brace your core and press both dumbbells straight up until your arms are straight.",
+      "Lower under control to the shoulders without losing the V."
+    ],
+    "mistakes": [
+      "Rounding the lower back",
+      "Arching back as the weights go up",
+      "Rocking to get the weights up",
+      "Going heavier than the balance allows"
+    ],
+    "muscles": {
+      "primary": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary": [
+        "side_delts",
+        "abs@iso",
+        "hip_flexors@iso"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "obliques",
+        "upper_chest"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric overhead press and controlled lowering, while the abs and hip flexors hold the V-sit isometrically."
+    }
   }
 ]

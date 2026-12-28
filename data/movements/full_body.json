@@ -197,5 +197,112 @@
     "mistakes": ["Hips too high so you lose leg drive", "Rounding the back", "Long, slow strides"],
     "muscles": {"primary": ["quads", "glutes"], "secondary": ["calves", "hamstrings"], "stabilizer": ["abs", "deep_core", "triceps", "front_delts"]},
     "contraction": {"emphasis": "concentric", "range": "mid", "stimulus": "Almost purely concentric leg drive with no lowering phase."}
+  },
+  {
+    "slug": "single-leg-rdl-row-triceps-extension",
+    "name": "Single-Leg RDL to Row to Triceps Extension",
+    "aliases": [
+      "Single-Leg RDL Row Kickback",
+      "SL RDL Row Triceps Extension"
+    ],
+    "body_region": "full",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "advanced",
+    "planes": {"moves": ["sagittal"], "resists": ["transverse", "frontal"]},
+    "description": "Standing on one leg with a dumbbell in the opposite hand, you hinge forward, row, straighten the arm back into a triceps extension, then stand up. It combines a pull and triceps work with single-leg balance and resisting rotation.",
+    "form": [
+      "Stand on your left leg with a dumbbell in your right hand. Use your free fingertips on a bench or post for balance if you need to.",
+      "Hinge at the hip, reaching the right leg back, until your torso is about parallel to the floor, hips level.",
+      "Row the dumbbell to your hip and pause.",
+      "Keep the upper arm still and straighten the elbow so the dumbbell moves back; then bend it again.",
+      "Lower the arm and stand tall. Do all reps on one side, then switch."
+    ],
+    "mistakes": [
+      "Hips opening toward the ceiling",
+      "Rounding the back in the hinge",
+      "Swinging the dumbbell in the triceps extension",
+      "Rushing and losing balance"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "upper_back",
+        "triceps"
+      ],
+      "secondary": [
+        "hamstrings",
+        "glutes",
+        "rear_delts",
+        "glute_med@iso"
+      ],
+      "stabilizer": [
+        "obliques",
+        "deep_core",
+        "lower_back",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric row and elbow extension while the standing hip holds a single-leg hinge and the trunk resists rotating toward the weight."
+    }
+  },
+  {
+    "slug": "stationary-bike",
+    "name": "Stationary Bike",
+    "aliases": [
+      "Peloton",
+      "Exercise Bike",
+      "Spin Bike",
+      "Indoor Cycling"
+    ],
+    "body_region": "full",
+    "pattern": "conditioning",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bike"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Riding an indoor bike, easy for a warm-up or cooldown, or in hard and easy intervals for conditioning. Low impact on the joints.",
+    "form": [
+      "Set the saddle so your knee is slightly bent at the bottom of the pedal stroke.",
+      "Sit tall with a light grip on the handlebars and relaxed shoulders.",
+      "Pedal smoothly; raise the resistance or cadence to make it harder.",
+      "For intervals, follow the effort asked (RPE), not a speed."
+    ],
+    "mistakes": [
+      "Saddle too low or too high",
+      "Gripping hard and shrugging",
+      "Bouncing in the saddle at high cadence",
+      "Going all out on the first interval"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "calves"
+      ],
+      "stabilizer": [
+        "deep_core",
+        "hip_flexors"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "mid",
+      "stimulus": "Repeated concentric leg drive with little eccentric load, so it raises the heart rate with little soreness."
+    },
+    "video_query": "stationary bike setup form"
   }
 ]
