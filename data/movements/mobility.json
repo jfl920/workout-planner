@@ -671,5 +671,156 @@
       "range": "mid",
       "stimulus": "Low-effort breathing that works the diaphragm and deep core and lowers the heart rate."
     }
+  },
+  {
+    "slug": "bench-thoracic-extension",
+    "name": "Bench T-Spine Extension Stretch",
+    "aliases": [
+      "Bench Thoracic Extension",
+      "Bench Lat Stretch",
+      "Kneeling Bench T-Spine Stretch",
+      "Prayer Stretch on Bench"
+    ],
+    "body_region": "upper",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Kneeling in front of a bench with your elbows on it and hands together, you sink your chest toward the floor. It opens the upper back into extension and stretches the lats, with the elbows bent so there is little leverage on the shoulder.",
+    "form": [
+      "Kneel facing a bench, about an arm's length away, and rest your elbows on its edge, shoulder-width apart.",
+      "Bring your palms together and bend your elbows so your hands point up behind your head.",
+      "Sit your hips back toward your heels and let your chest sink toward the floor, keeping your ribs down.",
+      "Breathe out slowly into the stretch in your upper back and under your arms, and hold.",
+      "Ease off if you feel a pinch at the front of the shoulder: move your elbows closer together or sink less."
+    ],
+    "mistakes": [
+      "Arching the lower back instead of the upper back",
+      "Elbows flaring wide",
+      "Holding the breath",
+      "Forcing it deeper when the shoulder pinches"
+    ],
+    "muscles": {
+      "primary": [
+        "upper_back",
+        "lats@str"
+      ],
+      "secondary": [
+        "triceps@str",
+        "chest@str"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A held stretch of the lats and long head of the triceps, with the upper back moving into extension."
+    },
+    "video_query": "bench thoracic extension stretch"
+  },
+  {
+    "slug": "childs-pose-side-reach",
+    "name": "Child's Pose Side Reach",
+    "aliases": [
+      "Child's Pose Lat Stretch",
+      "Side-Reach Child's Pose",
+      "Child's Pose with Side Bend"
+    ],
+    "body_region": "upper",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
+    "description": "From child's pose, you walk both hands toward one side and sink the hips the other way. It stretches the lat and the side of the trunk, one side at a time.",
+    "form": [
+      "Kneel, sit your hips back toward your heels and reach your arms forward on the floor.",
+      "Walk both hands toward the left until you feel a stretch along your right side.",
+      "Press the right hand lightly into the floor and breathe into your right ribs.",
+      "Hold, walk the hands back to the middle, then go to the other side."
+    ],
+    "mistakes": [
+      "Hips lifting off the heels",
+      "Shrugging the shoulders to the ears",
+      "Holding the breath",
+      "Reaching so far that the shoulder pinches"
+    ],
+    "muscles": {
+      "primary": [
+        "lats@str"
+      ],
+      "secondary": [
+        "obliques@str",
+        "upper_back"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A held side-bending stretch of the lat and the obliques, one side at a time."
+    },
+    "video_query": "child's pose side reach lat stretch"
+  },
+  {
+    "slug": "low-doorway-chest-stretch",
+    "name": "Low Doorway Chest Stretch",
+    "aliases": [
+      "Doorway Chest Stretch",
+      "Doorway Pec Stretch",
+      "Low Doorway Pec Stretch"
+    ],
+    "body_region": "upper",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "wall"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
+    "description": "Standing in a doorway with your forearm on the frame and your elbow below shoulder height, you lean gently through. It stretches the chest with the arm low, which keeps leverage off the front of the shoulder.",
+    "form": [
+      "Stand in a doorway and put one forearm on the frame, elbow bent and below shoulder height.",
+      "Step the same-side foot through and stand tall, ribs down.",
+      "Lean gently forward until you feel a light stretch across the chest, not in the shoulder.",
+      "Hold and breathe, then switch sides.",
+      "Stop if the front of the shoulder pinches: lower the elbow or lean less."
+    ],
+    "mistakes": [
+      "Elbow at or above shoulder height",
+      "Leaning hard into it",
+      "Arching the lower back",
+      "Letting the shoulder roll forward"
+    ],
+    "muscles": {
+      "primary": [
+        "chest@str"
+      ],
+      "secondary": [
+        "front_delts@str"
+      ],
+      "stabilizer": [
+        "rotator_cuff",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A light held stretch of the chest with the arm low and the elbow bent."
+    },
+    "video_query": "doorway pec stretch"
   }
 ]

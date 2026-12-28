@@ -126,6 +126,16 @@
     "views_at_check": 168689,
     "checked": "2026-12-18"
   },
+  "bench-thoracic-extension": {
+    "url": "https://www.youtube.com/watch?v=o5Xoaodk8AA",
+    "youtube_id": "o5Xoaodk8AA",
+    "title": "Bench Stretch for Tight Lats and Thoracic Mobility",
+    "channel": "The Barbell Physio",
+    "seconds": 38,
+    "views_at_check": null,
+    "checked": "2026-12-28",
+    "pinned": true
+  },
   "bicycle-crunch": {
     "url": "https://www.youtube.com/watch?v=wnuLak2onoA",
     "youtube_id": "wnuLak2onoA",
@@ -279,6 +289,16 @@
     "seconds": 43,
     "views_at_check": 1057158,
     "checked": "2026-12-18"
+  },
+  "childs-pose-side-reach": {
+    "url": "https://www.youtube.com/watch?v=2FMOcD_jY5A",
+    "youtube_id": "2FMOcD_jY5A",
+    "title": "Child's Pose with Sidebend",
+    "channel": "E3 Rehab Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-28",
+    "pinned": true
   },
   "chin-up": {
     "url": "https://www.youtube.com/watch?v=Oi3bW9nQmGI",
@@ -839,6 +859,16 @@
     "seconds": 47,
     "views_at_check": 4492,
     "checked": "2026-12-18"
+  },
+  "low-doorway-chest-stretch": {
+    "url": "https://www.youtube.com/watch?v=61gDnqPdFcE",
+    "youtube_id": "61gDnqPdFcE",
+    "title": "Low Arm Doorway Pec Stretch",
+    "channel": "Compass Fitness Charleston",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-28",
+    "pinned": true
   },
   "lying-leg-curl": {
     "url": "https://www.youtube.com/watch?v=jxctD6fL_FQ",
