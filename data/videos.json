@@ -1,4 +1,13 @@
 {
+  "90-90-hip-stretch": {
+    "url": "https://www.youtube.com/watch?v=F1XdXdCjERk",
+    "youtube_id": "F1XdXdCjERk",
+    "title": "How to do a 90/90 hip stretch",
+    "channel": "Medibank",
+    "seconds": 21,
+    "views_at_check": 429642,
+    "checked": "2026-12-28"
+  },
   "ab-wheel-rollout": {
     "url": "https://www.youtube.com/watch?v=_BHKT60P6bc",
     "youtube_id": "_BHKT60P6bc",
@@ -43,6 +52,16 @@
     "seconds": 56,
     "views_at_check": 386589,
     "checked": "2026-12-18"
+  },
+  "band-external-rotation": {
+    "url": "https://www.youtube.com/watch?v=PzX0v9JQJVA",
+    "youtube_id": "PzX0v9JQJVA",
+    "title": "Banded Bilateral Shoulder External Rotation",
+    "channel": "E3 Rehab Exercise Library",
+    "seconds": 13,
+    "views_at_check": null,
+    "checked": "2026-12-28",
+    "pinned": true
   },
   "band-pull-apart": {
     "url": "https://www.youtube.com/watch?v=MnDpmNYUjbc",
@@ -343,6 +362,15 @@
     "views_at_check": 3332,
     "checked": "2026-12-18"
   },
+  "dead-stop-dumbbell-row": {
+    "url": "https://www.youtube.com/watch?v=fCrUjuWdXW8",
+    "youtube_id": "fCrUjuWdXW8",
+    "title": "Dead-stop Dumbbell Row",
+    "channel": "Merrick Lincoln, DPT, CSCS",
+    "seconds": 22,
+    "views_at_check": 8515,
+    "checked": "2026-12-28"
+  },
   "deadlift": {
     "url": "https://www.youtube.com/watch?v=GxsLrTzyGUU",
     "youtube_id": "GxsLrTzyGUU",
@@ -378,6 +406,15 @@
     "seconds": 15,
     "views_at_check": 251927,
     "checked": "2026-12-18"
+  },
+  "diaphragmatic-breathing": {
+    "url": "https://www.youtube.com/watch?v=xrVBxbM6ZsA",
+    "youtube_id": "xrVBxbM6ZsA",
+    "title": "How to Do Supine Diaphragmatic Breathing | MedBridge",
+    "channel": "Medbridge",
+    "seconds": 41,
+    "views_at_check": 21037,
+    "checked": "2026-12-28"
   },
   "donkey-kick": {
     "url": "https://www.youtube.com/watch?v=SJ1Xuz9D-ZQ",
@@ -1093,6 +1130,15 @@
     "views_at_check": 130357,
     "checked": "2026-12-18"
   },
+  "scap-push-up": {
+    "url": "https://www.youtube.com/watch?v=NKekqeudgWs",
+    "youtube_id": "NKekqeudgWs",
+    "title": "Scap Push ups",
+    "channel": "The Active Life",
+    "seconds": 17,
+    "views_at_check": 524691,
+    "checked": "2026-12-28"
+  },
   "seated-cable-row": {
     "url": "https://www.youtube.com/watch?v=lJoozxC0Rns",
     "youtube_id": "lJoozxC0Rns",
@@ -1175,6 +1221,16 @@
     "views_at_check": 96087,
     "checked": "2026-12-18"
   },
+  "single-leg-rdl-row-triceps-extension": {
+    "url": "https://www.youtube.com/watch?v=JE-Dlw_yyUA",
+    "youtube_id": "JE-Dlw_yyUA",
+    "title": "Single-Leg Romanian Deadlift with Offset Row",
+    "channel": "Girls Gone Strong | Women's Health & Fitness",
+    "seconds": 22,
+    "views_at_check": null,
+    "checked": "2026-12-28",
+    "pinned": true
+  },
   "single-leg-romanian-deadlift": {
     "url": "https://www.youtube.com/watch?v=gPnUTh0k0kc",
     "youtube_id": "gPnUTh0k0kc",
@@ -1229,6 +1285,16 @@
     "seconds": 48,
     "views_at_check": 732486,
     "checked": "2026-12-18"
+  },
+  "stationary-bike": {
+    "url": "https://www.youtube.com/watch?v=qJb-FOTPT4Q",
+    "youtube_id": "qJb-FOTPT4Q",
+    "title": "Correct Bike Setup",
+    "channel": "Spinning",
+    "seconds": 42,
+    "views_at_check": null,
+    "checked": "2026-12-28",
+    "pinned": true
   },
   "step-up": {
     "url": "https://www.youtube.com/watch?v=wfhXnLILqdk",
@@ -1355,6 +1421,15 @@
     "seconds": 51,
     "views_at_check": 153933,
     "checked": "2026-12-18"
+  },
+  "v-sit-dumbbell-press": {
+    "url": "https://www.youtube.com/watch?v=clKzIC6Xbo8",
+    "youtube_id": "clKzIC6Xbo8",
+    "title": "V Sit Shoulder Press",
+    "channel": "Blitz Conditioning",
+    "seconds": 22,
+    "views_at_check": 3025,
+    "checked": "2026-12-28"
   },
   "v-up": {
     "url": "https://www.youtube.com/watch?v=iP2fjvG0g3w",
