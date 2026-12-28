@@ -133,7 +133,7 @@ test("a workout keeps its movements in order, with sets", async () => {
   const { status, body } = await call("POST", `/users/${u}/workouts`, workout());
   assert.equal(status, 201);
   assert.deepEqual(allMoves(body).map(m => m.name), ["Beta", "Alpha", "Beta"]);
-  assert.deepEqual(allMoves(body)[0].sets[0], { reps: 8, weight_lb: 52.5, seconds: null, rpe: 7.5, skipped: false });
+  assert.deepEqual(allMoves(body)[0].sets[0], { reps: 8, weight_lb: 52.5, seconds: null, rpe: 7.5, skipped: false, swapped: false });
   assert.equal(allMoves(body)[1].notes, "slow");
   assert.deepEqual((await call("GET", `/users/${u}/workouts/${body.id}`)).body, body);
 });
@@ -308,4 +308,27 @@ test("volume counts planned rounds and logged sets for the coverage grid", async
   const cookie = await signIn(u.code);
   assert.equal((await call("GET", `/users/${u.id}/volume?from=2026-12-01&to=2026-12-20`, undefined, cookie)).status, 200);
   assert.equal((await call("GET", `/users/c/volume?from=2026-12-01&to=2026-12-20`, undefined, cookie)).status, 404);
+});
+
+test("a swap for pain is kept, and sets done as the swap stay out of last time", async () => {
+  const u = await person("Swap");
+  const list = `/users/${u}/workouts`;
+  const post = async (date, status, ...movements) => (await call("POST", list, { title: "W", status, workout_date: date, blocks: moves(...movements) })).body;
+  // An unknown swap is refused like an unknown movement.
+  assert.equal((await call("POST", list, { title: "W", status: "planned", workout_date: "2026-12-01",
+    blocks: moves({ slug: "a", swap_slug: "nope" }) })).status, 400);
+
+  // Set 1 as planned, then it hurt: sets 2 and 3 as the swap.
+  const done = await post("2026-12-08", "done", { slug: "a", swap_slug: "b", sets: [
+    { reps: 8, weight_lb: 45 }, { reps: 10, swapped: true }, { reps: 10, swapped: true }] });
+  const [a] = allMoves(done);
+  assert.deepEqual([a.swap_slug, a.swap_name], ["b", "Beta"]);
+  assert.deepEqual(a.sets.map(s => [s.reps, s.swapped]), [[8, false], [10, true], [10, true]]);
+
+  const next = await post("2026-12-15", "planned", { slug: "a", swap_slug: "b" }, { slug: "b" });
+  const [a2, b2] = allMoves(next);
+  assert.deepEqual(a2.last.sets.map(s => s.reps), [8]);
+  assert.equal(b2.last, null);   // B was only done as A's swap
+  // No swap: null, not the empty string.
+  assert.equal(allMoves(await post("2026-12-16", "planned", { slug: "a" }))[0].swap_slug, null);
 });

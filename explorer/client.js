@@ -9,11 +9,13 @@ let summaries = [];      // the workout list: summaries, no blocks or sets
 let w = null;            // the full workout open, loaded when it's opened
 let O = [];              // steps(w): every set in order
 let view = "overview", cur = 0, panel = "", flagOpen = false, building = null;
+let check = null;        // after the first set of an exercise with a swap: {o, rest}
 let saveNote = "";
 
 const LOGGED = ["straight", "superset", "circuit"];   // blocks with reps, load and RPE to log
 const view$ = () => $("#view");
 const pendingKey = x => `opt-pending-${person.id}-${x.id}`;
+const swapsKey = x => `opt-swaps-${person.id}-${x.id}`;
 
 // ---------- starting ----------
 async function start() {
@@ -73,6 +75,7 @@ async function open(id, v = "overview") {
       keep(w); queueSave(); tellMerged(merged.lost, kept.base, latest);
     }
   }
+  restoreSwaps(w);
   O = steps(w);
   const n = nextOpen(0);
   cur = n < 0 ? 0 : n;
@@ -93,12 +96,49 @@ function nextOpen(from) {
 const position = o => w.blocks.slice(0, o.bi).reduce((n, b) => n + b.movements.length, 0) + o.mi + 1;
 
 // Seconds in a hold or a timed dose: "30 sec", "20–30 s", "3 min" (the longest).
+const TIME = /(\d+)(?:\s*[–-]\s*(\d+))?\s*(s|secs?|seconds?|min|mins|minutes?)\b/i;
 function holdSeconds(text) {
-  const m = /(\d+)(?:\s*[–-]\s*(\d+))?\s*(s|secs?|seconds?|min|mins|minutes?)\b/i.exec(text || "");
+  const m = TIME.exec(text || "");
   if (!m) return 0;
   const n = Number(m[2] || m[1]);
   return /^m/i.test(m[3]) ? n * 60 : n;
 }
+
+// The timed parts of a dose, in order: intervals ("1 min hard / 1 min easy × 4",
+// with the RPE written the same way, "8 / 2"), a hold on each side
+// ("30–40 s / side"), or one hold ("2 min"). Empty if the dose isn't timed.
+function phasesOf(mv) {
+  const text = mv.reps || "";
+  const iv = /^(.+\/.+?)\s*[×x]\s*(\d+)\s*$/i.exec(text);
+  if (iv) {
+    const parts = iv[1].split("/"), rpes = (mv.rpe || "").split("/").map(r => r.trim());
+    const one = parts.map((part, k) => ({
+      secs: holdSeconds(part),
+      label: [part.replace(TIME, "").trim(), rpes.length === parts.length && rpes[k] ? `RPE ${rpes[k]}` : ""].filter(Boolean).join(" · "),
+    }));
+    const n = Number(iv[2]);
+    if (one.every(x => x.secs) && n >= 1 && n <= 50) {
+      return Array.from({ length: n }, (_, r) => one.map(x => ({ ...x, round: r + 1, of: n }))).flat();
+    }
+  }
+  const secs = holdSeconds(text);
+  if (!secs) return [];
+  if (/\b(side|each)\b/i.test(text)) return [{ secs, label: "First side" }, { secs: 5, label: "Switch sides", gap: true }, { secs, label: "Second side" }];
+  return [{ secs, label: "" }];
+}
+const bySide = ph => ph.length === 3 && !!ph[1].gap;
+// What a finished timer logs: the seconds on each side, or the whole time.
+const timedSeconds = ph => bySide(ph) ? ph[0].secs : ph.reduce((n, x) => n + x.secs, 0);
+const timerPlan = ph => ph[0].of
+  ? `${ph.filter(x => x.round === 1).map(x => `${clock(x.secs)} ${x.label.split(" · ")[0]}`).join(" / ")}, ${ph[0].of} rounds`
+  : `${clock(ph[0].secs)} each side · 5 s to switch`;
+const cap1 = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+
+// ---------- the coach's swap for pain ----------
+// Once the client switches, the rest of the exercise's sets are done as the swap.
+const usingSwap = mv => !!mv.swap_slug && (mv._swap ?? !!mv.sets.filter(isLogged).at(-1)?.swapped);
+const swappedNow = o => { const s = setOf(o); return isLogged(s) ? !!s.swapped : usingSwap(o.mv); };
+const shown = o => swappedNow(o) ? { slug: o.mv.swap_slug, name: o.mv.swap_name } : { slug: o.mv.slug, name: o.mv.name };
 
 // Logging o finishes a round that's followed by rest.
 function restAfter(o) {
@@ -183,7 +223,7 @@ function tellMerged(lost, base, latest) {
 // Swap in a newer copy of the open workout, staying on the same set.
 function adopt(next) {
   const before = O, from = flat(w), pairs = matchMovements(from, flat(next));
-  w = next; O = steps(w);
+  w = next; restoreSwaps(w); O = steps(w);
   const moved = o => {
     const mv = o && flat(w)[pairs.indexOf(from.indexOf(o.mv))];
     return mv ? O.findIndex(x => x.mv === mv && x.round === o.round) : -1;
@@ -193,6 +233,7 @@ function adopt(next) {
   cur = at >= 0 ? at : Math.max(0, nextOpen(0));
   if (rest) { const r = moved(rest.o); if (r < 0) { stopRest(); rest = null; } else rest.o = O[r]; }
   if (hold) { const h = moved(before[hold.i]); if (h < 0) stopHold(); else hold.i = h; }
+  if (check) { const c = moved(check.o); if (c < 0) check = null; else check.o = O[c]; }
   if (building || view === "history") return;
   // Don't wipe what's being typed unless the exercises themselves changed.
   if (sameSteps && document.activeElement?.matches("#view input, #view textarea")) progress();
@@ -209,7 +250,7 @@ function show(v) {
   $("#hd").hidden = !hasWorkout;
   $("#nav").hidden = false;
   for (const b of $$("nav.bot button")) {
-    b.setAttribute("aria-current", b.dataset.v === (v === "rest" ? "train" : v) ? "page" : "false");
+    b.setAttribute("aria-current", b.dataset.v === (v === "rest" || v === "check" ? "train" : v) ? "page" : "false");
     b.disabled = !w && b.dataset.v !== "history";
   }
   if (hasWorkout) {
@@ -222,6 +263,7 @@ function show(v) {
   else if (v === "history" || !w) drawHistory();
   else if (v === "train") drawTrain();
   else if (v === "rest") drawRest();
+  else if (v === "check") drawCheck();
   else if (v === "review") drawReview();
   else drawOverview();
 }
@@ -238,34 +280,39 @@ function progress() {
 function drawTrain() {
   if (!O.length) return show("overview");
   if (cur < 0 || cur >= O.length) cur = 0;
-  const o = O[cur], { b, mv } = o, cat = catalogue.bySlug[mv.slug] ?? {}, s = setOf(o);
+  const o = O[cur], { b, mv } = o, now = shown(o), swapped = swappedNow(o), cat = catalogue.bySlug[now.slug] ?? {}, s = setOf(o);
   const sib = alternates(b), logs = LOGGED.includes(b.kind);
   const right = b.rounds > 1 ? `${sib ? "Round" : "Set"} ${o.round} of ${b.rounds}`
     : b.movements.length > 1 ? `${o.mi + 1} of ${b.movements.length}` : "";
   const tabs = sib ? `<div class="tabs2" role="tablist">${b.movements.map((m, mi) => {
     const t = O.find(x => x.bi === o.bi && x.mi === mi && x.round === o.round);
-    return `<button type="button" role="tab" data-step="${t.i}" aria-selected="${mi === o.mi}" class="${mi === o.mi ? "sel" : ""} ${isDone(t) ? "ok" : ""}">${LETTERS[mi]} · ${esc(m.name)}</button>`;
+    return `<button type="button" role="tab" data-step="${t.i}" aria-selected="${mi === o.mi}" class="${mi === o.mi ? "sel" : ""} ${isDone(t) ? "ok" : ""}">${LETTERS[mi]} · ${esc(shown(t).name)}</button>`;
   }).join("")}</div>` : "";
-  const chips = [mv.reps && repsText(mv.reps), mv.tempo && `Tempo ${mv.tempo}`, mv.rpe && `RPE ${mv.rpe}`,
-    mv.load, mv.target].filter(Boolean);
+  // The coach's tempo, load and cue are for their exercise, not the swap.
+  const chips = [mv.reps && repsText(mv.reps), !swapped && mv.tempo && `Tempo ${mv.tempo}`, mv.rpe && `RPE ${mv.rpe}`,
+    !swapped && mv.load, !swapped && mv.target].filter(Boolean);
   const how = `${cat.form?.length ? `<ol>${cat.form.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
     ${cat.video_url ? `<a href="${esc(cat.video_url)}" target="_blank" rel="noopener">${ICON.play}Watch: ${esc(cat.video_title || "demo")}</a>` : ""}
-    <a href="/#/movements/${encodeURIComponent(mv.slug)}" target="_blank">More in the movement library</a>`;
+    <a href="/#/movements/${encodeURIComponent(now.slug)}" target="_blank">More in the movement library</a>`;
   const why = [cat.description, cat.stimulus].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("") || "<p>Your coach picked this for today's session.</p>";
   const nx = O.find(p => p.i > o.i && !setOf(p));
-  const after = restAfter(o) && !isDone(o) ? "Rest" : nx ? nx.mv.name : "Review";
+  const after = restAfter(o) && !isDone(o) ? "Rest" : nx ? shown(nx).name : "Review";
   const nextBlock = O.find(p => p.bi > o.bi)?.b;
-  const secs = holdSeconds(mv.reps);
+  const ph = phasesOf(mv), timer = ph.length ? `<button class="tmr" type="button" data-do="hold" id="tmb"></button>` : "";
+  const last = swapped ? null : mv.last;
   let act;
   if (logs) {
-    const sameEarlier = mv.sets.slice(0, o.round - 1).filter(x => x && !x.skipped).at(-1);
-    const planned = Number((mv.load.match(/\d+(?:\.\d+)?/g) || []).at(-1));
-    const lastMax = mv.last && Math.max(...mv.last.sets.map(x => x.weight_lb ?? 0));
+    const sameEarlier = mv.sets.slice(0, o.round - 1).filter(x => isLogged(x) && !!x.swapped === swapped).at(-1);
+    const planned = swapped ? 0 : Number((mv.load.match(/\d+(?:\.\d+)?/g) || []).at(-1));
+    const lastMax = last && Math.max(...last.sets.map(x => x.weight_lb ?? 0));
     const loadGuess = sameEarlier?.weight_lb ?? (planned || lastMax || "");
     const bodyweight = cat.load_type === "bodyweight" && !planned;
-    act = `${mv.last ? `<div class="last"><span>Last time · ${shortDate(mv.last.workout_date)}</span><b>${esc(setsLine(mv.last.sets))}</b></div>` : ""}
+    const side = /side/i.test(mv.reps) ? " / side" : "";
+    act = `${last ? `<div class="last"><span>Last time · ${shortDate(last.workout_date)}</span><b>${esc(setsLine(last.sets))}</b></div>` : ""}
+      ${timer}
       <div class="ins">
-        <label>Reps${/side/i.test(mv.reps) ? " / side" : ""}<input id="in-r" inputmode="numeric" autocomplete="off" placeholder="${esc((mv.reps.match(/\d+(?:\s*[–-]\s*\d+)?/) || [""])[0])}" value="${esc(s?.reps ?? "")}"></label>
+        ${ph.length ? `<label>Seconds${side}<input id="in-s" inputmode="numeric" autocomplete="off" placeholder="${timedSeconds(ph)}" value="${esc(s?.seconds ?? "")}"></label>`
+          : `<label>Reps${side}<input id="in-r" inputmode="numeric" autocomplete="off" placeholder="${esc((mv.reps.match(/\d+(?:\s*[–-]\s*\d+)?/) || [""])[0])}" value="${esc(s?.reps ?? "")}"></label>`}
         ${bodyweight ? `<label>Load<span class="bw">Body weight</span></label>`
           : `<label>Load (lb)<input id="in-l" inputmode="decimal" autocomplete="off" placeholder="lb" value="${esc(s ? s.weight_lb ?? "" : loadGuess)}"></label>`}
         <label>RPE<input id="in-e" inputmode="decimal" autocomplete="off" placeholder="${esc(mv.rpe || "1–10")}" value="${esc(s?.rpe ?? "")}"></label>
@@ -275,7 +322,7 @@ function drawTrain() {
       <div class="foot" style="padding:0"><button class="lnk m" type="button" data-do="skip">${isSkip(o) ? "Unskip this set" : "Skip this set"}</button>
         ${isDone(o) ? `<button class="lnk m" type="button" data-do="undo">Undo log</button>` : ""}</div>`;
   } else {
-    act = `${secs ? `<button class="tmr" type="button" data-do="hold" id="tmb"></button>` : ""}
+    act = `${timer}
       <button class="big${isDone(o) ? " alt" : ""}" type="button" data-do="done">${isDone(o) ? "Done ✓ · go to next" : `Done → ${esc(after)}`}</button>
       ${isDone(o) ? "" : `<div class="foot" style="padding:0"><button class="lnk m" type="button" data-do="skip">${isSkip(o) ? "Unskip" : "Skip"}</button></div>`}`;
   }
@@ -283,9 +330,12 @@ function drawTrain() {
     ? `<button class="strip" type="button" data-do="restpreview"><span><b>${b.rest_min_s != null ? esc(restText(b).replace("rest", "Rest")) : "Rest as needed"}</b> after this ${sib ? "round" : "set"} · timer opens when you log ${sib ? LETTERS[b.movements.length - 1] : "the set"}</span><span>Preview</span></button>` : "";
   view$().innerHTML = `<div class="card">
     <div class="lab"><span>${esc(KIND[b.kind])}${b.title && b.title !== KIND[b.kind] ? ` · ${esc(b.title)}` : ""}</span><span>${right}</span></div>${tabs}
-    <div class="ex"><h2>${esc(mv.name)}</h2>${chips.length ? `<div class="chips">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
-      ${muscleDiagram(mv.slug)}
-      ${mv.cue ? `<div class="cue"><div class="h">${ICON.cue}COACH'S CUE</div><p>${esc(mv.cue)}</p></div>` : ""}
+    <div class="ex"><h2>${esc(now.name)}</h2>${chips.length ? `<div class="chips">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
+      ${muscleDiagram(now.slug)}
+      ${mv.cue && !swapped ? `<div class="cue"><div class="h">${ICON.cue}COACH'S CUE</div><p>${esc(mv.cue)}</p></div>` : ""}
+      ${mv.swap_slug ? swapped
+        ? `<div class="swp on"><span>Switched to this for pain, instead of <b>${esc(mv.name)}</b>. Same reps; see <b>How to do it</b> for form.</span>${isLogged(s) ? "" : `<button class="lnk" type="button" data-do="swapoff">Go back</button>`}</div>`
+        : `<div class="swp"><span>Hurts? Your coach's swap is <b>${esc(mv.swap_name)}</b>.</span>${isLogged(s) ? "" : `<button class="lnk" type="button" data-do="swapon">Switch</button>`}</div>` : ""}
       ${mv.notes ? `<p class="muted" style="font-size:14px">${esc(mv.notes)}</p>` : ""}
       <div class="pl"><button type="button" data-panel="why" aria-expanded="${panel === "why"}">Why this exercise</button>
         <button type="button" data-panel="how" aria-expanded="${panel === "how"}">How to do it</button></div>
@@ -323,27 +373,72 @@ function logSet() {
   const set = {
     reps: field("#in-r", { max: 10000, integer: true }),
     weight_lb: field("#in-l", { max: 5000 }),
-    seconds: null,
+    seconds: field("#in-s", { max: 86400, integer: true }),
     rpe: field("#in-e", { min: 1, max: 10 }),
     skipped: false,
+    swapped: swappedNow(o),
   };
-  const wrong = [set.reps === undefined && "reps as a whole number", set.weight_lb === undefined && "load in lb",
-    set.rpe === undefined && "RPE from 1 to 10"].filter(Boolean);
+  const wrong = [set.reps === undefined && "reps as a whole number", set.seconds === undefined && "seconds as a whole number",
+    set.weight_lb === undefined && "load in lb", set.rpe === undefined && "RPE from 1 to 10"].filter(Boolean);
   if (wrong.length) { const p = $("#problem"); p.hidden = false; p.textContent = `Enter ${wrong.join(", ")}.`; return; }
   o.mv.sets[o.round - 1] = set;
+  if (hold?.i === o.i) stopHold();
   changed();
-  if (!was && restAfter(o)) return openRest(o);
+  const rests = !was && restAfter(o);
+  // The first set of an exercise with a swap: ask whether it hurt.
+  if (!was && o.mv.swap_slug && !set.swapped && o.mv.sets.filter(isLogged).length === 1) {
+    check = { o, rest: rests };
+    return show("check");
+  }
+  if (rests) return openRest(o);
   advance();
 }
 
 function markDone() {
   const o = O[cur];
   if (!isDone(o)) {
-    o.mv.sets[o.round - 1] = { reps: null, weight_lb: null, seconds: hold?.i === o.i ? holdSeconds(o.mv.reps) : null, rpe: null, skipped: false };
+    o.mv.sets[o.round - 1] = { reps: null, weight_lb: null, seconds: hold?.i === o.i ? timedSeconds(hold.ph) : null, rpe: null, skipped: false, swapped: swappedNow(o) };
     changed();
   }
   stopHold();
   advance();
+}
+
+// ---------- pain check after the first set of an exercise with a swap ----------
+function drawCheck() {
+  if (!check) return show("train");
+  const { o } = check, { mv } = o;
+  view$().innerHTML = `<div class="card">
+    <div class="lab"><span>Quick check · ${esc(mv.name)}</span><span>Set ${o.round} logged</span></div>
+    <h2 class="q">Any pain in that set?</h2>
+    <p class="muted">If it hurt, do <b>${esc(mv.swap_name)}</b> for the rest of today instead. Your coach set this swap and will see that you used it.</p>
+    <button class="big" type="button" data-do="checkno">No pain · keep going</button>
+    <button class="big alt" type="button" data-do="checkyes">It hurt · switch to ${esc(mv.swap_name)}</button></div>`;
+}
+function endCheck() {
+  const c = check; check = null;
+  if (!c) return show("train");
+  if (c.rest) return openRest(c.o);
+  cur = c.o.i; advance();
+}
+function switchSwap(o, on, hurt) {
+  o.mv._swap = on;
+  // Remembered on this phone until a set logged as the swap says so itself.
+  if (!preview) try { localStorage.setItem(swapsKey(w), JSON.stringify(flat(w).map(m => [m.slug, m._swap ?? null]))); } catch { /* storage off */ }
+  if (hurt) {
+    w.pain_flags.push({ position: position(o), note: `Hurt during ${o.mv.name} (set ${o.round}), so switched to ${o.mv.swap_name}.`,
+      severity: null, created_at: new Date().toISOString().slice(0, 19) + "Z" });
+    changed();
+  } else if (!preview) keep(w);
+}
+
+function restoreSwaps(x) {
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(swapsKey(x)) || "null"); } catch { /* storage off */ }
+  if (!Array.isArray(kept)) return;
+  const list = flat(x);
+  if (kept.length !== list.length || kept.some(([slug], i) => slug !== list[i].slug)) return;
+  kept.forEach(([, on], i) => { if (on != null) list[i]._swap = on; });
 }
 
 // ---------- rest timer ----------
@@ -389,8 +484,8 @@ function drawRest() {
       <button type="button" data-do="restpause">${rest.paused ? "Resume" : "Pause"}</button>
       <button type="button" data-do="restmore" ${b.rest_min_s != null ? "" : "disabled"}>+15s</button></div>
     <div class="box"><div class="h">THIS ${sib ? "ROUND" : "SET"}</div>
-      ${round.map(([mi, m]) => `<div><span>${sib ? `${LETTERS[mi]} · ` : ""}${esc(m.name)}</span><b>${esc(setText(m.sets[o.round - 1]))}</b></div>`).join("")}</div>
-    <div class="foot" style="padding:0"><div>Next · <b>${sib ? "Round" : "Set"} ${o.round + 1} · ${esc(first.name)}${nextLoad ? ` ${nextLoad} lb` : ""}</b></div></div>
+      ${round.map(([mi, m]) => `<div><span>${sib ? `${LETTERS[mi]} · ` : ""}${esc(m.sets[o.round - 1]?.swapped ? m.swap_name : m.name)}</span><b>${esc(setText(m.sets[o.round - 1]))}</b></div>`).join("")}</div>
+    <div class="foot" style="padding:0"><div>Next · <b>${sib ? "Round" : "Set"} ${o.round + 1} · ${esc(usingSwap(first) ? first.swap_name : first.name)}${nextLoad ? ` ${nextLoad} lb` : ""}</b></div></div>
     <button class="big" type="button" data-do="restskip">${rest.preview ? "Back to set" : `Skip rest · start ${sib ? "round" : "set"} ${o.round + 1}`}</button></div>
     <p class="note">${b.rest_min_s != null ? `Beeps at ${b.rest_min_s}s and ${b.rest_max_s}s while this page is open.` : "Counts up so you can see how long you've rested."}</p>`;
   clearInterval(restTick); restTick = setInterval(tickRest, 250);
@@ -420,28 +515,47 @@ function beep(freq = 880, secs = 0.15) {
   try { navigator.vibrate?.(Math.round(secs * 1000)); } catch { /* no vibration */ }
 }
 
-// ---------- hold timer for timed warm-up and cooldown work ----------
+// ---------- timer for timed work: holds, each side, intervals ----------
+// hold: {i: the step, ph: its phases, k: the phase now, left: seconds left in
+// it, tick, end, beeped: the last countdown second beeped}
 let hold = null;
 function holdLabel() {
   const b = $("#tmb");
   if (!b) return;
-  const o = O[cur], secs = holdSeconds(o.mv.reps);
-  if (hold?.i === o.i) { b.classList.add("on"); b.textContent = `${hold.tick ? "Pause" : "Resume"} · ${clock(hold.left)}`; }
-  else { b.classList.remove("on"); b.textContent = `Start ${clock(secs)} timer`; }
+  const o = O[cur], ph = phasesOf(o.mv);
+  if (hold?.i === o.i) {
+    const x = hold.ph[hold.k];
+    b.classList.add("on");
+    b.innerHTML = `<b>${esc(cap1(x.label) || "Timer")}${x.of ? ` · round ${x.round} of ${x.of}` : ""} · ${clock(hold.left)}</b>
+      <span>${hold.tick ? "Tap to pause" : "Paused · tap to resume"}</span>`;
+  } else {
+    b.classList.remove("on");
+    b.innerHTML = `<b>Start ${clock(ph.reduce((n, x) => n + x.secs, 0))} timer</b>${ph.length > 1 ? `<span>${esc(timerPlan(ph))}</span>` : ""}`;
+  }
 }
 function stopHold() { if (hold) clearInterval(hold.tick); hold = null; holdLabel(); }
 function runHold() {
   hold.end = Date.now() + hold.left * 1000;
   hold.tick = setInterval(() => {
     hold.left = (hold.end - Date.now()) / 1000;
-    if (hold.left <= 0) {
-      const o = O[hold.i];
-      beep(880, 0.5); clearInterval(hold.tick); hold = null;
-      if (!isDone(o)) { o.mv.sets[o.round - 1] = { reps: null, weight_lb: null, seconds: holdSeconds(o.mv.reps), rpe: null, skipped: false }; changed(); }
-      if (view === "train" && cur === o.i) drawTrain();
-      return;
+    while (hold.left <= 0 && hold.k < hold.ph.length - 1) {   // on to the next phase
+      hold.k++; hold.end += hold.ph[hold.k].secs * 1000; hold.left = (hold.end - Date.now()) / 1000; hold.beeped = 0;
+      beep(880, 0.35);
     }
-    holdLabel();
+    if (hold.left > 0) {
+      const s = Math.ceil(hold.left);
+      if (hold.ph.length > 1 && s <= 3 && s !== hold.beeped) { hold.beeped = s; beep(520, 0.08); }
+      return holdLabel();
+    }
+    const o = O[hold.i], secs = timedSeconds(hold.ph);
+    beep(880, 0.6); clearInterval(hold.tick); hold = null;
+    if (LOGGED.includes(o.b.kind)) {
+      const el = view === "train" && cur === o.i ? $("#in-s") : null;
+      if (el && !el.value) el.value = secs;
+      return holdLabel();
+    }
+    if (!isDone(o)) { o.mv.sets[o.round - 1] = { reps: null, weight_lb: null, seconds: secs, rpe: null, skipped: false, swapped: swappedNow(o) }; changed(); }
+    if (view === "train" && cur === o.i) drawTrain();
   }, 250);
   holdLabel();
 }
@@ -452,7 +566,8 @@ function toggleHold() {
     return;
   }
   stopHold();
-  hold = { i: o.i, left: holdSeconds(o.mv.reps), tick: 0 };
+  const ph = phasesOf(o.mv);
+  hold = { i: o.i, ph, k: 0, left: ph[0].secs, tick: 0, beeped: 0 };
   runHold();
 }
 
@@ -474,7 +589,7 @@ function drawOverview() {
           const mine = all.filter(o => o.mi === mi), dn = mine.filter(isDone).length, first = mine.find(o => !setOf(o)) ?? mine[0];
           const detail = [b.rounds > 1 && mv.reps ? `${b.rounds} × ${mv.reps}` : mv.reps, mv.tempo && `tempo ${mv.tempo}`, mv.load].filter(Boolean).join(" · ");
           return `<button type="button" class="it${dn === mine.length ? " ok" : ""}${O[cur]?.bi === bi && O[cur]?.mi === mi ? " cur" : ""}" data-start="${first.i}">
-            <span class="tag">${alternates(b) ? LETTERS[mi] : mi + 1}</span><span class="t"><b>${esc(mv.name)}</b><span>${esc(detail)}</span></span>
+            <span class="tag">${alternates(b) ? LETTERS[mi] : mi + 1}</span><span class="t"><b>${esc(usingSwap(mv) ? mv.swap_name : mv.name)}</b><span>${esc(usingSwap(mv) ? `Swapped for ${mv.name}${mv.reps ? ` · ${b.rounds > 1 ? `${b.rounds} × ` : ""}${mv.reps}` : ""}` : detail)}</span></span>
             <span class="n">${dn}/${mine.length} ›</span></button>`;
         }).join("")}</div>`;
     }).join("")}
@@ -493,7 +608,8 @@ function drawReview() {
         const skipped = shown.some(s => s?.skipped);
         const text = LOGGED.includes(b.kind) ? shown.map(shortSet).join(", ")
           : shown.every(s => s && !s.skipped) ? "Done" : shown.some(s => s && !s.skipped) ? "Part done" : skipped ? "Skipped" : "Not done";
-        return `<div class="sum${skipped ? " k" : ""}"><span>${esc(mv.name)}</span><span>${esc(text)}</span></div>`;
+        const name = mv.sets.some(x => x?.swapped) ? `${mv.name} → ${mv.swap_name} (⇄)` : mv.name;
+        return `<div class="sum${skipped ? " k" : ""}"><span>${esc(name)}</span><span>${esc(text)}</span></div>`;
       }).join("")}</div>`).join("")}
     ${flags.length ? `<div class="card"><div class="lab"><span>Pain flags</span></div>${flags.map((f, i) => `<div class="sum k"><span>${esc(f.position ? names[f.position - 1] : "General")}${f.severity != null ? ` · ${f.severity}/10` : ""}</span>
       <span>${esc(f.note)} ${preview || w.status === "done" ? "" : `<button class="lnk m" type="button" data-unflag="${i}" aria-label="Remove this flag">Remove</button>`}</span></div>`).join("")}</div>` : ""}
@@ -546,6 +662,10 @@ const actions = {
   },
   undo() { const o = O[cur]; delete o.mv.sets[o.round - 1]; trimSets(o.mv); changed(); drawTrain(); },
   hold: toggleHold,
+  checkno: endCheck,
+  checkyes() { switchSwap(check.o, true, true); toast("Switched. Your coach will see it."); endCheck(); },
+  swapon() { const o = O[cur]; switchSwap(o, true, !w.pain_flags.some(f => f.position === position(o))); drawTrain(); },
+  swapoff() { switchSwap(O[cur], false, false); drawTrain(); },
   restpreview() { openRest(O[cur], true); },
   restskip: closeRest,
   restpause(el) {
@@ -613,7 +733,11 @@ document.addEventListener("click", async e => {
   unlockAudio();
   const d = el.dataset;
   try {
-    if (d.v) { if (d.v === "train" && rest) return show("rest"); building = null; show(d.v); return scrollTo(0, 0); }
+    if (d.v) {
+      if (d.v === "train" && check) return show("check");
+      if (d.v === "train" && rest) return show("rest");
+      building = null; show(d.v); return scrollTo(0, 0);
+    }
     if (d.start != null) { cur = +d.start; panel = ""; flagOpen = false; show("train"); return scrollTo(0, 0); }
     if (d.step != null) { cur = +d.step; panel = ""; return drawTrain(); }
     if (d.panel) { panel = panel === d.panel ? "" : d.panel; return drawTrain(); }
@@ -640,7 +764,7 @@ document.addEventListener("input", e => {
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
   if (e.target.id === "b-find") { e.preventDefault(); $("#b-found button")?.click(); }
-  else if (/^in-[rle]$/.test(e.target.id)) { e.preventDefault(); logSet(); }
+  else if (/^in-[rlse]$/.test(e.target.id)) { e.preventDefault(); logSet(); }
 });
 
 window.addEventListener("beforeunload", e => { if (saveTimer || saving) { save(); e.preventDefault(); } });

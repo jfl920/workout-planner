@@ -1094,5 +1094,58 @@
       "one arm cable row form",
       "half kneeling single arm cable row"
     ]
+  },
+  {
+    "slug": "dead-stop-dumbbell-row",
+    "name": "Dead-Stop Dumbbell Row",
+    "aliases": [
+      "Explosive Dumbbell Row",
+      "Speed Dumbbell Row",
+      "Dead Stop Row"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal pull",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell",
+      "kettlebell",
+      "bench"
+    ],
+    "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": ["transverse"]},
+    "description": "A one-arm row where the weight starts on the floor every rep and is pulled up as fast as possible. Resetting each rep means every pull starts from a stop, so it trains pulling power.",
+    "form": [
+      "Put one hand and knee on a bench, or brace a hand on it with feet staggered, back flat.",
+      "Set the dumbbell on the floor under your shoulder.",
+      "Pull it to your hip as fast as you can, elbow close to your side.",
+      "Lower it all the way back to the floor, let go of the tension, reset, then pull again."
+    ],
+    "mistakes": [
+      "Bouncing the weight off the floor",
+      "Twisting the torso to get the weight up",
+      "Going so heavy the pull is slow",
+      "Shrugging toward the ear"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary": [
+        "rear_delts",
+        "biceps"
+      ],
+      "stabilizer": [
+        "obliques",
+        "forearms",
+        "lower_back"
+      ]
+    },
+    "contraction": {
+      "emphasis": "plyometric",
+      "range": "full",
+      "stimulus": "Explosive concentric pull from a dead stop each rep, with no stretch reflex to help, then a controlled lowering."
+    }
   }
 ]

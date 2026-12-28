@@ -10,7 +10,7 @@ let w = null;                   // the session open: a full workout, or a new on
 let base = null;                // the session as it was last loaded or saved, to combine changes
 let dirty = false;
 let showDetails = false, editBlock = null;
-let lib = null;                 // the library panel: {mode: "add" | "swap", bi, mi, plane, region}
+let lib = null;                 // the library panel: {mode: "add" | "swap" | "pain", bi, mi, plane, region}
 let link = null;                // a sign-in link to show once: {id, url}
 let volumeRows = [];            // sets per movement for the coverage window (saved sessions)
 let cell = null;                // the coverage cell picked: {plane, region}
@@ -20,7 +20,8 @@ const app = $("#app");
 const PLANES = ["sagittal", "frontal", "transverse"];
 const AREAS = [["upper", "Upper"], ["lower", "Lower"], ["core", "Core"]];
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "";
-const blank = mv => ({ slug: mv.slug, name: mv.name, reps: "", tempo: "", rpe: "", load: "", cue: "", target: "", notes: "", sets: [], last: null });
+const blank = mv => ({ slug: mv.slug, name: mv.name, reps: "", tempo: "", rpe: "", load: "", cue: "", target: "", notes: "",
+  swap_slug: null, swap_name: null, sets: [], last: null });
 
 // ---------- starting ----------
 async function start() {
@@ -171,12 +172,15 @@ function block(b, bi) {
     const name = mv._was ? `<span class="was">${letter}${esc(mv._was)}</span><br><span class="new">${esc(mv.name)}</span>` : `<span class="nm">${letter}${esc(mv.name)}</span>`;
     const logged = mv.sets.filter(Boolean).length ? `<div class="logged">Logged: ${esc(Array.from(mv.sets, shortSet).join(", "))}</div>` : "";
     const pain = (flagged[pos] ?? []).map(f => `<div class="logged pain">⚑ ${esc(f.note)}</div>`).join("");
+    const hurts = mv.swap_slug ? `<div class="logged">If it hurts → <b>${esc(mv.swap_name)}</b>
+      <button class="lnk" type="button" data-do="painswap">Change</button> · <button class="lnk" type="button" data-do="nopainswap" aria-label="No swap for ${esc(mv.name)}">Remove</button></div>`
+      : `<div class="logged"><button class="lnk m" type="button" data-do="painswap" aria-label="Set what ${esc(mv.name)} switches to if it hurts">+ If it hurts…</button></div>`;
     const cellIn = (k, ph, max, cls = "") => `<td data-l="${k === "rpe" ? "RPE" : cap(k)}" class="${cls ? "cuec-td" : ""}">${cls
       ? `<textarea class="cell ${cls}" data-f="${k}" rows="2" placeholder="${ph}" maxlength="${max}" aria-label="${esc(mv.name)}: ${k}">${esc(mv[k])}</textarea>`
       : `<input class="cell" data-f="${k}" value="${esc(mv[k])}" placeholder="${ph}" maxlength="${max}" aria-label="${esc(mv.name)}: ${k}">`}</td>`;
-    return `<tr data-bi="${bi}" data-mi="${mi}" class="${lib?.mode === "swap" && lib.bi === bi && lib.mi === mi ? "picked" : ""}">
+    return `<tr data-bi="${bi}" data-mi="${mi}" class="${lib && lib.mode !== "add" && lib.bi === bi && lib.mi === mi ? "picked" : ""}">
       <td><div class="ex"><div>${name}</div><div class="tools">
-        <button type="button" data-do="swap" aria-label="Swap ${esc(mv.name)}">${ICON.swap}Swap</button></div></div>${logged}${pain}</td>
+        <button type="button" data-do="swap" aria-label="Swap ${esc(mv.name)}">${ICON.swap}Swap</button></div></div>${hurts}${logged}${pain}</td>
       ${cellIn("reps", "–", 40)}${cellIn("tempo", "–", 20)}${cellIn("rpe", "–", 20)}${cellIn("load", "–", 40)}${cellIn("cue", "Add a cue", 300, "cuec")}
       <td class="rowtools"><button type="button" data-do="up" aria-label="Move ${esc(mv.name)} up" ${mi ? "" : "disabled"}>↑</button><button type="button" data-do="down" aria-label="Move ${esc(mv.name)} down" ${mi < b.movements.length - 1 ? "" : "disabled"}>↓</button><button type="button" data-do="remove" aria-label="Remove ${esc(mv.name)}">×</button></td></tr>`;
   }).join("");
@@ -209,21 +213,23 @@ function lastDone() {
 }
 
 function library() {
-  const b = w.blocks[lib.bi], mv = lib.mode === "swap" ? b.movements[lib.mi] : null;
+  const b = w.blocks[lib.bi], mv = lib.mode === "add" ? null : b.movements[lib.mi];
   const cat = mv && catalogue.bySlug[mv.slug];
   const planes = cat ? [...cat.planes.moves.map(p => `moves ${p}`), ...cat.planes.resists.map(p => `resists ${p}`)] : [];
-  const title = mv ? `Swap ${alternates(b) ? `${LETTERS[lib.mi]} · ` : ""}${esc(mv.name)}` : `Add to ${esc(b.title || KIND[b.kind])}`;
+  const title = lib.mode === "pain" ? `If ${esc(mv.name)} hurts, switch to…`
+    : mv ? `Swap ${alternates(b) ? `${LETTERS[lib.mi]} · ` : ""}${esc(mv.name)}` : `Add to ${esc(b.title || KIND[b.kind])}`;
   const why = cat ? `Matching: ${[cat.pattern, ...planes, cat.equipment.join(", ")].filter(Boolean).join(" · ")}`
     : lib.plane ? `Showing ${lib.plane}-plane ${lib.region === "core" ? "core" : `${lib.region} body`} exercises first` : "";
   return `<div class="lib" id="lib"><div class="hdr"><b>${title}</b><span>${esc(why)}</span></div>
     <label>Search library<input id="lib-q" type="search" autocomplete="off" placeholder="Search by name, muscle, pattern or equipment"></label>
     <div class="opts" id="lib-opts">${libraryOptions("")}</div>
-    <div class="foot2"><span>${mv ? "Reps, tempo and RPE carry over; set the load and cue for the new exercise." : "Pick one to add it to the end of this block."}</span>
+    <div class="foot2"><span>${lib.mode === "pain" ? `${esc(person.name)} can switch to it during the workout if ${esc(mv.name)} hurts; the app asks after the first set, and you'll see which sets were swapped.`
+      : mv ? "Reps, tempo and RPE carry over; set the load and cue for the new exercise." : "Pick one to add it to the end of this block."}</span>
       <button class="lnk" type="button" data-do="closelib">Close</button></div></div>`;
 }
 
 function libraryOptions(q) {
-  const b = w.blocks[lib.bi], mv = lib.mode === "swap" ? b.movements[lib.mi] : null, cat = mv && catalogue.bySlug[mv.slug];
+  const b = w.blocks[lib.bi], mv = lib.mode === "add" ? null : b.movements[lib.mi], cat = mv && catalogue.bySlug[mv.slug];
   const has = (m, plane) => m.planes.moves.includes(plane) || m.planes.resists.includes(plane);
   const inArea = (m, area) => m.body_region === area || (m.body_region === "full" && area !== "core");
   const rankBy = cat ? m => m.slug === cat.slug ? 9 : m.pattern === cat.pattern ? 0
@@ -241,6 +247,15 @@ function libraryOptions(q) {
 function pick(slug) {
   const m = catalogue.bySlug[slug];
   const b = w.blocks[lib.bi];
+  if (lib.mode === "pain") {
+    const mv = b.movements[lib.mi];
+    if (m.slug === mv.slug) return toast("Pick a different exercise to switch to.");
+    Object.assign(mv, { swap_slug: m.slug, swap_name: m.name });
+    const { bi, mi } = lib;
+    lib = null; touched(); render();
+    $(`tr[data-bi="${bi}"][data-mi="${mi}"] textarea[data-f="cue"]`)?.focus();
+    return;
+  }
   if (lib.mode === "swap") {
     const old = b.movements[lib.mi];
     b.movements[lib.mi] = { ...blank(m), reps: old.reps, tempo: old.tempo, rpe: old.rpe, target: old.target, _was: old._was ?? old.name };
@@ -425,6 +440,8 @@ const actions = {
   },
   addex(el) { lib = { mode: "add", bi: blockOf(el) }; render(); $("#lib-q").focus(); },
   swap(el) { const [bi, mi] = rowOf(el); lib = { mode: "swap", bi, mi }; render(); $("#lib-q").focus(); },
+  painswap(el) { const [bi, mi] = rowOf(el); lib = { mode: "pain", bi, mi }; render(); $("#lib-q").focus(); },
+  nopainswap(el) { const [bi, mi] = rowOf(el); Object.assign(w.blocks[bi].movements[mi], { swap_slug: null, swap_name: null }); touched(); render(); },
   closelib() { lib = null; render(); },
   up(el) { moveRow(el, -1); },
   down(el) { moveRow(el, 1); },

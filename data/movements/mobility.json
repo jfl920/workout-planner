@@ -577,5 +577,99 @@
       "Knee to Wall Test",
       "Knee to Wall Stretch"
     ]
+  },
+  {
+    "slug": "90-90-hip-stretch",
+    "name": "90/90 Hip Stretch",
+    "aliases": [
+      "Seated 90/90 Stretch",
+      "Supported 90/90",
+      "90-90 Hip Stretch"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["transverse"], "resists": []},
+    "description": "Sitting with the front leg and back leg each bent to 90 degrees, you hold the position and lean gently over the front shin. It stretches the hip into external rotation on the front side and internal rotation on the back side.",
+    "form": [
+      "Sit on a folded mat or cushion, front leg bent 90 degrees in front of you, back leg bent 90 degrees out to the side.",
+      "Put your hands behind you for support and sit tall.",
+      "Lean your chest gently over the front shin until you feel a stretch in the hip, and breathe.",
+      "Hold, then come up and switch sides.",
+      "Less support as it gets easier: hands closer, then hands off."
+    ],
+    "mistakes": [
+      "Rounding the back to get lower",
+      "Forcing the knee down",
+      "Holding the breath",
+      "Pushing into pain"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes@str"
+      ],
+      "secondary": [
+        "glute_med@str",
+        "adductors@str"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A held stretch of the hip rotators and glutes at end range, on both sides of the pelvis at once."
+    },
+    "video_query": "90 90 hip stretch"
+  },
+  {
+    "slug": "diaphragmatic-breathing",
+    "name": "Diaphragmatic Breathing",
+    "aliases": [
+      "Belly Breathing",
+      "Relaxed Breathing",
+      "Crocodile Breathing"
+    ],
+    "body_region": "core",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": [], "resists": []},
+    "description": "Slow breathing into the belly and lower ribs, lying or sitting. It brings the heart rate down after training and relaxes the neck and shoulders.",
+    "form": [
+      "Lie on your back with knees bent, or sit tall, one hand on your chest and one on your belly.",
+      "Breathe in through your nose for about 4 seconds, letting the belly and lower ribs expand.",
+      "Breathe out slowly through your mouth for about 6 seconds.",
+      "Keep the chest and shoulders still and relaxed."
+    ],
+    "mistakes": [
+      "Lifting the chest and shoulders to breathe",
+      "Breathing faster than the count",
+      "Forcing the breath out"
+    ],
+    "muscles": {
+      "primary": [
+        "deep_core"
+      ],
+      "secondary": [
+        "abs"
+      ],
+      "stabilizer": []
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "mid",
+      "stimulus": "Low-effort breathing that works the diaphragm and deep core and lowers the heart rate."
+    }
   }
 ]
