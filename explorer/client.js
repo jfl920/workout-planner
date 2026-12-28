@@ -292,7 +292,9 @@ function drawTrain() {
   const chips = [mv.reps && repsText(mv.reps), !swapped && mv.tempo && `Tempo ${mv.tempo}`, mv.rpe && `RPE ${mv.rpe}`,
     !swapped && mv.load, !swapped && mv.target].filter(Boolean);
   const how = `${cat.form?.length ? `<ol>${cat.form.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
-    ${cat.video_url ? `<a href="${esc(cat.video_url)}" target="_blank" rel="noopener">${ICON.play}Watch: ${esc(cat.video_title || "demo")}</a>` : ""}
+    ${cat.video_url ? `<a href="${esc(cat.video_url)}" target="_blank" rel="noopener">${ICON.play}Watch: ${esc(cat.video_title || "demo")}</a>`
+      // No checked video yet: a YouTube search for it.
+      : `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${now.name} exercise form`)}" target="_blank" rel="noopener">${ICON.play}Find a demo on YouTube</a>`}
     <a href="/#/movements/${encodeURIComponent(now.slug)}" target="_blank">More in the movement library</a>`;
   const why = [cat.description, cat.stimulus].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("") || "<p>Your coach picked this for today's session.</p>";
   const nx = O.find(p => p.i > o.i && !setOf(p));
