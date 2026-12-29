@@ -5,7 +5,7 @@
   // Static files; /api/* always goes to the Worker.
   "assets": { "directory": "explorer", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "d1_databases": [
-    // The id is a placeholder until the Cloudflare database exists. Local runs don't use it.
-    { "binding": "DB", "database_name": "workout-app", "database_id": "local", "migrations_dir": "migrations" }
+    // The live database. Local runs (npm run dev, npm test) use a local copy under .wrangler/.
+    { "binding": "DB", "database_name": "workout-app", "database_id": "a20f4dc5-29da-4263-af5d-9154bf97810f", "migrations_dir": "migrations" }
   ]
 }
