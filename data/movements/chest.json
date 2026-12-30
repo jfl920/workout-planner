@@ -502,6 +502,66 @@
     }
   },
   {
+    "slug": "negative-push-up",
+    "name": "Negative Push-Up",
+    "aliases": [
+      "Eccentric Push-Up",
+      "Push-Up Negative",
+      "Slow Lowering Push-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "horizontal push",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Only the lowering half of a push-up: from the top, you lower slowly to the floor, then come back up on your knees. Muscles are stronger lowering than pressing, so it builds strength for full push-ups before you can press them.",
+    "form": [
+      "Start at the top of a push-up, hands slightly wider than your shoulders, body in a straight line from head to heels.",
+      "Lower slowly, over 3 to 5 seconds, elbows about 45 degrees from your sides.",
+      "Keep the line all the way down until your chest reaches the floor.",
+      "Drop your knees, push back up, then step back into the top position for the next rep."
+    ],
+    "mistakes": [
+      "Dropping quickly through the bottom half",
+      "Hips sagging or piking on the way down",
+      "Elbows flaring straight out to the sides"
+    ],
+    "muscles": {
+      "primary": [
+        "chest@ecc",
+        "triceps@ecc"
+      ],
+      "secondary": [
+        "front_delts@ecc"
+      ],
+      "stabilizer": [
+        "abs",
+        "serratus"
+      ]
+    },
+    "contraction": {
+      "emphasis": "eccentric",
+      "range": "full",
+      "stimulus": "A slow, controlled eccentric of the push-up, with no concentric under full body weight."
+    },
+    "video_names": [
+      "Negative Push-Up",
+      "Eccentric Push-Up",
+      "Push-Up Negative",
+      "Push Up Negatives",
+      "Negative Pushup"
+    ],
+    "video_exclude": [
+      "incline",
+      "decline",
+      "pull"
+    ]
+  },
+  {
     "slug": "decline-push-up",
     "name": "Decline Push-Up",
     "aliases": [
