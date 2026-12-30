@@ -912,5 +912,55 @@
       "range": "mid",
       "stimulus": "The glute med abducts the leading leg concentrically and controls the trailing leg eccentrically, while also working isometrically to keep the band taut."
     }
+  },
+  {
+    "slug": "bodyweight-good-morning",
+    "name": "Bodyweight Good Morning",
+    "aliases": [
+      "Good Morning (No Weight)",
+      "Hands-Behind-Head Good Morning",
+      "Hip Hinge Drill"
+    ],
+    "body_region": "lower",
+    "pattern": "hinge",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "With hands on your hips or behind your head, you push your hips back with a long, flat back until you feel the hamstrings, then stand tall. It teaches the hip hinge with no load.",
+    "form": [
+      "Stand with feet hip-width apart, knees soft, hands on your hips or lightly behind your head.",
+      "Brace your middle and push your hips straight back, letting your chest tip forward with a flat back.",
+      "Stop when you feel a stretch in the hamstrings, usually with your chest a little above parallel.",
+      "Squeeze your glutes to stand tall without leaning back."
+    ],
+    "mistakes": [
+      "Rounding the back to go lower",
+      "Bending the knees into a squat",
+      "Pulling on the head with the hands",
+      "Leaning back at the top"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "lower_back"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "Light concentric and eccentric hip extension with a hamstring stretch at the bottom; mainly a pattern drill."
+    },
+    "video_query": "bodyweight good morning"
   }
 ]

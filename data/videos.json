@@ -26,6 +26,15 @@
     "views_at_check": 39026,
     "checked": "2026-12-18"
   },
+  "agility-ladder-forward-steps": {
+    "url": "https://www.youtube.com/watch?v=Mwg6oTwfzQg",
+    "youtube_id": "Mwg6oTwfzQg",
+    "title": "Agility Ladder   Forward Steps",
+    "channel": "Envision Sport Physical Therapy and Pilates - RSM",
+    "seconds": 19,
+    "views_at_check": 566,
+    "checked": "2026-12-30"
+  },
   "arnold-press": {
     "url": "https://www.youtube.com/watch?v=pQDrcNoDNVM",
     "youtube_id": "pQDrcNoDNVM",
@@ -153,6 +162,15 @@
     "seconds": 25,
     "views_at_check": 202412,
     "checked": "2026-12-18"
+  },
+  "bodyweight-good-morning": {
+    "url": "https://www.youtube.com/watch?v=61zbhuRiwQg",
+    "youtube_id": "61zbhuRiwQg",
+    "title": "Bodyweight Good Mornings (Exercise Library)",
+    "channel": "Horton Barbell",
+    "seconds": 54,
+    "views_at_check": 28566,
+    "checked": "2026-12-30"
   },
   "bodyweight-squat": {
     "url": "https://www.youtube.com/watch?v=l83R5PblSMA",
@@ -289,6 +307,15 @@
     "seconds": 43,
     "views_at_check": 1057158,
     "checked": "2026-12-18"
+  },
+  "childs-pose": {
+    "url": "https://www.youtube.com/watch?v=_ZX_zTOBgp8",
+    "youtube_id": "_ZX_zTOBgp8",
+    "title": "How to do a Child's Pose Stretch | Proper Form & Technique | NASM",
+    "channel": "National Academy of Sports Medicine (NASM)",
+    "seconds": 16,
+    "views_at_check": 96745,
+    "checked": "2026-12-30"
   },
   "childs-pose-side-reach": {
     "url": "https://www.youtube.com/watch?v=2FMOcD_jY5A",
@@ -833,6 +860,15 @@
     "views_at_check": 125406,
     "checked": "2026-12-18"
   },
+  "lateral-lunge-to-upright-row": {
+    "url": "https://www.youtube.com/watch?v=Tt9fAxuo3B4",
+    "youtube_id": "Tt9fAxuo3B4",
+    "title": "Side Lunge with Dumbbell Upright Row",
+    "channel": "Fit Life YouTube",
+    "seconds": 15,
+    "views_at_check": 6476,
+    "checked": "2026-12-30"
+  },
   "lateral-raise": {
     "url": "https://www.youtube.com/watch?v=XPPfnSEATJA",
     "youtube_id": "XPPfnSEATJA",
@@ -1315,6 +1351,25 @@
     "seconds": 48,
     "views_at_check": 732486,
     "checked": "2026-12-18"
+  },
+  "standing-hamstring-stretch": {
+    "url": "https://www.youtube.com/watch?v=B0jl9k3ImKU",
+    "youtube_id": "B0jl9k3ImKU",
+    "title": "Standing Hamstring Stretch Tutorial - Proper Form and Technique",
+    "channel": "Runna",
+    "seconds": 26,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
+  },
+  "standing-quad-stretch": {
+    "url": "https://www.youtube.com/watch?v=kia2OzZiwqw",
+    "youtube_id": "kia2OzZiwqw",
+    "title": "Standing Quad Stretch Tutorial - Proper Form and Technique",
+    "channel": "Runna",
+    "seconds": 22,
+    "views_at_check": 31645,
+    "checked": "2026-12-30"
   },
   "stationary-bike": {
     "url": "https://www.youtube.com/watch?v=qJb-FOTPT4Q",

@@ -304,5 +304,111 @@
       "stimulus": "Repeated concentric leg drive with little eccentric load, so it raises the heart rate with little soreness."
     },
     "video_query": "stationary bike setup form"
+  },
+  {
+    "slug": "lateral-lunge-to-upright-row",
+    "name": "Lateral Lunge to Single-Arm Dumbbell Upright Row",
+    "aliases": [
+      "Lateral Lunge to Upright Row",
+      "Side Lunge to Upright Row",
+      "Lateral Lunge with Single-Arm Upright Row"
+    ],
+    "body_region": "full",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "planes": {"moves": ["frontal", "sagittal"], "resists": []},
+    "description": "A lateral lunge with a light dumbbell, then, back at standing, a single-arm upright row led by the elbow. It pairs side-to-side leg work with the upper back and shoulder.",
+    "form": [
+      "Stand tall holding a light dumbbell in one hand in front of your thigh.",
+      "Step out to the side and sit your hips back into that leg, keeping the other leg straight and both feet flat.",
+      "Push off to return to standing.",
+      "Lead with your elbow to lift the dumbbell up in front of you to a comfortable height, then lower it slowly.",
+      "Do all reps on one side, then switch hands and sides."
+    ],
+    "mistakes": [
+      "Rushing the row before you are steady",
+      "Lifting the dumbbell higher than is comfortable for the shoulder",
+      "Shrugging instead of leading with the elbow",
+      "Knee caving in on the lunge"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes",
+        "adductors"
+      ],
+      "secondary": [
+        "side_delts",
+        "traps",
+        "glute_med"
+      ],
+      "stabilizer": [
+        "abs",
+        "obliques"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Concentric and eccentric leg work in the frontal plane, then a light concentric shoulder abduction with a slow lower."
+    },
+    "video_query": "lateral lunge to upright row dumbbell"
+  },
+  {
+    "slug": "agility-ladder-forward-steps",
+    "name": "Agility Ladder Forward Steps",
+    "aliases": [
+      "Ladder Forward Steps",
+      "One-In Ladder Run",
+      "Forward Ladder Run",
+      "Ladder One Foot Per Square"
+    ],
+    "body_region": "full",
+    "pattern": "conditioning",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "agility ladder"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Stepping forward along an agility ladder with one foot in each square, then walking back along the outside. Light footwork and cardio that can start at walking pace.",
+    "form": [
+      "Stand at the end of the ladder.",
+      "Step forward with one foot into each square, alternating feet, arms swinging naturally.",
+      "Walk back along the outside of the ladder to the start.",
+      "Start at a walking pace and only speed up while your steps stay light and even."
+    ],
+    "mistakes": [
+      "Looking down at your feet the whole time",
+      "Stomping or landing heavily",
+      "Going faster than you can stay smooth",
+      "Tripping on the rungs from dragging the feet"
+    ],
+    "muscles": {
+      "primary": [
+        "calves",
+        "quads"
+      ],
+      "secondary": [
+        "hip_flexors",
+        "glutes"
+      ],
+      "stabilizer": [
+        "abs",
+        "glute_med"
+      ]
+    },
+    "contraction": {
+      "emphasis": "plyometric",
+      "range": "mid",
+      "stimulus": "Quick, light foot contacts at an easy to moderate pace; mainly coordination and cardio."
+    },
+    "video_query": "agility ladder one foot in each square"
   }
 ]
