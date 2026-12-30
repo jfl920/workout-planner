@@ -15,6 +15,10 @@ let link = null;                // a sign-in link to show once: {id, url}
 let volumeRows = [];            // sets per movement for the coverage window (saved sessions)
 let cell = null;                // the coverage cell picked: {plane, region}
 let adding = false;             // the add-client form is open
+let view = "week";              // "week" or "profile"
+let profile = null;             // the client's profile, as edited here
+let profileDirty = false;
+let pickFor = null;             // the exercise picker on the profile: "avoid" | "favorites"
 
 const app = $("#app");
 const PLANES = ["sagittal", "frontal", "transverse"];
@@ -41,7 +45,12 @@ function signInForm(message) {
     <p class="err" role="alert">${esc(message)}</p><button class="big">Sign in</button></form>`;
 }
 
-const okToLeave = () => !dirty || confirm("Leave this session without saving your changes?");
+function okToLeave() {
+  if (dirty && !confirm("Leave this session without saving your changes?")) return false;
+  if (profileDirty && !confirm("Leave this profile without saving your changes?")) return false;
+  profileDirty = false;
+  return true;
+}
 
 // Put a session from the app on screen.
 function take(full) { base = full && clone(full); w = full && markPositions(full); dirty = false; }
@@ -49,7 +58,8 @@ function take(full) { base = full && clone(full); w = full && markPositions(full
 async function openPerson(p) {
   person = p; w = null; dirty = false; lib = null; editBlock = null; cell = null; adding = false;
   if (link?.id !== p?.id) link = null;
-  summaries = p ? await api("GET", `/users/${p.id}/workouts`) : [];
+  profileDirty = false; pickFor = null;
+  [summaries, profile] = p ? await Promise.all([api("GET", `/users/${p.id}/workouts`), api("GET", `/users/${p.id}/profile`)]) : [[], null];
   const next = summaries.filter(s => s.status === "planned" && s.workout_date >= today())
     .sort((a, b) => a.workout_date.localeCompare(b.workout_date))[0];
   week = mondayOf(next?.workout_date ?? today());
@@ -82,7 +92,7 @@ async function loadVolume() {
 function render() {
   const y = scrollY;
   app.innerHTML = `<div class="shell">${sidebar()}<main class="content">${main()}</main>
-    ${person && !adding ? `<aside class="aside" id="aside">${coverage()}</aside>` : ""}</div>`;
+    ${person && !adding && view === "week" ? `<aside class="aside" id="aside">${profileCard()}${coverage()}</aside>` : ""}</div>`;
   scrollTo(0, y);
 }
 
@@ -101,6 +111,7 @@ function main() {
     <label class="fl">Email (optional)<input class="txt" name="email" type="email"></label>
     <p class="err" role="alert"></p><div class="acts"><button class="btn main">Add client</button><button class="btn" type="button" data-do="canceladd">Cancel</button></div></form>`;
   if (!person) return `<div class="empty-state"><h1 style="font-size:30px">Clients</h1><p>Pick someone on the left to plan their week.</p></div>`;
+  if (view === "profile") return profileView();
   const list = inWeek();
   const linkBox = link ? `<div class="linkbox"><b>Send this private link to ${esc(person.name)}.</b> It signs them in, and it won't be shown again.
     <div class="row2"><input readonly value="${esc(link.url)}" aria-label="Sign-in link"><button class="btn sm" type="button" data-do="copylink">Copy</button></div></div>` : "";
@@ -112,13 +123,13 @@ function main() {
   const sub = `${esc(person.name)} · Week of ${shortDate(week)}`;
   if (!w) {
     const prev = summaries.some(s => s.workout_date >= addDays(week, -7) && s.workout_date < week);
-    return `${linkBox}<div class="top"><div class="head"><div class="sub">${sub}</div><h1>No sessions this week</h1></div>
+    return `${viewTabs()}${linkBox}<div class="top"><div class="head"><div class="sub">${sub}</div><h1>No sessions this week</h1></div>
       <div class="acts">${person.is_coach ? "" : `<button class="btn sm" type="button" data-do="newlink">New sign-in link</button>`}</div></div>
       ${weekBar}<div class="acts">${prev ? `<button class="btn" type="button" data-do="copyweek">Copy last week's sessions</button>` : ""}
       <button class="btn main" type="button" data-do="addsession">+ Add session</button></div>`;
   }
   const from = w.repeated_from_id && summaries.find(s => s.id === w.repeated_from_id);
-  return `${linkBox}<div class="top"><div class="head">
+  return `${viewTabs()}${linkBox}<div class="top"><div class="head">
       <div class="sub" id="sub">${sub}${from ? ` · <b>Copied from ${shortDate(from.workout_date)}</b>` : ""}${!w.id ? " · <b>New, not saved</b>" : ""}</div>
       <h1 id="h1">${headline()}</h1><div class="meta" id="meta">${esc(metaLine())}</div></div>
     <div class="acts">${person.is_coach ? "" : `<button class="btn sm" type="button" data-do="newlink">New sign-in link</button>`}
@@ -171,7 +182,8 @@ function block(b, bi) {
     const letter = alternates(b) ? `${LETTERS[mi]} · ` : "";
     const name = mv._was ? `<span class="was">${letter}${esc(mv._was)}</span><br><span class="new">${esc(mv.name)}</span>` : `<span class="nm">${letter}${esc(mv.name)}</span>`;
     const logged = mv.sets.filter(Boolean).length ? `<div class="logged">Logged: ${esc(Array.from(mv.sets, shortSet).join(", "))}</div>` : "";
-    const pain = (flagged[pos] ?? []).map(f => `<div class="logged pain">⚑ ${esc(f.note)}</div>`).join("");
+    const pain = (flagged[pos] ?? []).map(f => `<div class="logged pain">⚑ ${esc(f.note)}</div>`).join("")
+      + (avoided(mv.slug) ? `<div class="logged pain">On ${esc(person.name)}'s avoid list${avoided(mv.slug).reason ? `: ${esc(avoided(mv.slug).reason)}` : ""}</div>` : "");
     const hurts = mv.swap_slug ? `<div class="logged">If it hurts → <b>${esc(mv.swap_name)}</b>
       <button class="lnk" type="button" data-do="painswap">Change</button> · <button class="lnk" type="button" data-do="nopainswap" aria-label="No swap for ${esc(mv.name)}">Remove</button></div>`
       : `<div class="logged"><button class="lnk m" type="button" data-do="painswap" aria-label="Set what ${esc(mv.name)} switches to if it hurts">+ If it hurts…</button></div>`;
@@ -240,7 +252,9 @@ function libraryOptions(q) {
   return hits.map(m => {
     const last = seen[m.name];
     const note = last ? `Last done ${shortDate(last)}` : `New for ${person.name}`;
-    return `<button type="button" data-pick="${esc(m.slug)}"><b>${esc(m.name)}</b><br><span>${esc(note)} · ${esc(m.pattern)}</span></button>`;
+    const av = avoided(m.slug), fav = favourite(m.slug);
+    const flag = av ? `<span class="avoid">Avoid${av.reason ? `: ${esc(av.reason)}` : ""}</span><br>` : fav ? `<span class="fav">★ Favourite</span><br>` : "";
+    return `<button type="button" data-pick="${esc(m.slug)}"><b>${esc(m.name)}</b><br>${flag}<span>${esc(note)} · ${esc(m.pattern)}</span></button>`;
   }).join("") || `<p class="muted">No exercise matches that. Try a muscle or a piece of equipment.</p>`;
 }
 
@@ -266,6 +280,118 @@ function pick(slug) {
   const { mode, bi } = lib, mi = mode === "swap" ? lib.mi : b.movements.length - 1;
   lib = null; touched(); render();
   $(`tr[data-bi="${bi}"][data-mi="${mi}"] input[data-f="${mode === "swap" ? "load" : "reps"}"]`)?.focus();
+}
+
+// ---------- the client's profile ----------
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const SIDES = [["", "—"], ["left", "Left"], ["right", "Right"], ["both", "Both"]];
+const PAIN_STATUS = [["active", "Active"], ["easing", "Easing"], ["resolved", "Resolved"]];
+const BLANK = { days: { weekday: "", focus: "", rules: "" }, pain: { area: "", side: "", worse: "", ok: "", status: "active" },
+  equipment: { place: "", items: "" } };
+
+const viewTabs = () => `<div class="vtabs" role="tablist" aria-label="${esc(person.name)}">
+  <button type="button" role="tab" data-view="week" aria-selected="${view === "week"}">Week</button>
+  <button type="button" role="tab" data-view="profile" aria-selected="${view === "profile"}">Profile</button></div>`;
+
+const avoided = slug => profile?.avoid.find(x => x.slug === slug);
+const favourite = slug => profile?.favorites.find(x => x.slug === slug);
+const painLabel = x => `${x.side && x.side !== "both" ? `${cap(x.side)} ` : ""}${x.area.toLowerCase()}${x.side === "both" ? " (both sides)" : ""}`;
+
+function profileView() {
+  const p = profile;
+  const opt = (pairs, value) => pairs.map(([v, l]) => `<option value="${v}"${v === value ? " selected" : ""}>${l}</option>`).join("");
+  const field = (list, i, k, label, { area = false, ph = "", max = 1000 } = {}) => `<label>${label}${area
+    ? `<textarea data-pl="${list}" data-i="${i}" data-k="${k}" rows="2" maxlength="${max}" placeholder="${esc(ph)}">${esc(p[list][i][k])}</textarea>`
+    : `<input data-pl="${list}" data-i="${i}" data-k="${k}" maxlength="${max}" value="${esc(p[list][i][k])}" placeholder="${esc(ph)}">`}</label>`;
+  const remove = (list, i, what) => `<button class="lnk danger" type="button" data-premove="${list}" data-i="${i}" aria-label="Remove ${esc(what)}">Remove</button>`;
+  const big = (k, label, ph, max) => `<section class="psec"><h2><label for="pf-${k}">${label}</label></h2>
+    <textarea id="pf-${k}" data-pf="${k}" rows="3" maxlength="${max}" placeholder="${esc(ph)}">${esc(p[k])}</textarea></section>`;
+
+  const days = p.days.map((d, i) => `<div class="prow days"><label>Day<select data-pl="days" data-i="${i}" data-k="weekday">
+      <option value="">Pick a day</option>${opt(WEEKDAYS.map(x => [x, x]), d.weekday)}</select></label>
+    ${field("days", i, "focus", "Focus", { ph: "Upper body", max: 100 })}
+    ${field("days", i, "rules", "Patterns and rules", { area: true, ph: "Power superset first; a pull and a push; shoulder + core; intervals", max: 2000 })}
+    ${remove("days", i, `${d.weekday || "this day"}`)}</div>`).join("");
+  const pain = p.pain.map((x, i) => `<div class="prow pain">
+    ${field("pain", i, "area", "Area", { ph: "Shoulder", max: 80 })}
+    <label>Side<select data-pl="pain" data-i="${i}" data-k="side">${opt(SIDES, x.side)}</select></label>
+    <label>Status<select data-pl="pain" data-i="${i}" data-k="status">${opt(PAIN_STATUS, x.status)}</select></label>
+    ${field("pain", i, "worse", "Makes it worse", { area: true, ph: "Chest presses, leverage on the shoulder" })}
+    ${field("pain", i, "ok", "OK to do", { area: true, ph: "Dumbbell overhead press, chin-ups" })}
+    ${remove("pain", i, x.area || "this pain area")}</div>`).join("");
+  const exercises = (list, noteKey, ph) => p[list].map((x, i) => `<div class="prow ex"><b>${esc(x.name)}</b>
+    <input data-pl="${list}" data-i="${i}" data-k="${noteKey}" maxlength="300" value="${esc(x[noteKey])}" placeholder="${esc(ph)}" aria-label="${esc(x.name)}: ${noteKey}">
+    ${remove(list, i, x.name)}</div>`).join("") + (pickFor === list ? picker() :
+    `<button class="lnk" type="button" data-pickfor="${list}">+ Add exercise</button>`);
+  const equipment = p.equipment.map((x, i) => `<div class="prow eq">${field("equipment", i, "place", "Place", { ph: "Home", max: 60 })}
+    ${field("equipment", i, "items", "Equipment", { area: true, ph: "Dumbbells to 50 lb, 40 lb kettlebell, bench, mini bands" })}
+    ${remove("equipment", i, x.place || "this place")}</div>`).join("");
+  const add = (list, label) => `<button class="lnk" type="button" data-padd="${list}">+ ${label}</button>`;
+  const when = p.updated_at ? `Last saved ${shortDate(p.updated_at.slice(0, 10))}${p.updated_by ? ` by ${esc(p.updated_by)}` : ""}.` : "Not filled in yet.";
+
+  return `${viewTabs()}<div class="top"><div class="head"><div class="sub">${esc(person.name)} · Profile</div><h1>Profile</h1>
+      <div class="meta">Only coaches see this. ${when}</div></div>
+    <div class="acts"><button class="btn main" type="button" data-do="saveprofile" id="psave" ${profileDirty ? "" : "disabled"}>${profileDirty ? "Save profile" : "Saved"}</button></div></div>
+    <p class="err" id="pproblem" role="alert" hidden></p>
+    ${big("goals", "Goals", "Upper-body strength and power, shoulder stability, hip mobility", 2000)}
+    <section class="psec"><h2>Training days</h2><p class="muted">The focus of each day and the patterns you want in it.</p>${days}${p.days.length < 7 ? add("days", "Add day") : ""}</section>
+    <section class="psec"><h2>Pain areas</h2><p class="muted">What makes it worse and what's fine. Shown beside the week while you plan.</p>${pain}${add("pain", "Add pain area")}</section>
+    <section class="psec"><h2>Avoid</h2><p class="muted">Flagged when they're in a session, and in the library when you swap.</p>${exercises("avoid", "reason", "Why: hurts the right shoulder")}</section>
+    <section class="psec"><h2>Favourites</h2>${exercises("favorites", "note", "Note: keep in the cooldown")}</section>
+    <section class="psec"><h2>Equipment</h2>${equipment}${add("equipment", "Add place")}</section>
+    ${big("preferences", "Preferences", "Session length, likes and dislikes: 45 minutes; likes supersets and carries", 2000)}
+    ${big("notes", "Notes", "Anything else to remember", 4000)}
+    <div class="acts"><button class="btn main" type="button" data-do="saveprofile" ${profileDirty ? "" : "disabled"}>Save profile</button></div>`;
+}
+
+function picker() {
+  return `<div class="lib" id="pick"><label>Search library<input id="pick-q" type="search" autocomplete="off" placeholder="Search by name, muscle, pattern or equipment"></label>
+    <div class="opts" id="pick-opts">${pickerOptions("")}</div>
+    <div class="foot2"><span>Pick one to add it.</span><button class="lnk" type="button" data-do="closepick">Close</button></div></div>`;
+}
+function pickerOptions(q) {
+  const taken = new Set(profile[pickFor].map(x => x.slug));
+  return searchMovements(q, { limit: 8 }).filter(m => !taken.has(m.slug))
+    .map(m => `<button type="button" data-pickx="${esc(m.slug)}"><b>${esc(m.name)}</b><br><span>${esc(m.pattern)}</span></button>`).join("")
+    || `<p class="muted">No exercise matches that.</p>`;
+}
+
+// Beside the week: what to keep in mind while planning this session.
+function profileCard() {
+  const p = profile;
+  if (!p) return "";
+  const day = w && p.days.find(d => d.weekday === weekday(w.workout_date));
+  const pain = p.pain.filter(x => x.status !== "resolved");
+  const parts = [
+    p.goals && `<div><b>Goals</b> ${esc(p.goals)}</div>`,
+    day && `<div><b>${esc(day.weekday)}${day.focus ? ` · ${esc(day.focus)}` : ""}</b>${day.rules ? ` ${esc(day.rules)}` : ""}</div>`,
+    ...pain.map(x => `<div class="pain"><b>${esc(painLabel(x))}${x.status === "easing" ? " (easing)" : ""}</b>${x.worse ? ` Worse: ${esc(x.worse)}.` : ""}${x.ok ? ` OK: ${esc(x.ok)}.` : ""}</div>`),
+    p.avoid.length && `<div><b>Avoid</b> ${p.avoid.map(x => esc(x.name)).join(" · ")}</div>`,
+    p.equipment.length && `<div><b>Equipment</b> ${p.equipment.map(x => `${esc(x.place)}: ${esc(x.items)}`).join(" · ")}</div>`,
+  ].filter(Boolean);
+  return `<div class="panelc pcard"><div class="h"><b>PROFILE</b><button class="lnk" type="button" data-view="profile">Edit</button></div>
+    ${parts.length ? parts.join("") : `<div class="muted">Add ${esc(person.name)}'s goals, pain areas and equipment so they're here while you plan.</div>`}</div>`;
+}
+
+function profileTouched() {
+  profileDirty = true;
+  for (const b of $$("[data-do=saveprofile]")) { b.disabled = false; if (b.id === "psave") b.textContent = "Save profile"; }
+}
+
+async function saveProfile() {
+  const p = $("#pproblem");
+  const empty = (list, x) => Object.entries(x).every(([k, v]) => !v || (list === "pain" && k === "status"));
+  const out = { ...profile };
+  for (const list of ["days", "pain", "equipment"]) out[list] = profile[list].filter(x => !empty(list, x));
+  for (const list of ["avoid", "favorites"]) out[list] = profile[list].map(({ name, ...x }) => x);
+  delete out.updated_at; delete out.updated_by;
+  try {
+    profile = await api("PUT", `/users/${person.id}/profile`, out);
+    profileDirty = false; pickFor = null; render(); toast("Profile saved");
+  } catch (e) {
+    p.hidden = false; p.textContent = e.status === 401 ? "You've been signed out. Sign in again in another tab, then save." : e.message;
+    p.scrollIntoView({ block: "center" });
+  }
 }
 
 // ---------- coverage: sets per plane of motion and body area ----------
@@ -333,7 +459,7 @@ function touched() {
   if ($("#h1")) { $("#h1").innerHTML = headline(); $("#meta").textContent = metaLine(); }
   w.blocks.forEach((b, bi) => { const h = $(`[data-head="${bi}"]`); if (h) h.innerHTML = blockHead(b); });
   const aside = $("#aside");
-  if (aside) aside.innerHTML = coverage();
+  if (aside) aside.innerHTML = profileCard() + coverage();
 }
 
 // ---------- saving ----------
@@ -443,6 +569,8 @@ const actions = {
   painswap(el) { const [bi, mi] = rowOf(el); lib = { mode: "pain", bi, mi }; render(); $("#lib-q").focus(); },
   nopainswap(el) { const [bi, mi] = rowOf(el); Object.assign(w.blocks[bi].movements[mi], { swap_slug: null, swap_name: null }); touched(); render(); },
   closelib() { lib = null; render(); },
+  async saveprofile() { await saveProfile(); },
+  closepick() { pickFor = null; render(); },
   up(el) { moveRow(el, -1); },
   down(el) { moveRow(el, 1); },
   remove(el) {
@@ -505,7 +633,20 @@ document.addEventListener("click", async e => {
     if (d.person) { if (okToLeave()) await openPerson(people.find(p => p.id === d.person)); return; }
     if (d.session) { if (d.session !== w?.id && okToLeave()) await openSession(d.session); return; }
     if (d.pick) return pick(d.pick);
-    if (d.cell) { const [plane, region] = d.cell.split("/"); cell = cell?.plane === plane && cell?.region === region ? null : { plane, region }; $("#aside").innerHTML = coverage(); return; }
+    if (d.view) {
+      if (d.view === view || (d.view === "week" && profileDirty && !okToLeave())) return;
+      view = d.view; pickFor = null; render(); return;
+    }
+    if (d.padd) { profile[d.padd].push({ ...BLANK[d.padd] }); profileTouched(); render(); $(`[data-pl="${d.padd}"][data-i="${profile[d.padd].length - 1}"]`)?.focus(); return; }
+    if (d.premove) { profile[d.premove].splice(+d.i, 1); profileTouched(); render(); return; }
+    if (d.pickfor) { pickFor = d.pickfor; render(); $("#pick-q").focus(); return; }
+    if (d.pickx) {
+      const m = catalogue.bySlug[d.pickx];
+      profile[pickFor].push({ slug: m.slug, name: m.name, [pickFor === "avoid" ? "reason" : "note"]: "" });
+      const list = pickFor; pickFor = null; profileTouched(); render();
+      $(`[data-pl="${list}"][data-i="${profile[list].length - 1}"]`)?.focus(); return;
+    }
+    if (d.cell) { const [plane, region] = d.cell.split("/"); cell = cell?.plane === plane && cell?.region === region ? null : { plane, region }; $("#aside").innerHTML = profileCard() + coverage(); return; }
     if (d.addblock) {
       w.blocks.push({ kind: d.addblock, title: "", rounds: ["superset", "circuit", "straight"].includes(d.addblock) ? 3 : 1,
         rest_min_s: d.addblock === "superset" ? 60 : null, rest_max_s: d.addblock === "superset" ? 90 : null, notes: "", movements: [] });
@@ -518,6 +659,9 @@ document.addEventListener("click", async e => {
 document.addEventListener("input", e => {
   const el = e.target, d = el.dataset;
   if (el.id === "lib-q") { $("#lib-opts").innerHTML = libraryOptions(el.value); return; }
+  if (el.id === "pick-q") { $("#pick-opts").innerHTML = pickerOptions(el.value); return; }
+  if (d.pf) { profile[d.pf] = el.value; profileTouched(); return; }
+  if (d.pl) { profile[d.pl][+d.i][d.k] = el.value; profileTouched(); return; }
   if (!w) return;
   if (d.f) { const [bi, mi] = rowOf(el); w.blocks[bi].movements[mi][d.f] = el.value; }
   else if (d.wf) { if (d.wf === "workout_date" && !el.value) return; w[d.wf] = el.value; }
@@ -533,11 +677,18 @@ document.addEventListener("input", e => {
   touched();
 });
 
-document.addEventListener("change", e => { if (e.target.dataset.bf === "kind") render(); });
+document.addEventListener("change", e => {
+  const d = e.target.dataset;
+  if (d.bf === "kind") render();
+  if (d.pl && e.target.tagName === "SELECT") { profile[d.pl][+d.i][d.k] = e.target.value; profileTouched(); }
+});
 
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "lib-q") { e.preventDefault(); $("#lib-opts button")?.click(); }
+  if (e.key === "Enter" && e.target.id === "pick-q") { e.preventDefault(); $("#pick-opts button")?.click(); }
   if (e.key === "Escape" && lib) { lib = null; render(); }
+  if (e.key === "Escape" && pickFor) { pickFor = null; render(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "s" && view === "profile" && profile) { e.preventDefault(); saveProfile(); return; }
   if ((e.metaKey || e.ctrlKey) && e.key === "s" && w) { e.preventDefault(); save(); }
 });
 
@@ -558,5 +709,5 @@ document.addEventListener("submit", async e => {
   } catch (err) { $("[role=alert]", form).textContent = err.message; }
 });
 
-window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+window.addEventListener("beforeunload", e => { if (dirty || profileDirty) e.preventDefault(); });
 start();

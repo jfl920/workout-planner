@@ -1,21 +1,23 @@
 {
   "90-90-hip-stretch": {
-    "url": "https://www.youtube.com/watch?v=F1XdXdCjERk",
-    "youtube_id": "F1XdXdCjERk",
-    "title": "How to do a 90/90 hip stretch",
-    "channel": "Medibank",
-    "seconds": 21,
-    "views_at_check": 429642,
-    "checked": "2026-12-28"
+    "url": "https://www.youtube.com/watch?v=ZwSUHCv1_7o",
+    "youtube_id": "ZwSUHCv1_7o",
+    "title": "90/90 Hip Position with Torso Lean",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 25,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "ab-wheel-rollout": {
-    "url": "https://www.youtube.com/watch?v=_BHKT60P6bc",
-    "youtube_id": "_BHKT60P6bc",
-    "title": "Strengthening the core: Ab Wheel",
-    "channel": "UCLA Health",
-    "seconds": 54,
-    "views_at_check": 111196,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=AHR1b4c2jDQ",
+    "youtube_id": "AHR1b4c2jDQ",
+    "title": "Ab Wheel Rollout",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 24,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "adductor-rock-back": {
     "url": "https://www.youtube.com/watch?v=EfoutrDC5tY",
@@ -36,77 +38,84 @@
     "checked": "2026-12-30"
   },
   "arnold-press": {
-    "url": "https://www.youtube.com/watch?v=pQDrcNoDNVM",
-    "youtube_id": "pQDrcNoDNVM",
-    "title": "Dumbbell Arnold Press",
-    "channel": "Testosterone Nation",
-    "seconds": 21,
-    "views_at_check": 932234,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ZdftdspW_NQ",
+    "youtube_id": "ZdftdspW_NQ",
+    "title": "2DB Arnold Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 22,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "back-extension": {
-    "url": "https://www.youtube.com/watch?v=W9y8xq4Ya_E",
-    "youtube_id": "W9y8xq4Ya_E",
-    "title": "How to Do：HYPEREXTENSION",
-    "channel": "Leap Fitness",
-    "seconds": 54,
-    "views_at_check": 149699,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=5QpDMpGIcxY",
+    "youtube_id": "5QpDMpGIcxY",
+    "title": "45 Degree Back Extension",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "back-squat": {
-    "url": "https://www.youtube.com/watch?v=kRX2NfqM90g",
-    "youtube_id": "kRX2NfqM90g",
-    "title": "How To Squat With A Barbell Properly",
-    "channel": "PureGym",
-    "seconds": 56,
-    "views_at_check": 386589,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=73D1vw92UP8",
+    "youtube_id": "73D1vw92UP8",
+    "title": "BB High Bar Squat",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "band-external-rotation": {
-    "url": "https://www.youtube.com/watch?v=PzX0v9JQJVA",
-    "youtube_id": "PzX0v9JQJVA",
-    "title": "Banded Bilateral Shoulder External Rotation",
-    "channel": "E3 Rehab Exercise Library",
+    "url": "https://www.youtube.com/watch?v=ilOyigVkLaQ",
+    "youtube_id": "ilOyigVkLaQ",
+    "title": "Band External Rotation Pullaparts",
+    "channel": "Theory of Motion Exercise Library",
     "seconds": 13,
     "views_at_check": null,
-    "checked": "2026-12-28",
+    "checked": "2026-12-30",
     "pinned": true
   },
   "band-pull-apart": {
-    "url": "https://www.youtube.com/watch?v=MnDpmNYUjbc",
-    "youtube_id": "MnDpmNYUjbc",
-    "title": "Band Pull Apart",
-    "channel": "Functional Bodybuilding",
-    "seconds": 15,
-    "views_at_check": 813201,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=1N3Y-KmzsBA",
+    "youtube_id": "1N3Y-KmzsBA",
+    "title": "Band Pullaparts",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 13,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "barbell-bench-press": {
-    "url": "https://www.youtube.com/watch?v=SCVCLChPQFY",
-    "youtube_id": "SCVCLChPQFY",
-    "title": "The Bench Press",
-    "channel": "CrossFit",
-    "seconds": 55,
-    "views_at_check": 968812,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=O2EnWEyT6jE",
+    "youtube_id": "O2EnWEyT6jE",
+    "title": "BB Bench Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "barbell-curl": {
-    "url": "https://www.youtube.com/watch?v=dDI8ClxRS04",
-    "youtube_id": "dDI8ClxRS04",
-    "title": "Barbell Curl - Biceps Exercise - Bodybuilding.com",
-    "channel": "Bodybuilding.com",
-    "seconds": 44,
-    "views_at_check": 482925,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=YJHZo3Zyqpc",
+    "youtube_id": "YJHZo3Zyqpc",
+    "title": "BB Curl",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "barbell-row": {
-    "url": "https://www.youtube.com/watch?v=bm0_q9bR_HA",
-    "youtube_id": "bm0_q9bR_HA",
-    "title": "How to do a Barbell Bent Over Row Pronated",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 18,
-    "views_at_check": 376818,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=DDzt3SOqqFY",
+    "youtube_id": "DDzt3SOqqFY",
+    "title": "BB Bent Over Row - Overhand Grip",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "battle-rope-waves": {
     "url": "https://www.youtube.com/watch?v=zw0OMi00X5g",
@@ -127,104 +136,114 @@
     "checked": "2026-12-18"
   },
   "bench-dip": {
-    "url": "https://www.youtube.com/watch?v=89_spgcdQlw",
-    "youtube_id": "89_spgcdQlw",
-    "title": "How to do Tricep Dips (Beginner) | Joanna Soh",
-    "channel": "Joanna Soh",
-    "seconds": 16,
-    "views_at_check": 168689,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=IwpURekIijY",
+    "youtube_id": "IwpURekIijY",
+    "title": "Bench Dips",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "bench-thoracic-extension": {
-    "url": "https://www.youtube.com/watch?v=o5Xoaodk8AA",
-    "youtube_id": "o5Xoaodk8AA",
-    "title": "Bench Stretch for Tight Lats and Thoracic Mobility",
-    "channel": "The Barbell Physio",
-    "seconds": 38,
+    "url": "https://www.youtube.com/watch?v=IZb_vBpL83Y",
+    "youtube_id": "IZb_vBpL83Y",
+    "title": "Bench T-Spine Extension",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 26,
     "views_at_check": null,
-    "checked": "2026-12-28",
+    "checked": "2026-12-30",
     "pinned": true
   },
   "bicycle-crunch": {
-    "url": "https://www.youtube.com/watch?v=wnuLak2onoA",
-    "youtube_id": "wnuLak2onoA",
-    "title": "AB EXERCISE - How to do a bicycle crunch",
-    "channel": "PureGym",
-    "seconds": 20,
-    "views_at_check": 276564,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=NI6IxjezbWo",
+    "youtube_id": "NI6IxjezbWo",
+    "title": "Bicycles",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "bird-dog": {
-    "url": "https://www.youtube.com/watch?v=ZdAHe9_HeEw",
-    "youtube_id": "ZdAHe9_HeEw",
-    "title": "How to do a Bird Dog | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 25,
-    "views_at_check": 202412,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ZOL2Y9nSTJE",
+    "youtube_id": "ZOL2Y9nSTJE",
+    "title": "Bird Dog",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 26,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "bodyweight-good-morning": {
-    "url": "https://www.youtube.com/watch?v=61zbhuRiwQg",
-    "youtube_id": "61zbhuRiwQg",
-    "title": "Bodyweight Good Mornings (Exercise Library)",
-    "channel": "Horton Barbell",
-    "seconds": 54,
-    "views_at_check": 28566,
-    "checked": "2026-12-30"
+    "url": "https://www.youtube.com/watch?v=1qUWng0mSLs",
+    "youtube_id": "1qUWng0mSLs",
+    "title": "Bodyweight Good Morning - Hands Behind Head",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 23,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "bodyweight-squat": {
-    "url": "https://www.youtube.com/watch?v=l83R5PblSMA",
-    "youtube_id": "l83R5PblSMA",
-    "title": "Leg exercise - How to bodyweight squat",
-    "channel": "PureGym",
-    "seconds": 17,
-    "views_at_check": 589634,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=aQ68BW45jdw",
+    "youtube_id": "aQ68BW45jdw",
+    "title": "Bodyweight Squat",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "bottoms-up-kettlebell-press": {
-    "url": "https://www.youtube.com/watch?v=J5LEpIZSDS0",
-    "youtube_id": "J5LEpIZSDS0",
-    "title": "Classic Kettlebell - Bottoms Up Press",
-    "channel": "Iron Edge",
-    "seconds": 39,
-    "views_at_check": 290349,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=dVWHfAmUGaQ",
+    "youtube_id": "dVWHfAmUGaQ",
+    "title": "Single Arm KB Bottoms Up Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 15,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "box-jump": {
-    "url": "https://www.youtube.com/watch?v=DXu-8TAJwi4",
-    "youtube_id": "DXu-8TAJwi4",
-    "title": "How to do Box Jumps | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 34,
-    "views_at_check": 6785,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=YbA9F8snxrc",
+    "youtube_id": "YbA9F8snxrc",
+    "title": "Box Jump",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "bulgarian-split-squat": {
-    "url": "https://www.youtube.com/watch?v=vgn7bSXkgkA",
-    "youtube_id": "vgn7bSXkgkA",
-    "title": "How to do a Bulgarian Split Squat / Proper Setup",
-    "channel": "Denvyr | Tall Girl Nutritionist",
-    "seconds": 30,
-    "views_at_check": 848101,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ywRztzTlAk4",
+    "youtube_id": "ywRztzTlAk4",
+    "title": "2DB Rear Foot Elevated Split Squat",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "burpee": {
-    "url": "https://www.youtube.com/watch?v=NCqbpkoiyXE",
-    "youtube_id": "NCqbpkoiyXE",
-    "title": "How To Burpee | Nuffield Health",
-    "channel": "Nuffield Health",
-    "seconds": 52,
-    "views_at_check": 486440,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=dzWe0_yRs6k",
+    "youtube_id": "dzWe0_yRs6k",
+    "title": "Burpee",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "cable-crunch": {
-    "url": "https://www.youtube.com/watch?v=3qjoXDTuyOE",
-    "youtube_id": "3qjoXDTuyOE",
-    "title": "Cable Crunch - Abs / Core Exercise - Bodybuilding.com",
-    "channel": "Bodybuilding.com",
-    "seconds": 49,
-    "views_at_check": 1353093,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=MtKL1brRxTs",
+    "youtube_id": "MtKL1brRxTs",
+    "title": "Cable Crunch",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "cable-curl": {
     "url": "https://www.youtube.com/watch?v=rfRdD5PKrko",
@@ -236,31 +255,34 @@
     "checked": "2026-12-18"
   },
   "cable-external-rotation": {
-    "url": "https://www.youtube.com/watch?v=GxDF2AYsI1Q",
-    "youtube_id": "GxDF2AYsI1Q",
-    "title": "Cable Shoulder External Rotation",
-    "channel": "Physio Plus Fitness",
-    "seconds": 50,
-    "views_at_check": 179044,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=8glbKMTt4us",
+    "youtube_id": "8glbKMTt4us",
+    "title": "Band/Cable Single Arm External Rotation",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "cable-fly": {
-    "url": "https://www.youtube.com/watch?v=hhruLxo9yZU",
-    "youtube_id": "hhruLxo9yZU",
-    "title": "How To Do A High to Low Cable Fly/ Cable Crossover",
-    "channel": "PureGym",
-    "seconds": 11,
-    "views_at_check": 181841,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=EXRMm4a5hK0",
+    "youtube_id": "EXRMm4a5hK0",
+    "title": "Cable Crossover",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "cable-glute-kickback": {
-    "url": "https://www.youtube.com/watch?v=BNDw4ciQoQI",
-    "youtube_id": "BNDw4ciQoQI",
-    "title": "Glute Kickbacks | Nuffield Health",
-    "channel": "Nuffield Health",
-    "seconds": 34,
-    "views_at_check": 760870,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=L2w9TKpFyc8",
+    "youtube_id": "L2w9TKpFyc8",
+    "title": "Band/Cable Glute Kickback",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "cable-lateral-raise": {
     "url": "https://www.youtube.com/watch?v=xnkqP1aAo0k",
@@ -269,7 +291,7 @@
     "channel": "Theory of Motion Exercise Library",
     "seconds": 23,
     "views_at_check": null,
-    "checked": "2026-12-18",
+    "checked": "2026-12-30",
     "pinned": true
   },
   "cable-woodchopper": {
@@ -282,13 +304,14 @@
     "checked": "2026-12-18"
   },
   "cat-cow": {
-    "url": "https://www.youtube.com/watch?v=fcnv4gyMzf8",
-    "youtube_id": "fcnv4gyMzf8",
-    "title": "How to perform a cat cow stretch for back pain",
-    "channel": "London Back Pain Clinic",
-    "seconds": 53,
-    "views_at_check": 279389,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=9-iK33RNdXw",
+    "youtube_id": "9-iK33RNdXw",
+    "title": "Cat/Cow",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 30,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "chest-dip": {
     "url": "https://www.youtube.com/watch?v=bd-eYgKJUdc",
@@ -300,22 +323,24 @@
     "checked": "2026-12-18"
   },
   "chest-supported-row": {
-    "url": "https://www.youtube.com/watch?v=nl2MnK1i504",
-    "youtube_id": "nl2MnK1i504",
-    "title": "Thibaudeau Coaches the Chest Supported Dumbbell Row",
-    "channel": "Testosterone Nation",
-    "seconds": 43,
-    "views_at_check": 1057158,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=5AevxaRj8Aw",
+    "youtube_id": "5AevxaRj8Aw",
+    "title": "2DB Chest Supported Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "childs-pose": {
-    "url": "https://www.youtube.com/watch?v=_ZX_zTOBgp8",
-    "youtube_id": "_ZX_zTOBgp8",
-    "title": "How to do a Child's Pose Stretch | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 16,
-    "views_at_check": 96745,
-    "checked": "2026-12-30"
+    "url": "https://www.youtube.com/watch?v=4g4i0BrvzY0",
+    "youtube_id": "4g4i0BrvzY0",
+    "title": "Child's Pose Breathing",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 26,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "childs-pose-side-reach": {
     "url": "https://www.youtube.com/watch?v=2FMOcD_jY5A",
@@ -338,76 +363,84 @@
     "pinned": true
   },
   "clamshell": {
-    "url": "https://www.youtube.com/watch?v=gFyIjunfbbg",
-    "youtube_id": "gFyIjunfbbg",
-    "title": "How to Do the Clamshell Exercise",
-    "channel": "Hinge Health",
-    "seconds": 51,
-    "views_at_check": 60290,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=9bndvtcJCIA",
+    "youtube_id": "9bndvtcJCIA",
+    "title": "Side Lying Clamshell",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "close-grip-bench-press": {
-    "url": "https://www.youtube.com/watch?v=hWEpF7lFR9Q",
-    "youtube_id": "hWEpF7lFR9Q",
-    "title": "Close Grip Bench Press: Gym Shorts (How To)",
-    "channel": "Barbell Logic",
-    "seconds": 49,
-    "views_at_check": 6082,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=sUIPGraaDcQ",
+    "youtube_id": "sUIPGraaDcQ",
+    "title": "BB Close Grip Bench Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "concentration-curl": {
-    "url": "https://www.youtube.com/watch?v=VcBhLQ2Sh8k",
-    "youtube_id": "VcBhLQ2Sh8k",
-    "title": "How To Do SEATED DUMBBELL CONCENTRATION CURLS | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 47,
-    "views_at_check": 24373,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=X9aVG0dyx5Q",
+    "youtube_id": "X9aVG0dyx5Q",
+    "title": "1DB Concentration Curl",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "copenhagen-plank": {
-    "url": "https://www.youtube.com/watch?v=bU8aazv5voo",
-    "youtube_id": "bU8aazv5voo",
-    "title": "Short Lever Copenhagen Plank Tutorial - Proper Form and Technique",
-    "channel": "Runna",
-    "seconds": 30,
-    "views_at_check": 110423,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=TvIEEu7isIU",
+    "youtube_id": "TvIEEu7isIU",
+    "title": "Copenhagen Side Plank - Short Lever",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "cossack-squat": {
-    "url": "https://www.youtube.com/watch?v=iPZNB5GsOnM",
-    "youtube_id": "iPZNB5GsOnM",
-    "title": "Cossack Squat Movement Demo",
-    "channel": "The Active Life",
-    "seconds": 16,
-    "views_at_check": 74235,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=3UrcjsqfTQ8",
+    "youtube_id": "3UrcjsqfTQ8",
+    "title": "Cossack Squat",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 26,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "crunch": {
-    "url": "https://www.youtube.com/watch?v=NnVhqMQRvmM",
-    "youtube_id": "NnVhqMQRvmM",
-    "title": "AB EXERCISE - How to do an abdominal crunch (ab crunch)",
-    "channel": "PureGym",
-    "seconds": 20,
-    "views_at_check": 119859,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=I-hC-m31nqw",
+    "youtube_id": "I-hC-m31nqw",
+    "title": "Crunch",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 10,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dead-bug": {
-    "url": "https://www.youtube.com/watch?v=bxn9FBrt4-A",
-    "youtube_id": "bxn9FBrt4-A",
-    "title": "How to do a Dead Bug | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 30,
-    "views_at_check": 271377,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=VJxdCFbnOg0",
+    "youtube_id": "VJxdCFbnOg0",
+    "title": "Deadbug",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 24,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dead-hang": {
-    "url": "https://www.youtube.com/watch?v=2vspW4N4BMs",
-    "youtube_id": "2vspW4N4BMs",
-    "title": "Dead Hang | Proper Form Tutorial for Grip & Shoulder Health",
-    "channel": "FIT.nl",
-    "seconds": 12,
-    "views_at_check": 3332,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=IDFgrWm7V30",
+    "youtube_id": "IDFgrWm7V30",
+    "title": "Passive Hang",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dead-stop-dumbbell-row": {
     "url": "https://www.youtube.com/watch?v=fCrUjuWdXW8",
@@ -419,13 +452,14 @@
     "checked": "2026-12-28"
   },
   "deadlift": {
-    "url": "https://www.youtube.com/watch?v=GxsLrTzyGUU",
-    "youtube_id": "GxsLrTzyGUU",
-    "title": "How to Do A Conventional Deadlift Correctly",
-    "channel": "PureGym",
-    "seconds": 52,
-    "views_at_check": 234637,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=i1-iwfOJ3WQ",
+    "youtube_id": "i1-iwfOJ3WQ",
+    "title": "Conventional Deadlift",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 28,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "decline-bench-press": {
     "url": "https://www.youtube.com/watch?v=XP-Gc02eUFI",
@@ -437,94 +471,104 @@
     "checked": "2026-12-18"
   },
   "decline-push-up": {
-    "url": "https://www.youtube.com/watch?v=QBlYp-EwHlo",
-    "youtube_id": "QBlYp-EwHlo",
-    "title": "How To Do A Decline Push Up",
-    "channel": "PureGym",
-    "seconds": 18,
-    "views_at_check": 120016,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=zu8rzZnyzyg",
+    "youtube_id": "zu8rzZnyzyg",
+    "title": "Feet Elevated Push Up",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "diamond-push-up": {
-    "url": "https://www.youtube.com/watch?v=XtU2VQVuLYs",
-    "youtube_id": "XtU2VQVuLYs",
-    "title": "Diamond Push Up",
-    "channel": "Marcus Filly",
-    "seconds": 15,
-    "views_at_check": 251927,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ZVP9rfiD4SA",
+    "youtube_id": "ZVP9rfiD4SA",
+    "title": "Diamond Pushup",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 10,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "diaphragmatic-breathing": {
-    "url": "https://www.youtube.com/watch?v=xrVBxbM6ZsA",
-    "youtube_id": "xrVBxbM6ZsA",
-    "title": "How to Do Supine Diaphragmatic Breathing | MedBridge",
-    "channel": "Medbridge",
-    "seconds": 41,
-    "views_at_check": 21037,
-    "checked": "2026-12-28"
+    "url": "https://www.youtube.com/watch?v=x2FMBQROwbM",
+    "youtube_id": "x2FMBQROwbM",
+    "title": "Hooklying Breathing",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 35,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "donkey-kick": {
-    "url": "https://www.youtube.com/watch?v=SJ1Xuz9D-ZQ",
-    "youtube_id": "SJ1Xuz9D-ZQ",
-    "title": "Donkey Kicks",
-    "channel": "LivestrongWoman",
-    "seconds": 53,
-    "views_at_check": 7567228,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=dF8r7dyG5r0",
+    "youtube_id": "dF8r7dyG5r0",
+    "title": "Bent Leg Quadruped Hip Extension on Forearms",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dumbbell-bench-press": {
-    "url": "https://www.youtube.com/watch?v=ZaDlbm8E8Tg",
-    "youtube_id": "ZaDlbm8E8Tg",
-    "title": "Dumbbell Bench Press - OPEX Exercise Library",
-    "channel": "OPEX Fitness",
-    "seconds": 12,
-    "views_at_check": 376223,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=EXc_uOZl6AI",
+    "youtube_id": "EXc_uOZl6AI",
+    "title": "2DB Bench Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 23,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dumbbell-curl": {
-    "url": "https://www.youtube.com/watch?v=6DeLZ6cbgWQ",
-    "youtube_id": "6DeLZ6cbgWQ",
-    "title": "How to Perform Standing Dumbbell Bicep Curls",
-    "channel": "Chris McCarthy",
-    "seconds": 28,
-    "views_at_check": 362052,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=queVT94qeeA",
+    "youtube_id": "queVT94qeeA",
+    "title": "2DB Bicep Curls",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dumbbell-fly": {
-    "url": "https://www.youtube.com/watch?v=QwuUZ5wgQOk",
-    "youtube_id": "QwuUZ5wgQOk",
-    "title": "Dumbbell Flyes - Chest Exercise - Bodybuilding.com",
-    "channel": "Bodybuilding.com",
-    "seconds": 54,
-    "views_at_check": 450767,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Xg-_vzumNho",
+    "youtube_id": "Xg-_vzumNho",
+    "title": "2DB Bench Flyes",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dumbbell-pullover": {
-    "url": "https://www.youtube.com/watch?v=jQjWlIwG4sI",
-    "youtube_id": "jQjWlIwG4sI",
-    "title": "Dumbbell Pullover",
-    "channel": "Renaissance Periodization",
-    "seconds": 14,
-    "views_at_check": 990070,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=mMEnQ2LGnZE",
+    "youtube_id": "mMEnQ2LGnZE",
+    "title": "DB Lat Pullover",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dumbbell-row": {
-    "url": "https://www.youtube.com/watch?v=DMo3HJoawrU",
-    "youtube_id": "DMo3HJoawrU",
-    "title": "Single Arm Supported Dumbbell Row",
-    "channel": "Renaissance Periodization",
-    "seconds": 13,
-    "views_at_check": 947007,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Z2auGlmiZEI",
+    "youtube_id": "Z2auGlmiZEI",
+    "title": "Single Arm DB Bench Supported Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "dumbbell-shoulder-press": {
-    "url": "https://www.youtube.com/watch?v=M2rwvNhTOu0",
-    "youtube_id": "M2rwvNhTOu0",
-    "title": "The Perfect Overhead Dumbbell Press",
-    "channel": "3v",
-    "seconds": 54,
-    "views_at_check": 3234391,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=DRp5P8c1spY",
+    "youtube_id": "DRp5P8c1spY",
+    "title": "2DB Standing Overhead Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "ez-bar-curl": {
     "url": "https://www.youtube.com/watch?v=-gSM-kqNlUw",
@@ -536,22 +580,24 @@
     "checked": "2026-12-18"
   },
   "face-pull": {
-    "url": "https://www.youtube.com/watch?v=eTCBSFlCJ_s",
-    "youtube_id": "eTCBSFlCJ_s",
-    "title": "How to do a Face Pull | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 26,
-    "views_at_check": 184668,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=zHMNJ-a39bg",
+    "youtube_id": "zHMNJ-a39bg",
+    "title": "Face Pull with Rope Handle",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "farmers-carry": {
-    "url": "https://www.youtube.com/watch?v=8OtwXwrJizk",
-    "youtube_id": "8OtwXwrJizk",
-    "title": "How To Do A Farmer's Walk (Farmer's Carry)",
-    "channel": "PureGym",
-    "seconds": 15,
-    "views_at_check": 735926,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ZNTrUSBM_jI",
+    "youtube_id": "ZNTrUSBM_jI",
+    "title": "2KB Farmer Carry",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "fire-hydrant": {
     "url": "https://www.youtube.com/watch?v=IRkRgk2Gc1E",
@@ -563,67 +609,74 @@
     "checked": "2026-12-18"
   },
   "flutter-kick": {
-    "url": "https://www.youtube.com/watch?v=ZB1SwBRVLCc",
-    "youtube_id": "ZB1SwBRVLCc",
-    "title": "How to do Flutter Kicks by Wodstar",
-    "channel": "Wodstar",
-    "seconds": 17,
-    "views_at_check": 503950,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=aavFUvoYExI",
+    "youtube_id": "aavFUvoYExI",
+    "title": "Flutter Kicks",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 10,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "forward-lunge": {
-    "url": "https://www.youtube.com/watch?v=3TM-vVWuLYE",
-    "youtube_id": "3TM-vVWuLYE",
-    "title": "How To Do A DUMBBELL FORWARD LUNGE | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 46,
-    "views_at_check": 78328,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=QHjC3SlFbA0",
+    "youtube_id": "QHjC3SlFbA0",
+    "title": "2DB Forward Lunge",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "front-raise": {
-    "url": "https://www.youtube.com/watch?v=zkP0MsTcIVU",
-    "youtube_id": "zkP0MsTcIVU",
-    "title": "How To Do A Dumbbell Front Raise",
-    "channel": "PureGym",
-    "seconds": 15,
-    "views_at_check": 124916,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=dO2zrPTVzXs",
+    "youtube_id": "dO2zrPTVzXs",
+    "title": "2DB Front Raise",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "front-squat": {
-    "url": "https://www.youtube.com/watch?v=Q1Ypb8ZNzI4",
-    "youtube_id": "Q1Ypb8ZNzI4",
-    "title": "How To Do A Barbell front squat",
-    "channel": "PureGym",
-    "seconds": 14,
-    "views_at_check": 76257,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=RIGcY9y8SMY",
+    "youtube_id": "RIGcY9y8SMY",
+    "title": "BB Front Squat",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 20,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "glute-bridge": {
-    "url": "https://www.youtube.com/watch?v=tqp5XQPpTxY",
-    "youtube_id": "tqp5XQPpTxY",
-    "title": "How To Do A Glute Bridge",
-    "channel": "PureGym",
-    "seconds": 21,
-    "views_at_check": 329683,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=SPIg5lnRYys",
+    "youtube_id": "SPIg5lnRYys",
+    "title": "Glute Bridge",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 25,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "goblet-squat": {
-    "url": "https://www.youtube.com/watch?v=Xjo_fY9Hl9w",
-    "youtube_id": "Xjo_fY9Hl9w",
-    "title": "How To Do A DUMBBELL GOBLET SQUAT | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 42,
-    "views_at_check": 392268,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=VpeUzs9DrDw",
+    "youtube_id": "VpeUzs9DrDw",
+    "title": "DB Goblet Squat",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 23,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "good-morning": {
-    "url": "https://www.youtube.com/watch?v=0Syp9iyINZ4",
-    "youtube_id": "0Syp9iyINZ4",
-    "title": "Good Mornings Tutorial - Proper Form and Technique",
-    "channel": "Runna",
-    "seconds": 44,
-    "views_at_check": 318199,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=J-MkTXqZWbQ",
+    "youtube_id": "J-MkTXqZWbQ",
+    "title": "BB Good Morning",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "hack-squat": {
     "url": "https://www.youtube.com/watch?v=scs5XcsZuc8",
@@ -644,13 +697,14 @@
     "checked": "2026-12-18"
   },
   "hammer-curl": {
-    "url": "https://www.youtube.com/watch?v=P5sXHLmXmBM",
-    "youtube_id": "P5sXHLmXmBM",
-    "title": "Dumbbell Hammer Curls",
-    "channel": "Nikkiey Stott",
-    "seconds": 36,
-    "views_at_check": 573631,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Y6HRmSQYK2w",
+    "youtube_id": "Y6HRmSQYK2w",
+    "title": "2DB Alternating Hammer Curl",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "handstand-push-up": {
     "url": "https://www.youtube.com/watch?v=0wDEO6shVjc",
@@ -662,77 +716,84 @@
     "checked": "2026-12-18"
   },
   "hanging-leg-raise": {
-    "url": "https://www.youtube.com/watch?v=Nw0LOKe3_l8",
-    "youtube_id": "Nw0LOKe3_l8",
-    "title": "Hanging Leg Raise - Ab Exercise - Bodybuilding.com",
-    "channel": "Bodybuilding.com",
-    "seconds": 45,
-    "views_at_check": 272525,
-    "checked": "2026-12-18"
-  },
-  "high-knees": {
-    "url": "https://www.youtube.com/watch?v=fLqrMzzU75o",
-    "youtube_id": "fLqrMzzU75o",
-    "title": "How To Do HIGH KNEE SPRINTS IN PLACE | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 29,
-    "views_at_check": 24022,
-    "checked": "2026-12-18"
-  },
-  "hip-90-90-switch": {
-    "url": "https://www.youtube.com/watch?v=m51AZSXMvEA",
-    "youtube_id": "m51AZSXMvEA",
-    "title": "90 90 Hip Switch",
-    "channel": "The Active Life",
-    "seconds": 31,
-    "views_at_check": 627850,
-    "checked": "2026-12-18"
-  },
-  "hip-abduction-machine": {
-    "url": "https://www.youtube.com/watch?v=H98IP8rARy4",
-    "youtube_id": "H98IP8rARy4",
-    "title": "Hammer Strength Select Hip Abduction",
-    "channel": "Hammer Strength",
-    "seconds": 25,
-    "views_at_check": 229640,
-    "checked": "2026-12-18"
-  },
-  "hip-adduction-machine": {
-    "url": "https://www.youtube.com/watch?v=CjAVezAggkI",
-    "youtube_id": "CjAVezAggkI",
-    "title": "How To Use The Seated Thigh Adduction (Hip Adduction) Machine",
-    "channel": "PureGym",
-    "seconds": 15,
-    "views_at_check": 500056,
-    "checked": "2026-12-18"
-  },
-  "hip-airplane": {
-    "url": "https://www.youtube.com/watch?v=2hIL15iGuNA",
-    "youtube_id": "2hIL15iGuNA",
-    "title": "Hip Airplane",
-    "channel": "The Active Life",
+    "url": "https://www.youtube.com/watch?v=K_iH22dBCSg",
+    "youtube_id": "K_iH22dBCSg",
+    "title": "Hanging Straight Leg Raise",
+    "channel": "Theory of Motion Exercise Library",
     "seconds": 14,
     "views_at_check": null,
-    "checked": "2026-12-18",
+    "checked": "2026-12-30",
+    "pinned": true
+  },
+  "high-knees": {
+    "url": "https://www.youtube.com/watch?v=Z6kIheb8gyY",
+    "youtube_id": "Z6kIheb8gyY",
+    "title": "High Knees",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 9,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
+  },
+  "hip-90-90-switch": {
+    "url": "https://www.youtube.com/watch?v=6tcOGbrG3l0",
+    "youtube_id": "6tcOGbrG3l0",
+    "title": "90/90 Hip Switch",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
+  },
+  "hip-abduction-machine": {
+    "url": "https://www.youtube.com/watch?v=EbsZFHW2lG8",
+    "youtube_id": "EbsZFHW2lG8",
+    "title": "Hip Abductor Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
+  },
+  "hip-adduction-machine": {
+    "url": "https://www.youtube.com/watch?v=qBkAae2-_v0",
+    "youtube_id": "qBkAae2-_v0",
+    "title": "Hip Adductor Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
+  },
+  "hip-airplane": {
+    "url": "https://www.youtube.com/watch?v=AhNP1gY_wgI",
+    "youtube_id": "AhNP1gY_wgI",
+    "title": "Supported Hip Airplane",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 22,
+    "views_at_check": null,
+    "checked": "2026-12-30",
     "pinned": true
   },
   "hip-thrust": {
-    "url": "https://www.youtube.com/watch?v=aweBS7K71l8",
-    "youtube_id": "aweBS7K71l8",
-    "title": "How To Do A Barbell Hip Thrust",
-    "channel": "PureGym",
-    "seconds": 16,
-    "views_at_check": 246806,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=e1aBtx2zpEA",
+    "youtube_id": "e1aBtx2zpEA",
+    "title": "BB Hip Thrust",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "hollow-body-hold": {
-    "url": "https://www.youtube.com/watch?v=0yPin8hSc8o",
-    "youtube_id": "0yPin8hSc8o",
-    "title": "Hollow Body Hold | Proper Form Tutorial for Core Stability",
-    "channel": "FIT.nl",
-    "seconds": 18,
-    "views_at_check": 49881,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ejJJppSI6r0",
+    "youtube_id": "ejJJppSI6r0",
+    "title": "Hollow Hold - Legs Extended",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 10,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "incline-barbell-bench-press": {
     "url": "https://www.youtube.com/watch?v=BjGLs6KGWUc",
@@ -744,76 +805,84 @@
     "checked": "2026-12-18"
   },
   "incline-dumbbell-curl": {
-    "url": "https://www.youtube.com/watch?v=aTYlqC_JacQ",
-    "youtube_id": "aTYlqC_JacQ",
-    "title": "Incline Dumbbell Curl",
-    "channel": "Renaissance Periodization",
-    "seconds": 16,
-    "views_at_check": 725947,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=qiXMgjeVLoI",
+    "youtube_id": "qiXMgjeVLoI",
+    "title": "2DB Incline Curls",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "incline-dumbbell-press": {
-    "url": "https://www.youtube.com/watch?v=gl8H4QLXKTo",
-    "youtube_id": "gl8H4QLXKTo",
-    "title": "How to Perform Incline Dumbbell Press | Upper Chest Exercise Tutorial",
-    "channel": "Buff Dudes Workouts",
-    "seconds": 49,
-    "views_at_check": 70613,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=R12Aas_pNRk",
+    "youtube_id": "R12Aas_pNRk",
+    "title": "2DB Incline Bench Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "incline-push-up": {
-    "url": "https://www.youtube.com/watch?v=0JUrOH--Kdk",
-    "youtube_id": "0JUrOH--Kdk",
-    "title": "How to do an Incline Push-Up | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 16,
-    "views_at_check": 20786,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=5pGpH_iSUqo",
+    "youtube_id": "5pGpH_iSUqo",
+    "title": "Incline Push Up",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 28,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "inverted-row": {
-    "url": "https://www.youtube.com/watch?v=9fItzuh9Iok",
-    "youtube_id": "9fItzuh9Iok",
-    "title": "Inverted Rows",
-    "channel": "The Active Life",
-    "seconds": 33,
-    "views_at_check": 647534,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=oUcFgEbzmbw",
+    "youtube_id": "oUcFgEbzmbw",
+    "title": "Inverted Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "jump-squat": {
-    "url": "https://www.youtube.com/watch?v=BRfxI2Es2lE",
-    "youtube_id": "BRfxI2Es2lE",
-    "title": "How To Jump Squat",
-    "channel": "PureGym",
-    "seconds": 14,
-    "views_at_check": 783702,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=w0Mm6Pch2Pg",
+    "youtube_id": "w0Mm6Pch2Pg",
+    "title": "Squat Jump",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "jumping-jack": {
-    "url": "https://www.youtube.com/watch?v=uLVt6u15L98",
-    "youtube_id": "uLVt6u15L98",
-    "title": "How to do a Jumping Jack  | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 13,
-    "views_at_check": 279661,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=tPnOTWuJyro",
+    "youtube_id": "tPnOTWuJyro",
+    "title": "Jumping Jacks",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 7,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "kettlebell-swing": {
-    "url": "https://www.youtube.com/watch?v=RU88iqRVunk",
-    "youtube_id": "RU88iqRVunk",
-    "title": "How to do a Russian Kettlebell Swing by Wodstar",
-    "channel": "Wodstar",
-    "seconds": 31,
-    "views_at_check": 1002924,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=3cTNBeebF8k",
+    "youtube_id": "3cTNBeebF8k",
+    "title": "KB Swing",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 23,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "kickstand-rdl": {
-    "url": "https://www.youtube.com/watch?v=-ULvnca_WMs",
-    "youtube_id": "-ULvnca_WMs",
-    "title": "How to Perform a Kickstand Dumbbell Romanian Deadlift",
-    "channel": "Fitness Pain Free",
-    "seconds": 55,
-    "views_at_check": 18251,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=eEgGWSYpZkk",
+    "youtube_id": "eEgGWSYpZkk",
+    "title": "2DB Staggered Stance RDL",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "knee-to-wall-ankle-mobilization": {
     "url": "https://www.youtube.com/watch?v=Clutk_VsgUY",
@@ -825,40 +894,44 @@
     "checked": "2026-12-18"
   },
   "landmine-press": {
-    "url": "https://www.youtube.com/watch?v=t9GuiNQo1O4",
-    "youtube_id": "t9GuiNQo1O4",
-    "title": "How To Do The Landmine Shoulder Press",
-    "channel": "Ian Nimblett",
-    "seconds": 16,
-    "views_at_check": 283283,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=bBLExxLMK6k",
+    "youtube_id": "bBLExxLMK6k",
+    "title": "Standing Single Arm Angled BB Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "lat-pulldown": {
-    "url": "https://www.youtube.com/watch?v=JGeRYIZdojU",
-    "youtube_id": "JGeRYIZdojU",
-    "title": "How To Do A Lat Pulldown",
-    "channel": "PureGym",
-    "seconds": 13,
-    "views_at_check": 819197,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=7D4KYOvO-Dw",
+    "youtube_id": "7D4KYOvO-Dw",
+    "title": "Lat Pulldown",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 22,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "lateral-band-walk": {
-    "url": "https://www.youtube.com/watch?v=5VtGyiddPh4",
-    "youtube_id": "5VtGyiddPh4",
-    "title": "Banded Lateral Walks *How to active your GLUTES*",
-    "channel": "Foundation Chiropractic + Physiotherapy",
-    "seconds": 37,
-    "views_at_check": 10790,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=TWaU5CX24PI",
+    "youtube_id": "TWaU5CX24PI",
+    "title": "Bent Knee Lateral Band Walks",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "lateral-lunge": {
-    "url": "https://www.youtube.com/watch?v=R8jArZG2J6Q",
-    "youtube_id": "R8jArZG2J6Q",
-    "title": "How To Do A DUMBBELL LATERAL LUNGE | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 38,
-    "views_at_check": 125406,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=2d7SU9NY9lo",
+    "youtube_id": "2d7SU9NY9lo",
+    "title": "Lateral Lunge",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 15,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "lateral-lunge-to-upright-row": {
     "url": "https://www.youtube.com/watch?v=Tt9fAxuo3B4",
@@ -870,31 +943,34 @@
     "checked": "2026-12-30"
   },
   "lateral-raise": {
-    "url": "https://www.youtube.com/watch?v=XPPfnSEATJA",
-    "youtube_id": "XPPfnSEATJA",
-    "title": "How to do a Dumbbell Lateral Raise",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 18,
-    "views_at_check": 1673170,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=EoEvPkiDAMk",
+    "youtube_id": "EoEvPkiDAMk",
+    "title": "2DB Lateral Raise",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "leg-extension": {
-    "url": "https://www.youtube.com/watch?v=EE9z0z2dQMU",
-    "youtube_id": "EE9z0z2dQMU",
-    "title": "How to use the Leg Extension - Eagle NX",
-    "channel": "Cybex",
-    "seconds": 57,
-    "views_at_check": 22846,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=2o7VaxVRJjo",
+    "youtube_id": "2o7VaxVRJjo",
+    "title": "Leg Extension Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "leg-press": {
-    "url": "https://www.youtube.com/watch?v=qUkY-Q_rUfA",
-    "youtube_id": "qUkY-Q_rUfA",
-    "title": "45 Degree Leg Press Technique — Quick Technique Demo",
-    "channel": "Fitness By Physio",
-    "seconds": 47,
-    "views_at_check": 4492,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=j6Zx5nUKpAc",
+    "youtube_id": "j6Zx5nUKpAc",
+    "title": "Leg Press Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "low-doorway-chest-stretch": {
     "url": "https://www.youtube.com/watch?v=61gDnqPdFcE",
@@ -907,13 +983,14 @@
     "pinned": true
   },
   "lying-leg-curl": {
-    "url": "https://www.youtube.com/watch?v=jxctD6fL_FQ",
-    "youtube_id": "jxctD6fL_FQ",
-    "title": "Lying Leg Curls - Leg Exercise - Bodybuilding.com",
-    "channel": "Bodybuilding.com",
-    "seconds": 51,
-    "views_at_check": 213774,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=P1KkLDATOC8",
+    "youtube_id": "P1KkLDATOC8",
+    "title": "Prone Leg Curl Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "lying-leg-raise": {
     "url": "https://www.youtube.com/watch?v=xJJu-WiROM8",
@@ -925,13 +1002,14 @@
     "checked": "2026-12-18"
   },
   "machine-chest-press": {
-    "url": "https://www.youtube.com/watch?v=QkaRB_lbMxg",
-    "youtube_id": "QkaRB_lbMxg",
-    "title": "How to do Machine Flat Bench Press - Chest press workout",
-    "channel": "Health Hunt",
-    "seconds": 55,
-    "views_at_check": 329910,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=sGnO-xBmMNo",
+    "youtube_id": "sGnO-xBmMNo",
+    "title": "Chest Press Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "machine-shoulder-press": {
     "url": "https://www.youtube.com/watch?v=TnhIyp4kmO8",
@@ -943,67 +1021,74 @@
     "checked": "2026-12-18"
   },
   "medicine-ball-slam": {
-    "url": "https://www.youtube.com/watch?v=QxYhFwMd1Ks",
-    "youtube_id": "QxYhFwMd1Ks",
-    "title": "How to Perform the Med Ball Slam",
-    "channel": "CORE Strong Fitness",
-    "seconds": 43,
-    "views_at_check": 677763,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=m7Q0mqSgrOw",
+    "youtube_id": "m7Q0mqSgrOw",
+    "title": "MB Floor Slam",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 9,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "mountain-climber": {
-    "url": "https://www.youtube.com/watch?v=kLh-uczlPLg",
-    "youtube_id": "kLh-uczlPLg",
-    "title": "How To Do Mountain Climbers",
-    "channel": "PureGym",
-    "seconds": 17,
-    "views_at_check": 494865,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=DY79aGYZj6E",
+    "youtube_id": "DY79aGYZj6E",
+    "title": "Mountain Climbers",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "nordic-hamstring-curl": {
-    "url": "https://www.youtube.com/watch?v=qPRZcNx_C0A",
-    "youtube_id": "qPRZcNx_C0A",
-    "title": "Hamstring exercises - Norwegian curl | Nordic curl | Glute Ham Raise",
-    "channel": "www.sportsinjuryclinic.net",
-    "seconds": 37,
-    "views_at_check": 386362,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Ok0uYjzIDCw",
+    "youtube_id": "Ok0uYjzIDCw",
+    "title": "Nordic Hamstring Curl",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "open-book-stretch": {
-    "url": "https://www.youtube.com/watch?v=EHZJns1bXPM",
-    "youtube_id": "EHZJns1bXPM",
-    "title": "Side Lying Thoracic Rotation",
-    "channel": "The Active Life",
-    "seconds": 26,
-    "views_at_check": 253866,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=5PmJ40WpmLs",
+    "youtube_id": "5PmJ40WpmLs",
+    "title": "Side Lying T-Spine Extension/Rotation",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 27,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "overhead-press": {
-    "url": "https://www.youtube.com/watch?v=cGnhixvC8uA",
-    "youtube_id": "cGnhixvC8uA",
-    "title": "How to do a Barbell Overhead Press",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 11,
-    "views_at_check": 319836,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=i-oLN3acFIU",
+    "youtube_id": "i-oLN3acFIU",
+    "title": "BB Military Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "overhead-triceps-extension": {
-    "url": "https://www.youtube.com/watch?v=1u18yJELsh0",
-    "youtube_id": "1u18yJELsh0",
-    "title": "Cable Overhead Triceps Extension",
-    "channel": "Renaissance Periodization",
-    "seconds": 12,
-    "views_at_check": 1064376,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=XmyU2ppjUYk",
+    "youtube_id": "XmyU2ppjUYk",
+    "title": "DB Overhead Triceps Extension",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "pallof-press": {
-    "url": "https://www.youtube.com/watch?v=xeFp4MXad98",
-    "youtube_id": "xeFp4MXad98",
-    "title": "Cable Pallof Press | Proper Form Tutorial for Core Stability",
-    "channel": "FIT.nl",
-    "seconds": 26,
-    "views_at_check": 58888,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=gZR1TbB0y2o",
+    "youtube_id": "gZR1TbB0y2o",
+    "title": "Band/Cable Standing Anti Rotation Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 14,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "pec-deck-fly": {
     "url": "https://www.youtube.com/watch?v=eGjt4lk6g34",
@@ -1024,41 +1109,44 @@
     "checked": "2026-12-18"
   },
   "pike-push-up": {
-    "url": "https://www.youtube.com/watch?v=XckEEwa1BPI",
-    "youtube_id": "XckEEwa1BPI",
-    "title": "How to do a Pike Push-Up",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 17,
-    "views_at_check": 498653,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=QIZ6RXq72ZI",
+    "youtube_id": "QIZ6RXq72ZI",
+    "title": "Pike Push Ups",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 15,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "pistol-squat": {
-    "url": "https://www.youtube.com/watch?v=qDcniqddTeE",
-    "youtube_id": "qDcniqddTeE",
-    "title": "The Pistol",
-    "channel": "CrossFit",
-    "seconds": 59,
-    "views_at_check": 968026,
-    "checked": "2026-12-18",
+    "url": "https://www.youtube.com/watch?v=dK439wVQkWM",
+    "youtube_id": "dK439wVQkWM",
+    "title": "Pistol Squat",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 10,
+    "views_at_check": null,
+    "checked": "2026-12-30",
     "pinned": true
   },
   "plank": {
-    "url": "https://www.youtube.com/watch?v=mwlp75MS6Rg",
-    "youtube_id": "mwlp75MS6Rg",
-    "title": "How to do a Plank | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 14,
-    "views_at_check": 74157,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=IUAjp90rZuc",
+    "youtube_id": "IUAjp90rZuc",
+    "title": "Front Plank",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "power-clean": {
-    "url": "https://www.youtube.com/watch?v=GVt4uQ0sDJE",
-    "youtube_id": "GVt4uQ0sDJE",
-    "title": "The Power Clean",
-    "channel": "CrossFit",
-    "seconds": 56,
-    "views_at_check": 4303711,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=96atK3_bUgI",
+    "youtube_id": "96atK3_bUgI",
+    "title": "Power Clean",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 7,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "preacher-curl": {
     "url": "https://www.youtube.com/watch?v=tzPoutApnh0",
@@ -1070,49 +1158,53 @@
     "checked": "2026-12-18"
   },
   "prone-y-t-w-raise": {
-    "url": "https://www.youtube.com/watch?v=QdGTI4Lshg4",
-    "youtube_id": "QdGTI4Lshg4",
-    "title": "Prone Y T W",
-    "channel": "The Active Life",
-    "seconds": 31,
-    "views_at_check": 898088,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=E6f_uhpa7e4",
+    "youtube_id": "E6f_uhpa7e4",
+    "title": "Prone Y's/T's/W's",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 19,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "pull-up": {
-    "url": "https://www.youtube.com/watch?v=9yVGh3XbJ34",
-    "youtube_id": "9yVGh3XbJ34",
-    "title": "How to do a Pull-Up | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 20,
-    "views_at_check": 15853,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=l2vkCGP5Nnc",
+    "youtube_id": "l2vkCGP5Nnc",
+    "title": "Pull-Up",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "push-press": {
-    "url": "https://www.youtube.com/watch?v=X6-DMh-t4nQ",
-    "youtube_id": "X6-DMh-t4nQ",
-    "title": "The Push Press: CrossFit Foundational Movement",
-    "channel": "CrossFit",
-    "seconds": 57,
-    "views_at_check": 3875435,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=FerVXCtIdto",
+    "youtube_id": "FerVXCtIdto",
+    "title": "BB Push Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "push-up": {
-    "url": "https://www.youtube.com/watch?v=WDIpL0pjun0",
-    "youtube_id": "WDIpL0pjun0",
-    "title": "How to do a Push-Up | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 14,
-    "views_at_check": 1218997,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ZGi9ReHUqi0",
+    "youtube_id": "ZGi9ReHUqi0",
+    "title": "Push-Up",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "quadruped-t-spine-rotation": {
-    "url": "https://www.youtube.com/watch?v=zW-EC7EqV04",
-    "youtube_id": "zW-EC7EqV04",
-    "title": "Heel Sit Quadruped T-Spine Extension/Rotation",
+    "url": "https://www.youtube.com/watch?v=UWXXFvi0j_E",
+    "youtube_id": "UWXXFvi0j_E",
+    "title": "Heel Sit T-Spine Rotation",
     "channel": "Theory of Motion Exercise Library",
-    "seconds": 27,
+    "seconds": 18,
     "views_at_check": null,
-    "checked": "2026-12-18",
+    "checked": "2026-12-30",
     "pinned": true
   },
   "rack-pull": {
@@ -1125,76 +1217,84 @@
     "checked": "2026-12-18"
   },
   "rear-delt-fly": {
-    "url": "https://www.youtube.com/watch?v=nlkF7_2O_Lw",
-    "youtube_id": "nlkF7_2O_Lw",
-    "title": "How To Do A Rear Delt Fly",
-    "channel": "PureGym",
-    "seconds": 15,
-    "views_at_check": 408412,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ep3X5kZirog",
+    "youtube_id": "ep3X5kZirog",
+    "title": "2DB Bent Over Reverse Fly",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 20,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "renegade-row": {
-    "url": "https://www.youtube.com/watch?v=Q28cLuweLv4",
-    "youtube_id": "Q28cLuweLv4",
-    "title": "How To Do A Renegade Row",
-    "channel": "PureGym",
-    "seconds": 12,
-    "views_at_check": 350241,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=VE2m9IUIcrY",
+    "youtube_id": "VE2m9IUIcrY",
+    "title": "2DB Renegade Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "reverse-crunch": {
-    "url": "https://www.youtube.com/watch?v=XY8KzdDcMFg",
-    "youtube_id": "XY8KzdDcMFg",
-    "title": "How To Do A Reverse Crunch",
-    "channel": "PureGym",
-    "seconds": 20,
-    "views_at_check": 1074505,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=JYcEtoxn8Nc",
+    "youtube_id": "JYcEtoxn8Nc",
+    "title": "Reverse Crunch",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "reverse-curl": {
-    "url": "https://www.youtube.com/watch?v=uiH-2J85mzI",
-    "youtube_id": "uiH-2J85mzI",
-    "title": "How to do dumbbell reverse curls",
-    "channel": "Dr. Spencer Nadolsky",
-    "seconds": 55,
-    "views_at_check": 134013,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=1CBJCAwX7qk",
+    "youtube_id": "1CBJCAwX7qk",
+    "title": "BB Reverse Grip Curl",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 10,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "reverse-lunge": {
-    "url": "https://www.youtube.com/watch?v=xrPteyQLGAo",
-    "youtube_id": "xrPteyQLGAo",
-    "title": "How To Reverse Lunge",
-    "channel": "PureGym",
-    "seconds": 15,
-    "views_at_check": 2255575,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=oiKYo-P3sm8",
+    "youtube_id": "oiKYo-P3sm8",
+    "title": "2DB Reverse Lunge",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "reverse-pec-deck": {
-    "url": "https://www.youtube.com/watch?v=v0rJuhEa59c",
-    "youtube_id": "v0rJuhEa59c",
-    "title": "Reverse Pec Deck Fly | Proper Form Tutorial for Rear Delts",
-    "channel": "FIT.nl",
-    "seconds": 19,
-    "views_at_check": 16863,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=O5hMtLYVRCY",
+    "youtube_id": "O5hMtLYVRCY",
+    "title": "Reverse Pec Dec Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "romanian-deadlift": {
-    "url": "https://www.youtube.com/watch?v=xgusDooVfKU",
-    "youtube_id": "xgusDooVfKU",
-    "title": "How to do a Romanian Deadlift (Barbell) | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 19,
-    "views_at_check": 86554,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=cG6lpenn-N4",
+    "youtube_id": "cG6lpenn-N4",
+    "title": "2DB Romanian Deadlift",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 23,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "russian-twist": {
-    "url": "https://www.youtube.com/watch?v=99T1EfpMwPA",
-    "youtube_id": "99T1EfpMwPA",
-    "title": "How To Do A Russian Twist",
-    "channel": "PureGym",
-    "seconds": 20,
-    "views_at_check": 130357,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=5oVc7OV9qcc",
+    "youtube_id": "5oVc7OV9qcc",
+    "title": "Russian Twist",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "scap-push-up": {
     "url": "https://www.youtube.com/watch?v=NKekqeudgWs",
@@ -1206,31 +1306,34 @@
     "checked": "2026-12-28"
   },
   "seated-cable-row": {
-    "url": "https://www.youtube.com/watch?v=lJoozxC0Rns",
-    "youtube_id": "lJoozxC0Rns",
-    "title": "How To Do A Seated Cable Row",
-    "channel": "PureGym",
-    "seconds": 15,
-    "views_at_check": 527684,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=oSbwS3o-6ts",
+    "youtube_id": "oSbwS3o-6ts",
+    "title": "Seated Cable Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "seated-calf-raise": {
-    "url": "https://www.youtube.com/watch?v=3ZRe_QpvRPg",
-    "youtube_id": "3ZRe_QpvRPg",
-    "title": "How To Do A Seated Calf Raise",
-    "channel": "PureGym",
+    "url": "https://www.youtube.com/watch?v=MF5IyzMkYpQ",
+    "youtube_id": "MF5IyzMkYpQ",
+    "title": "Seated Calf Raise",
+    "channel": "Theory of Motion Exercise Library",
     "seconds": 15,
-    "views_at_check": 505713,
-    "checked": "2026-12-18"
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "seated-leg-curl": {
-    "url": "https://www.youtube.com/watch?v=Orxowest56U",
-    "youtube_id": "Orxowest56U",
-    "title": "Seated Leg Curl",
-    "channel": "Renaissance Periodization",
-    "seconds": 11,
-    "views_at_check": 983509,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Qz_45HL9m1w",
+    "youtube_id": "Qz_45HL9m1w",
+    "title": "Seated Leg Curl Machine",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "shrug": {
     "url": "https://www.youtube.com/watch?v=9xGqgGFAtiM",
@@ -1242,50 +1345,54 @@
     "checked": "2026-12-18"
   },
   "side-plank": {
-    "url": "https://www.youtube.com/watch?v=44ND4bOB-T0",
-    "youtube_id": "44ND4bOB-T0",
-    "title": "How to do a Side Plank  | Proper Form & Technique | NASM",
-    "channel": "National Academy of Sports Medicine (NASM)",
-    "seconds": 16,
-    "views_at_check": 26115,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=TRG-dR5Kiq8",
+    "youtube_id": "TRG-dR5Kiq8",
+    "title": "Side Plank",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 20,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "single-arm-cable-row": {
-    "url": "https://www.youtube.com/watch?v=1jN6qeXdvWA",
-    "youtube_id": "1jN6qeXdvWA",
-    "title": "Single Arm Cable Row - Tutorial",
-    "channel": "Robur Exercise Library",
-    "seconds": 36,
-    "views_at_check": 184698,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=6d7bVJTMH1k",
+    "youtube_id": "6d7bVJTMH1k",
+    "title": "Single Arm Low Cable Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 22,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "single-arm-dumbbell-bench-press": {
-    "url": "https://www.youtube.com/watch?v=d6Ba29xFBnw",
-    "youtube_id": "d6Ba29xFBnw",
-    "title": "How to do a Single Arm Dumbbell Bench Press | Tiger Fitness",
-    "channel": "Tiger Fitness",
-    "seconds": 29,
-    "views_at_check": 180677,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=XOVXrlVcxLM",
+    "youtube_id": "XOVXrlVcxLM",
+    "title": "Single Arm DB Bench Press",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "single-leg-abducted-hinge": {
     "url": "https://www.youtube.com/watch?v=cEpn7zxX7sw",
     "youtube_id": "cEpn7zxX7sw",
     "title": "SL Abducted Hinge",
     "channel": "Theory of Motion Exercise Library",
-    "seconds": 18,
+    "seconds": 19,
     "views_at_check": null,
-    "checked": "2026-12-18",
+    "checked": "2026-12-30",
     "pinned": true
   },
   "single-leg-glute-bridge": {
-    "url": "https://www.youtube.com/watch?v=sVfp4LN9niA",
-    "youtube_id": "sVfp4LN9niA",
-    "title": "How To  Do A Single Leg Glute Bridge",
-    "channel": "PureGym",
+    "url": "https://www.youtube.com/watch?v=xKNpznox2SA",
+    "youtube_id": "xKNpznox2SA",
+    "title": "Single Leg Glute Bridge",
+    "channel": "Theory of Motion Exercise Library",
     "seconds": 20,
-    "views_at_check": 96087,
-    "checked": "2026-12-18"
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "single-leg-rdl-row-triceps-extension": {
     "url": "https://www.youtube.com/watch?v=JE-Dlw_yyUA",
@@ -1307,40 +1414,43 @@
     "checked": "2026-12-18"
   },
   "sit-up": {
-    "url": "https://www.youtube.com/watch?v=onaQ0v_J5uU",
-    "youtube_id": "onaQ0v_J5uU",
-    "title": "How To Sit up | Nuffield Health",
-    "channel": "Nuffield Health",
-    "seconds": 28,
-    "views_at_check": 395035,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=N3lzqaeGHgM",
+    "youtube_id": "N3lzqaeGHgM",
+    "title": "Sit Up",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "skull-crusher": {
-    "url": "https://www.youtube.com/watch?v=tj81tVq3wLo",
-    "youtube_id": "tj81tVq3wLo",
-    "title": "How to Do Lying Triceps Extension (Skull Crusher) | Proper Form Tutorial",
-    "channel": "FIT.nl",
-    "seconds": 16,
-    "views_at_check": 9434,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ikDDCYp-GFk",
+    "youtube_id": "ikDDCYp-GFk",
+    "title": "BB Skull Crusher",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 15,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "sled-push": {
-    "url": "https://www.youtube.com/watch?v=QwscR2BhdEg",
-    "youtube_id": "QwscR2BhdEg",
-    "title": "How To Do The Sled Push",
-    "channel": "PureGym",
-    "seconds": 16,
-    "views_at_check": 54222,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=b2t6D9I-xa0",
+    "youtube_id": "b2t6D9I-xa0",
+    "title": "Sled Push",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 32,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "spiderman-lunge-with-rotation": {
-    "url": "https://www.youtube.com/watch?v=KS0L3IBRN9E",
-    "youtube_id": "KS0L3IBRN9E",
-    "title": "Spiderman Lunge with DB Rotation",
+    "url": "https://www.youtube.com/watch?v=rdu9qTA76Tw",
+    "youtube_id": "rdu9qTA76Tw",
+    "title": "Spiderman Lunge With Rotation",
     "channel": "Theory of Motion Exercise Library",
-    "seconds": 43,
+    "seconds": 23,
     "views_at_check": null,
-    "checked": "2026-12-18",
+    "checked": "2026-12-30",
     "pinned": true
   },
   "standing-calf-raise": {
@@ -1353,23 +1463,24 @@
     "checked": "2026-12-18"
   },
   "standing-hamstring-stretch": {
-    "url": "https://www.youtube.com/watch?v=B0jl9k3ImKU",
-    "youtube_id": "B0jl9k3ImKU",
-    "title": "Standing Hamstring Stretch Tutorial - Proper Form and Technique",
-    "channel": "Runna",
-    "seconds": 26,
+    "url": "https://www.youtube.com/watch?v=FFx1hdn7tQA",
+    "youtube_id": "FFx1hdn7tQA",
+    "title": "Standing Hamstring Stretch",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
     "views_at_check": null,
     "checked": "2026-12-30",
     "pinned": true
   },
   "standing-quad-stretch": {
-    "url": "https://www.youtube.com/watch?v=kia2OzZiwqw",
-    "youtube_id": "kia2OzZiwqw",
-    "title": "Standing Quad Stretch Tutorial - Proper Form and Technique",
-    "channel": "Runna",
-    "seconds": 22,
-    "views_at_check": 31645,
-    "checked": "2026-12-30"
+    "url": "https://www.youtube.com/watch?v=JKDd_PeF7rE",
+    "youtube_id": "JKDd_PeF7rE",
+    "title": "Standing Quad Stretch",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "stationary-bike": {
     "url": "https://www.youtube.com/watch?v=qJb-FOTPT4Q",
@@ -1382,130 +1493,144 @@
     "pinned": true
   },
   "step-up": {
-    "url": "https://www.youtube.com/watch?v=wfhXnLILqdk",
-    "youtube_id": "wfhXnLILqdk",
-    "title": "Step Up Exercise | Osteoarthritis Physiotherapy",
-    "channel": "Cornerstone Physiotherapy",
-    "seconds": 13,
-    "views_at_check": 725406,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=YULPDP4Z1qM",
+    "youtube_id": "YULPDP4Z1qM",
+    "title": "2DB Step Up",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "stiff-leg-deadlift": {
-    "url": "https://www.youtube.com/watch?v=CN_7cz3P-1U",
-    "youtube_id": "CN_7cz3P-1U",
-    "title": "Stiff Legged Deadlift",
-    "channel": "Renaissance Periodization",
-    "seconds": 15,
-    "views_at_check": 1458919,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=AaO6eJoGo6Q",
+    "youtube_id": "AaO6eJoGo6Q",
+    "title": "BB Stiff-Legged Deadlift",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "straight-arm-pulldown": {
-    "url": "https://www.youtube.com/watch?v=wcVDItawocI",
-    "youtube_id": "wcVDItawocI",
-    "title": "Straight Arm Pulldown - Back Exercise - Bodybuilding.com",
-    "channel": "Bodybuilding.com",
-    "seconds": 59,
-    "views_at_check": 1942740,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=VU4zaEQXVbs",
+    "youtube_id": "VU4zaEQXVbs",
+    "title": "Band/Cable Straight Arm Lat Pulldown",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 21,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "suitcase-carry": {
-    "url": "https://www.youtube.com/watch?v=3RKKnZhhelE",
-    "youtube_id": "3RKKnZhhelE",
-    "title": "How to Perform A Suitcase Carry",
-    "channel": "Champion Physical Therapy and Performance",
-    "seconds": 19,
-    "views_at_check": 115419,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=zaHdUZ_OLGM",
+    "youtube_id": "zaHdUZ_OLGM",
+    "title": "Suitcase Carry",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "sumo-deadlift": {
-    "url": "https://www.youtube.com/watch?v=1ltxpKdXkG4",
-    "youtube_id": "1ltxpKdXkG4",
-    "title": "Sumo Deadlift Tutorial - Proper Form and Technique",
-    "channel": "Runna",
-    "seconds": 46,
-    "views_at_check": 37051,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=axmcJYeO0P0",
+    "youtube_id": "axmcJYeO0P0",
+    "title": "BB Sumo Deadlift",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 26,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "superman": {
-    "url": "https://www.youtube.com/watch?v=LZoWdePF1NQ",
-    "youtube_id": "LZoWdePF1NQ",
-    "title": "How To Do A SUPERMAN HOLD | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 26,
-    "views_at_check": 46802,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=VaNnfcjYqnw",
+    "youtube_id": "VaNnfcjYqnw",
+    "title": "Supermans",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "t-bar-row": {
-    "url": "https://www.youtube.com/watch?v=yPis7nlbqdY",
-    "youtube_id": "yPis7nlbqdY",
-    "title": "T Bar Row",
-    "channel": "Renaissance Periodization",
-    "seconds": 15,
-    "views_at_check": 376377,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=axke0qjExaE",
+    "youtube_id": "axke0qjExaE",
+    "title": "Angled Barbell T-Bar Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "thruster": {
-    "url": "https://www.youtube.com/watch?v=-rHJkjHUbmo",
-    "youtube_id": "-rHJkjHUbmo",
-    "title": "Dumbbell Thruster Demo - CrossFit",
-    "channel": "CrossFit Life Tulsa",
-    "seconds": 52,
-    "views_at_check": 1231734,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Nmcb9aVxQBA",
+    "youtube_id": "Nmcb9aVxQBA",
+    "title": "2DB Thruster",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "tibialis-raise": {
-    "url": "https://www.youtube.com/watch?v=VzIcGAgBiaM",
-    "youtube_id": "VzIcGAgBiaM",
-    "title": "Tibialis Wall Raises (Exercise Demo)",
-    "channel": "The Barefoot Sprinter",
-    "seconds": 25,
-    "views_at_check": 221177,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=9sj57hU0vuM",
+    "youtube_id": "9sj57hU0vuM",
+    "title": "Wall Anterior Tibialis Raises",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "trap-bar-deadlift": {
-    "url": "https://www.youtube.com/watch?v=Vu4oXIRzx7w",
-    "youtube_id": "Vu4oXIRzx7w",
-    "title": "Trap Bar Deadlift: Gym Shorts (How To)",
-    "channel": "Barbell Logic",
-    "seconds": 52,
-    "views_at_check": 16532,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=ZCpgzTEpdsg",
+    "youtube_id": "ZCpgzTEpdsg",
+    "title": "Trap Bar Deadlift",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 33,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "triceps-kickback": {
-    "url": "https://www.youtube.com/watch?v=JPmbMOu4IYw",
-    "youtube_id": "JPmbMOu4IYw",
-    "title": "How To Do A Tricep Kickback",
-    "channel": "PureGym",
-    "seconds": 19,
-    "views_at_check": 162255,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=dSOddnr6MrE",
+    "youtube_id": "dSOddnr6MrE",
+    "title": "Single Arm DB Triceps Kickback",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 15,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "triceps-pushdown": {
-    "url": "https://www.youtube.com/watch?v=LXkCrxn3caQ",
-    "youtube_id": "LXkCrxn3caQ",
-    "title": "How To Do A Tricep Pushdown",
-    "channel": "PureGym",
-    "seconds": 16,
-    "views_at_check": 742646,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=-H8WTI6hUIA",
+    "youtube_id": "-H8WTI6hUIA",
+    "title": "Standing Triceps Pushdown",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "turkish-get-up": {
-    "url": "https://www.youtube.com/watch?v=sgd8n917Zv0",
-    "youtube_id": "sgd8n917Zv0",
-    "title": "How to do a Turkish get-up",
-    "channel": "Furthermore from Equinox",
+    "url": "https://www.youtube.com/watch?v=SMyRoskHBY4",
+    "youtube_id": "SMyRoskHBY4",
+    "title": "TGU",
+    "channel": "Theory of Motion Exercise Library",
     "seconds": 28,
-    "views_at_check": 2845359,
-    "checked": "2026-12-18"
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "upright-row": {
-    "url": "https://www.youtube.com/watch?v=pNTPVN3FkSo",
-    "youtube_id": "pNTPVN3FkSo",
-    "title": "How To Do An EZ BAR UPRIGHT ROW | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 51,
-    "views_at_check": 153933,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Ao1NHgxRqk4",
+    "youtube_id": "Ao1NHgxRqk4",
+    "title": "2DB Upright Row",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "v-sit-dumbbell-press": {
     "url": "https://www.youtube.com/watch?v=clKzIC6Xbo8",
@@ -1517,31 +1642,34 @@
     "checked": "2026-12-28"
   },
   "v-up": {
-    "url": "https://www.youtube.com/watch?v=iP2fjvG0g3w",
-    "youtube_id": "iP2fjvG0g3w",
-    "title": "Exercise Tutorial - V-Up",
-    "channel": "XHIT Daily",
-    "seconds": 38,
-    "views_at_check": 4074718,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=lNlX7kOgh0s",
+    "youtube_id": "lNlX7kOgh0s",
+    "title": "V-Up",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 15,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "waiters-carry": {
-    "url": "https://www.youtube.com/watch?v=DOOqMFbsmXU",
-    "youtube_id": "DOOqMFbsmXU",
-    "title": "Waiter's Carry | Exercise Guide",
-    "channel": "Bodybuilding.com",
-    "seconds": 47,
-    "views_at_check": 70150,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=3fj_xq44zcE",
+    "youtube_id": "3fj_xq44zcE",
+    "title": "Single Arm KB Overhead March/Carry",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 23,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "walking-lunge": {
-    "url": "https://www.youtube.com/watch?v=mAgbXQdd4LM",
-    "youtube_id": "mAgbXQdd4LM",
-    "title": "How To Do Walking Lunges",
-    "channel": "PureGym",
-    "seconds": 14,
-    "views_at_check": 182266,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=uZVEQcEpCeY",
+    "youtube_id": "uZVEQcEpCeY",
+    "title": "2DB Walking Lunge",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "wall-angel": {
     "url": "https://www.youtube.com/watch?v=dcSjjm8eOAs",
@@ -1553,22 +1681,24 @@
     "checked": "2026-12-18"
   },
   "wall-ball": {
-    "url": "https://www.youtube.com/watch?v=fpUD0mcFp_0",
-    "youtube_id": "fpUD0mcFp_0",
-    "title": "The Wall Ball",
-    "channel": "CrossFit",
-    "seconds": 37,
-    "views_at_check": 1039761,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=LTkq2Q1se3k",
+    "youtube_id": "LTkq2Q1se3k",
+    "title": "Wall Balls",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "wall-sit": {
-    "url": "https://www.youtube.com/watch?v=aKBxiKs9n8A",
-    "youtube_id": "aKBxiKs9n8A",
-    "title": "How To Do A WALL SQUAT | Exercise Demonstration Video and Guide",
-    "channel": "Live Lean TV Daily Exercises",
-    "seconds": 28,
-    "views_at_check": 174360,
-    "checked": "2026-12-18"
+    "url": "https://www.youtube.com/watch?v=Rdvfo_gBwFM",
+    "youtube_id": "Rdvfo_gBwFM",
+    "title": "Wall Sit",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 11,
+    "views_at_check": null,
+    "checked": "2026-12-30",
+    "pinned": true
   },
   "worlds-greatest-stretch": {
     "url": "https://www.youtube.com/watch?v=-CiWQ2IvY34",
@@ -1589,13 +1719,13 @@
     "checked": "2026-12-18"
   },
   "z-press": {
-    "url": "https://www.youtube.com/watch?v=O3q4jODvgnI",
-    "youtube_id": "O3q4jODvgnI",
-    "title": "Barbell Z Press",
+    "url": "https://www.youtube.com/watch?v=YEwV_2CErQY",
+    "youtube_id": "YEwV_2CErQY",
+    "title": "2DB Z-Press",
     "channel": "Theory of Motion Exercise Library",
-    "seconds": 15,
+    "seconds": 18,
     "views_at_check": null,
-    "checked": "2026-12-18",
+    "checked": "2026-12-30",
     "pinned": true
   }
 }
