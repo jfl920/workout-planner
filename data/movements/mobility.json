@@ -822,5 +822,151 @@
       "stimulus": "A light held stretch of the chest with the arm low and the elbow bent."
     },
     "video_query": "doorway pec stretch"
+  },
+  {
+    "slug": "childs-pose",
+    "name": "Child's Pose",
+    "aliases": [
+      "Child's Pose Stretch",
+      "Balasana",
+      "Resting Child's Pose"
+    ],
+    "body_region": "full",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Kneeling and sitting the hips back toward the heels with the chest resting down, arms forward or by your sides. A gentle stretch for the back and hips, and a place to slow the breathing.",
+    "form": [
+      "Kneel with your big toes together and knees about hip-width apart, or wider if more comfortable.",
+      "Sit your hips back toward your heels and lower your chest toward the floor.",
+      "Rest your arms forward on the floor or alongside your body.",
+      "Breathe slowly into your back, and hold."
+    ],
+    "mistakes": [
+      "Forcing the hips down to the heels",
+      "Holding the breath",
+      "Staying in it if the knees or hips hurt (put a cushion under the hips)"
+    ],
+    "muscles": {
+      "primary": [
+        "lower_back",
+        "lats@str"
+      ],
+      "secondary": [
+        "glutes@str",
+        "upper_back"
+      ],
+      "stabilizer": [
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A light held stretch of the back, lats and hips."
+    },
+    "video_query": "child's pose stretch"
+  },
+  {
+    "slug": "standing-quad-stretch",
+    "name": "Standing Quad Stretch",
+    "aliases": [
+      "Quad Stretch",
+      "Standing Quadriceps Stretch"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "wall"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Standing on one leg and holding the other foot behind you, knees together and hips forward, to stretch the front of the thigh.",
+    "form": [
+      "Stand tall next to a wall or counter and hold it with one hand.",
+      "Bend one knee and hold that ankle or foot behind you.",
+      "Keep your knees together and gently push your hips forward until you feel the front of the thigh.",
+      "Hold, then switch sides."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Letting the knee drift out to the side",
+      "Pulling the heel hard into the glute"
+    ],
+    "muscles": {
+      "primary": [
+        "quads@str"
+      ],
+      "secondary": [
+        "hip_flexors@str"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A held stretch of the quads and hip flexor of the bent leg."
+    },
+    "video_query": "standing quad stretch"
+  },
+  {
+    "slug": "standing-hamstring-stretch",
+    "name": "Standing Hamstring Stretch",
+    "aliases": [
+      "Hamstring Stretch",
+      "Heel-Up Hamstring Stretch",
+      "Elevated Heel Hamstring Stretch"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "With one heel on a low step or bench and the leg nearly straight, you hinge forward from the hips with a flat back to stretch the back of the thigh.",
+    "form": [
+      "Put one heel on a low step or bench, leg nearly straight, toes up.",
+      "Stand tall, hands on your hips.",
+      "Hinge forward from your hips with a flat back until you feel the back of the thigh.",
+      "Hold and breathe, then switch sides."
+    ],
+    "mistakes": [
+      "Rounding the back to reach the toes",
+      "Locking the knee hard",
+      "Using a surface that is too high",
+      "Bouncing"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings@str"
+      ],
+      "secondary": [
+        "calves@str"
+      ],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A held stretch of the hamstrings of the raised leg."
+    },
+    "video_query": "standing hamstring stretch heel on step"
   }
 ]
