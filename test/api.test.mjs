@@ -332,3 +332,54 @@ test("a swap for pain is kept, and sets done as the swap stay out of last time",
   // No swap: null, not the empty string.
   assert.equal(allMoves(await post("2026-12-16", "planned", { slug: "a" }))[0].swap_slug, null);
 });
+
+test("a client's profile: only coaches read or change it, and it's kept as sent", async () => {
+  const yang = (await call("POST", "/users", { name: "Profiled" })).body;
+  const empty = await call("GET", `/users/${yang.id}/profile`);
+  assert.equal(empty.status, 200);
+  assert.deepEqual(empty.body, { goals: "", days: [], pain: [], avoid: [], favorites: [], equipment: [], preferences: "", notes: "",
+    updated_at: null, updated_by: null });
+
+  const profile = {
+    goals: "Upper-body strength and power",
+    days: [{ weekday: "Thursday", focus: "Lower body" }, { weekday: "Monday", focus: "Upper body", rules: "Power superset first" }],
+    pain: [{ area: "Shoulder", side: "right", worse: "Chest press", ok: "Overhead press" }],
+    avoid: [{ slug: "b", reason: "Hurts" }],
+    favorites: [{ slug: "a" }],
+    equipment: [{ place: "Home", items: "Dumbbells to 50 lb" }],
+    preferences: "Supersets", notes: "",
+  };
+  const saved = await call("PUT", `/users/${yang.id}/profile`, profile);
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.body.days.map(d => d.weekday), ["Monday", "Thursday"], "days come back in week order");
+  assert.deepEqual(saved.body.pain, [{ area: "Shoulder", side: "right", worse: "Chest press", ok: "Overhead press", status: "active" }]);
+  assert.deepEqual(saved.body.avoid, [{ slug: "b", reason: "Hurts", name: "Beta" }]);
+  assert.deepEqual(saved.body.favorites, [{ slug: "a", note: "", name: "Alpha" }]);
+  assert.equal(saved.body.updated_by, "Coach");
+  assert.ok(saved.body.updated_at);
+  assert.deepEqual((await call("GET", `/users/${yang.id}/profile`)).body, saved.body);
+
+  // The client can't see it, even their own; nor can another client.
+  const cookie = await signIn(yang.code);
+  for (const method of ["GET", "PUT"]) assert.equal((await call(method, `/users/${yang.id}/profile`, method === "PUT" ? profile : undefined, cookie)).status, 403);
+  assert.equal((await call("GET", "/users/nobody/profile")).status, 404);
+});
+
+test("rejects bad profiles and keeps the one saved", async () => {
+  const id = await person("Picky");
+  await call("PUT", `/users/${id}/profile`, { goals: "Keep me" });
+  for (const bad of [
+    { days: [{ weekday: "Funday" }] },
+    { days: [{ weekday: "Monday" }, { weekday: "Monday" }] },
+    { days: [{ focus: "No day" }] },
+    { pain: [{ side: "right" }] },
+    { pain: [{ area: "Knee", side: "middle" }] },
+    { pain: [{ area: "Knee", status: "gone" }] },
+    { avoid: [{ slug: "nope" }] },
+    { avoid: [{ slug: "a" }, { slug: "a" }] },
+    { favorites: "a" },
+    { equipment: [{ items: "No place" }] },
+    { goals: "x".repeat(2001) },
+  ]) assert.equal((await call("PUT", `/users/${id}/profile`, bad)).status, 400, JSON.stringify(bad));
+  assert.equal((await call("GET", `/users/${id}/profile`)).body.goals, "Keep me");
+});

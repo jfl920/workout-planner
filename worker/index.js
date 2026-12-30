@@ -11,6 +11,8 @@
 //                                             (see listWorkouts); open one for the rest
 //   GET    /api/users/:user/volume?from=&to=  sets per movement per workout in a date range
 //                                             (the coach's coverage grid)
+//   GET    /api/users/:user/profile           coach: the client's profile (see readProfile)
+//   PUT    /api/users/:user/profile           coach: replaces it
 //   POST   /api/users/:user/workouts          a workout (see readWorkout)
 //   GET    /api/users/:user/workouts/:id
 //   PUT    /api/users/:user/workouts/:id      replaces the workout, all but is_favorite; send the
@@ -19,6 +21,7 @@
 //   DELETE /api/users/:user/workouts/:id
 //
 // Clients can only reach their own workouts; coaches can reach everyone's.
+// Profiles are for coaches only, the client's own included.
 
 const SESSION_DAYS = 90;
 
@@ -60,9 +63,9 @@ async function route(request, env) {
   const me = await currentUser(db, request);
   if (url.pathname === "/api/me" && method === "GET") return json(me);
 
-  const m = url.pathname.match(/^\/api\/users(?:\/([^/]+)\/(?:(code)|(volume)|workouts(?:\/([^/]+))?))?$/);
+  const m = url.pathname.match(/^\/api\/users(?:\/([^/]+)\/(?:(code)|(volume)|(profile)|workouts(?:\/([^/]+))?))?$/);
   if (!m) throw new HttpError(404, "Not found.");
-  const [, userId, isCode, isVolume, workoutId] = m;
+  const [, userId, isCode, isVolume, isProfile, workoutId] = m;
 
   if (!userId || isCode) {
     if (!me.is_coach) throw new HttpError(403, "Only coaches can do that.");
@@ -82,6 +85,12 @@ async function route(request, env) {
   if (userId !== me.id &&
       !(me.is_coach && await db.prepare("SELECT 1 FROM users WHERE id = ?").bind(userId).first())) {
     throw new HttpError(404, "No such person.");
+  }
+  if (isProfile) {
+    if (!me.is_coach) throw new HttpError(403, "Only coaches can do that.");
+    if (method === "PUT") await saveProfile(db, userId, readProfile(await body(request)), me.id);
+    else if (method !== "GET") throw new HttpError(405, "Method not allowed.");
+    return json(await loadProfile(db, userId));
   }
   if (isVolume) {
     if (method !== "GET") throw new HttpError(405, "Method not allowed.");
@@ -472,6 +481,89 @@ async function listWorkouts(db, userId) {
 
 // How many sets of each movement each workout in a date range has: the sets
 // logged (not skipped) once it's done, the rounds planned until then.
+// ---------- client profiles ----------
+
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const SIDES = ["", "left", "right", "both"];
+const PAIN_STATUS = ["active", "easing", "resolved"];
+
+// {goals?, preferences?, notes?,
+//  days: [{weekday: "Monday".."Sunday", focus?, rules?}]        the focus and pattern rules of each training day
+//  pain: [{area, side?: "" | "left" | "right" | "both", worse?, ok?, status?: "active" | "easing" | "resolved"}]
+//  avoid: [{slug, reason?}], favorites: [{slug, note?}]           exercises from the catalogue
+//  equipment: [{place, items?}]}                                   what they have where: "Home", "dumbbells to 50 lb, …"
+function readProfile(p) {
+  const list = (value, label, max, read) => {
+    if (value == null) return [];
+    if (!Array.isArray(value)) throw bad(`${label} must be a list.`);
+    if (value.length > max) throw bad(`${label} can have at most ${max}.`);
+    return value.map((x, i) => {
+      if (!x || typeof x !== "object" || Array.isArray(x)) throw bad(`${label} ${i + 1} must be an object.`);
+      return read(x, `${label} ${i + 1}`);
+    });
+  };
+  const oneOf = (value, label, allowed, fallback) => {
+    if (value == null || value === "") return fallback;
+    if (!allowed.includes(value)) throw bad(`${label} must be one of: ${allowed.filter(Boolean).join(", ")}.`);
+    return value;
+  };
+  const exercises = (value, label, noteKey) => {
+    const out = list(value, label, 60, (x, l) => ({ slug: text(x.slug, `${l}: the exercise`, 100, true), [noteKey]: text(x[noteKey], `${l}: the note`, 300) }));
+    if (new Set(out.map(x => x.slug)).size !== out.length) throw bad(`${label} lists an exercise twice.`);
+    return out;
+  };
+  const days = list(p.days, "Training day", 7, (d, l) => {
+    const weekday = oneOf(d.weekday, `${l}: the day`, WEEKDAYS, null);
+    if (!weekday) throw bad(`${l}: pick a day.`);
+    return { weekday, focus: text(d.focus, `${l}: the focus`, 100), rules: text(d.rules, `${l}: the rules`, 2000) };
+  });
+  if (new Set(days.map(d => d.weekday)).size !== days.length) throw bad("Each training day can only be listed once.");
+  days.sort((a, b) => WEEKDAYS.indexOf(a.weekday) - WEEKDAYS.indexOf(b.weekday));
+  return {
+    goals: text(p.goals, "Goals", 2000),
+    days,
+    pain: list(p.pain, "Pain area", 20, (x, l) => ({
+      area: text(x.area, `${l}: the area`, 80, true), side: oneOf(x.side, `${l}: the side`, SIDES, ""),
+      worse: text(x.worse, `${l}: what makes it worse`, 1000), ok: text(x.ok, `${l}: what's OK`, 1000),
+      status: oneOf(x.status, `${l}: the status`, PAIN_STATUS, "active"),
+    })),
+    avoid: exercises(p.avoid, "Exercise to avoid", "reason"),
+    favorites: exercises(p.favorites, "Favourite exercise", "note"),
+    equipment: list(p.equipment, "Equipment place", 8, (x, l) => ({ place: text(x.place, `${l}: the place`, 60, true), items: text(x.items, `${l}: the equipment`, 1000) })),
+    preferences: text(p.preferences, "Preferences", 2000),
+    notes: text(p.notes, "Notes", 4000),
+  };
+}
+
+async function saveProfile(db, userId, profile, coachId) {
+  const slugs = [...new Set([...profile.avoid, ...profile.favorites].map(x => x.slug))];
+  if (slugs.length) {
+    const { results } = await db.prepare("SELECT slug FROM movements WHERE slug IN (SELECT value FROM json_each(?))")
+      .bind(JSON.stringify(slugs)).all();
+    const known = new Set(results.map(r => r.slug)), missing = slugs.find(s => !known.has(s));
+    if (missing) throw bad(`There's no exercise “${missing}” in the library.`);
+  }
+  await db.prepare(`INSERT INTO client_profiles (user_id, data, updated_by) VALUES (?1, ?2, ?3)
+                    ON CONFLICT (user_id) DO UPDATE SET data = ?2, updated_by = ?3,
+                      updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`)
+    .bind(userId, JSON.stringify(profile), coachId).run();
+}
+
+// The profile with exercise names, and who changed it last. Everything empty if there's none yet.
+async function loadProfile(db, userId) {
+  const row = await db.prepare(`SELECT p.data, p.updated_at, u.name AS updated_by
+                                FROM client_profiles p LEFT JOIN users u ON u.id = p.updated_by WHERE p.user_id = ?`).bind(userId).first();
+  const p = row ? JSON.parse(row.data) : readProfile({});
+  const slugs = [...p.avoid, ...p.favorites].map(x => x.slug);
+  const { results } = slugs.length
+    ? await db.prepare("SELECT slug, name FROM movements WHERE slug IN (SELECT value FROM json_each(?))").bind(JSON.stringify(slugs)).all()
+    : { results: [] };
+  const names = Object.fromEntries(results.map(r => [r.slug, r.name]));
+  const named = list => list.map(x => ({ ...x, name: names[x.slug] ?? x.slug }));
+  return { ...p, avoid: named(p.avoid), favorites: named(p.favorites),
+           updated_at: row?.updated_at ?? null, updated_by: row?.updated_by ?? null };
+}
+
 async function volume(db, userId, from, to) {
   from = day(from, "from"); to = day(to, "to");
   if (to < from || Date.parse(to) - Date.parse(from) > 366 * 86400e3) throw bad("Ask for at most a year, from before to.");
