@@ -35,7 +35,7 @@ async function start() {
 }
 
 function signInForm(message) {
-  app.innerHTML = `<form class="signin" id="signin"><h2>OPT Coach</h2>
+  app.innerHTML = `<form class="signin" id="signin"><h2>JFL Training</h2>
     <label class="fl">Email<input class="txt" name="email" type="email" autocomplete="username" required></label>
     <label class="fl">Password<input class="txt" name="password" type="password" autocomplete="current-password" required></label>
     <p class="err" role="alert">${esc(message)}</p><button class="big">Sign in</button></form>`;
@@ -87,7 +87,7 @@ function render() {
 }
 
 function sidebar() {
-  return `<nav class="side" aria-label="Clients"><div class="brand">OPT Coach</div><div class="h">CLIENTS</div>
+  return `<nav class="side" aria-label="Clients"><div class="brand">JFL Training</div><div class="h">CLIENTS</div>
     ${people.map(p => `<button type="button" data-person="${p.id}" aria-current="${p.id === person?.id}">${esc(p.name)}
       <small class="${p.recent_pain_flags ? "pain" : ""}">${p.recent_pain_flags ? `${p.recent_pain_flags} pain flag${p.recent_pain_flags > 1 ? "s" : ""}` : p.is_coach ? "coach" : ""}</small></button>`).join("")}
     <button type="button" class="tool" data-do="addclient">+ Add client</button>
