@@ -313,6 +313,56 @@
     ]
   },
   {
+    "slug": "knee-hug-straight-leg-raise",
+    "name": "Knee Hug with Straight-Leg Raise",
+    "aliases": [
+      "Active Straight Leg Raise with Knee Hug",
+      "Supine Knee Hug Leg Raise",
+      "Knee to Chest Leg Lift"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Lying on your back, hugging one knee to your chest while lifting the other leg straight up as high as it will go. It stretches the hugged hip and the back of the lifted leg, and trains the hip flexors to lift through range.",
+    "form": [
+      "Lie on your back with both legs straight.",
+      "Hug one knee to your chest with both hands.",
+      "Keep the other leg straight, toes up, and lift it as high as you can without bending the knee.",
+      "Lower it slowly, keep the knee hugged, then switch sides."
+    ],
+    "mistakes": [
+      "Bending the lifted knee",
+      "Lifting the head and shoulders off the floor",
+      "Dropping the leg quickly"
+    ],
+    "muscles": {
+      "primary": [
+        "hip_flexors",
+        "hamstrings@str"
+      ],
+      "secondary": [
+        "glutes@str",
+        "quads"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Active hip flexion of the straight leg into the hamstring stretch, with the hugged hip held in deep flexion."
+    },
+    "video_query": "supine active straight leg raise knee to chest"
+  },
+  {
     "slug": "cat-cow",
     "name": "Cat-Cow",
     "aliases": [
@@ -919,6 +969,101 @@
       "stimulus": "A held stretch of the quads and hip flexor of the bent leg."
     },
     "video_query": "standing quad stretch"
+  },
+  {
+    "slug": "calf-stretch",
+    "name": "Calf Stretch",
+    "aliases": [
+      "Wall Calf Stretch",
+      "Standing Calf Stretch",
+      "Gastrocnemius Stretch"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "wall"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Hands on a wall, one leg back with the heel down and the knee straight, leaning in to stretch the calf.",
+    "form": [
+      "Face a wall with your hands on it at shoulder height.",
+      "Step one foot back, toes pointing forward, heel on the floor.",
+      "Keep the back knee straight and lean your hips toward the wall until you feel the calf.",
+      "Hold, then bend the back knee slightly to reach the lower calf, and switch sides."
+    ],
+    "mistakes": [
+      "Back heel lifting",
+      "Back foot turned out",
+      "Bouncing"
+    ],
+    "muscles": {
+      "primary": [
+        "calves@str"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A held stretch of the calf of the back leg."
+    },
+    "video_query": "wall calf stretch"
+  },
+  {
+    "slug": "lateral-weight-shift",
+    "name": "Lateral Weight Shift",
+    "aliases": [
+      "Side-to-Side Weight Shift",
+      "Lateral Shift",
+      "Bodyweight Lateral Shift"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["frontal"], "resists": []},
+    "description": "Standing in a wide stance and shifting your weight from one hip to the other, sitting into each side. A warm-up for lateral lunges that opens the inner thighs.",
+    "form": [
+      "Stand with your feet wide, toes forward or slightly out.",
+      "Shift your hips to one side, bending that knee and sitting back; keep the other leg straight.",
+      "Feel the stretch along the inner thigh of the straight leg.",
+      "Shift through the middle to the other side."
+    ],
+    "mistakes": [
+      "Knee caving in past the toes",
+      "Rounding the back",
+      "Heels lifting"
+    ],
+    "muscles": {
+      "primary": [
+        "adductors@str",
+        "glutes"
+      ],
+      "secondary": [
+        "quads"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A dynamic stretch of the inner thighs while warming up the bent-side hip."
+    },
+    "video_query": "side to side lateral squat shift"
   },
   {
     "slug": "standing-hamstring-stretch",

@@ -440,6 +440,56 @@
     ]
   },
   {
+    "slug": "stability-ball-hamstring-curl",
+    "name": "Stability Ball Hamstring Curl",
+    "aliases": [
+      "Swiss Ball Leg Curl",
+      "Stability Ball Leg Curl",
+      "SB Hamstring Curl",
+      "Physio Ball Hamstring Curl"
+    ],
+    "body_region": "lower",
+    "pattern": "knee flexion",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "stability ball"
+    ],
+    "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
+    "description": "Lying on your back with heels on a stability ball, hips lifted, you roll the ball in toward you and back out. It trains the hamstrings while the glutes hold the hips up.",
+    "form": [
+      "Lie on your back with your heels on the ball and arms out on the floor.",
+      "Lift your hips into a straight line from shoulders to heels.",
+      "Keeping the hips up, bend your knees and roll the ball in toward you.",
+      "Roll it back out slowly without letting the hips drop. For a series: bridge holds, then curls, then single-leg curls."
+    ],
+    "mistakes": [
+      "Hips sagging as the ball rolls out",
+      "Arching the lower back",
+      "Rushing the return"
+    ],
+    "muscles": {
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "mid",
+      "stimulus": "Knee flexion for the hamstrings with the hips held in extension; the slow roll-out is the eccentric."
+    },
+    "video_query": "stability ball hamstring curl"
+  },
+  {
     "slug": "cable-glute-kickback",
     "name": "Cable Glute Kickback",
     "aliases": [

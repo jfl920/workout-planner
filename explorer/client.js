@@ -129,6 +129,10 @@ function phasesOf(mv) {
 const bySide = ph => ph.length === 3 && !!ph[1].gap;
 // What a finished timer logs: the seconds on each side, or the whole time.
 const timedSeconds = ph => bySide(ph) ? ph[0].secs : ph.reduce((n, x) => n + x.secs, 0);
+// Logged one side at a time ("10 / side", "30 s / side"): a left and a right for each set.
+const bySideLog = mv => /\bside\b/i.test(mv.reps || "");
+// The planned reps when they're one number ("5", "10 / side"), to start the reps box with.
+const plannedReps = mv => (/^\s*(\d+)(?![\d–-]|\s*[–-])/.exec(mv.reps || "") || [])[1] ?? "";
 const timerPlan = ph => ph[0].of
   ? `${ph.filter(x => x.round === 1).map(x => `${clock(x.secs)} ${x.label.split(" · ")[0]}`).join(" / ")}, ${ph[0].of} rounds`
   : `${clock(ph[0].secs)} each side · 5 s to switch`;
@@ -309,16 +313,18 @@ function drawTrain() {
     const lastMax = last && Math.max(...last.sets.map(x => x.weight_lb ?? 0));
     const loadGuess = sameEarlier?.weight_lb ?? (planned || lastMax || "");
     const bodyweight = cat.load_type === "bodyweight" && !planned;
-    const side = /side/i.test(mv.reps) ? " / side" : "";
+    // A row of boxes: `now` is what's logged on that side, `before` the same side in the set before.
+    const boxes = (k, now, before, label = "") => `${label ? `<div class="sidel">${label}</div>` : ""}<div class="ins">
+        ${ph.length ? `<label>Seconds<input id="in-s${k}" inputmode="numeric" autocomplete="off" placeholder="${timedSeconds(ph)}" value="${esc(now?.seconds ?? "")}"></label>`
+          : `<label>Reps<input id="in-r${k}" inputmode="numeric" autocomplete="off" placeholder="${esc((mv.reps.match(/\d+(?:\s*[–-]\s*\d+)?/) || [""])[0])}" value="${esc(now ? now.reps ?? "" : before?.reps ?? plannedReps(mv))}"></label>`}
+        ${bodyweight ? `<label>Load<span class="bw">Body weight</span></label>`
+          : `<label>Load (lb)<input id="in-l${k}" inputmode="decimal" autocomplete="off" placeholder="lb" value="${esc(now ? now.weight_lb ?? "" : before?.weight_lb ?? loadGuess)}"></label>`}
+        <label>RPE<input id="in-e${k}" inputmode="decimal" autocomplete="off" placeholder="${esc(mv.rpe || "1–10")}" value="${esc(now?.rpe ?? "")}"></label>
+      </div>`;
     act = `${last ? `<div class="last"><span>Last time · ${shortDate(last.workout_date)}</span><b>${esc(setsLine(last.sets))}</b></div>` : ""}
       ${timer}
-      <div class="ins">
-        ${ph.length ? `<label>Seconds${side}<input id="in-s" inputmode="numeric" autocomplete="off" placeholder="${timedSeconds(ph)}" value="${esc(s?.seconds ?? "")}"></label>`
-          : `<label>Reps${side}<input id="in-r" inputmode="numeric" autocomplete="off" placeholder="${esc((mv.reps.match(/\d+(?:\s*[–-]\s*\d+)?/) || [""])[0])}" value="${esc(s?.reps ?? "")}"></label>`}
-        ${bodyweight ? `<label>Load<span class="bw">Body weight</span></label>`
-          : `<label>Load (lb)<input id="in-l" inputmode="decimal" autocomplete="off" placeholder="lb" value="${esc(s ? s.weight_lb ?? "" : loadGuess)}"></label>`}
-        <label>RPE<input id="in-e" inputmode="decimal" autocomplete="off" placeholder="${esc(mv.rpe || "1–10")}" value="${esc(s?.rpe ?? "")}"></label>
-      </div>
+      ${bySideLog(mv) ? boxes("", s, sameEarlier, "Left") + boxes("2", s && (s.right ?? null), sameEarlier && (sameEarlier.right ?? sameEarlier), "Right")
+        : boxes("", s, sameEarlier)}
       <p class="err" id="problem" role="alert" hidden></p>
       <button class="big" type="button" data-do="log">${isDone(o) ? "Logged ✓ · update set" : `Log set → ${esc(after)}`}</button>
       <div class="foot" style="padding:0"><button class="lnk m" type="button" data-do="skip">${isSkip(o) ? "Unskip this set" : "Skip this set"}</button>
@@ -372,16 +378,16 @@ function field(id, { min = 0, max, integer }) {
 
 function logSet() {
   const o = O[cur], was = isDone(o);
-  const set = {
-    reps: field("#in-r", { max: 10000, integer: true }),
-    weight_lb: field("#in-l", { max: 5000 }),
-    seconds: field("#in-s", { max: 86400, integer: true }),
-    rpe: field("#in-e", { min: 1, max: 10 }),
-    skipped: false,
-    swapped: swappedNow(o),
-  };
-  const wrong = [set.reps === undefined && "reps as a whole number", set.seconds === undefined && "seconds as a whole number",
-    set.weight_lb === undefined && "load in lb", set.rpe === undefined && "RPE from 1 to 10"].filter(Boolean);
+  const read = k => ({
+    reps: field(`#in-r${k}`, { max: 10000, integer: true }),
+    weight_lb: field(`#in-l${k}`, { max: 5000 }),
+    seconds: field(`#in-s${k}`, { max: 86400, integer: true }),
+    rpe: field(`#in-e${k}`, { min: 1, max: 10 }),
+  });
+  const left = read(""), right = $("#in-e2") ? read("2") : null;
+  const set = { ...left, skipped: false, swapped: swappedNow(o), ...(right && { right }) };
+  const wrong = [...new Set([left, right].filter(Boolean).flatMap(x => [x.reps === undefined && "reps as a whole number",
+    x.seconds === undefined && "seconds as a whole number", x.weight_lb === undefined && "load in lb", x.rpe === undefined && "RPE from 1 to 10"]))].filter(Boolean);
   if (wrong.length) { const p = $("#problem"); p.hidden = false; p.textContent = `Enter ${wrong.join(", ")}.`; return; }
   o.mv.sets[o.round - 1] = set;
   if (hold?.i === o.i) stopHold();
@@ -552,8 +558,10 @@ function runHold() {
     const o = O[hold.i], secs = timedSeconds(hold.ph);
     beep(880, 0.6); clearInterval(hold.tick); hold = null;
     if (LOGGED.includes(o.b.kind)) {
-      const el = view === "train" && cur === o.i ? $("#in-s") : null;
-      if (el && !el.value) el.value = secs;
+      for (const id of ["#in-s", "#in-s2"]) {
+        const el = view === "train" && cur === o.i ? $(id) : null;
+        if (el && !el.value) el.value = secs;
+      }
       return holdLabel();
     }
     if (!isDone(o)) { o.mv.sets[o.round - 1] = { reps: null, weight_lb: null, seconds: secs, rpe: null, skipped: false, swapped: swappedNow(o) }; changed(); }

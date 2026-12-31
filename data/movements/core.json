@@ -561,6 +561,56 @@
     }
   },
   {
+    "slug": "single-leg-balance",
+    "name": "Single-Leg Balance",
+    "aliases": [
+      "Single-Leg Stand",
+      "One-Leg Balance",
+      "Single-Leg Stance"
+    ],
+    "body_region": "lower",
+    "pattern": "balance",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": [], "resists": ["frontal", "transverse"]},
+    "description": "Standing on one foot with a soft knee and level hips. It trains the small hip and foot muscles that keep you steady, and shows if one side is weaker.",
+    "form": [
+      "Stand tall and lift one foot just off the floor.",
+      "Keep a slight bend in the standing knee and your hips level.",
+      "Grip the floor lightly with the whole foot.",
+      "To make it harder, turn your head slowly or close your eyes."
+    ],
+    "mistakes": [
+      "Letting the hip of the lifted leg drop",
+      "Locking the standing knee",
+      "Holding the breath"
+    ],
+    "muscles": {
+      "primary": [
+        "glute_med@iso"
+      ],
+      "secondary": [
+        "calves@iso",
+        "tibialis@iso"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "quads"
+      ]
+    },
+    "contraction": {
+      "emphasis": "isometric",
+      "range": "mid",
+      "stimulus": "A steady hold for the hip and ankle stabilisers of the standing leg."
+    },
+    "video_query": "single leg balance exercise"
+  },
+  {
     "slug": "ab-wheel-rollout",
     "name": "Ab Wheel Rollout",
     "aliases": [

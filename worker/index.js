@@ -168,11 +168,13 @@ const KINDS = ["warmup", "activation", "straight", "superset", "circuit", "finis
 //  session_rpe?, is_favorite?, repeated_from_id?,
 //  blocks: [{kind, title?, rounds?, rest_min_s?, rest_max_s?, notes?,
 //            movements: [{slug, reps?, tempo?, rpe?, load?, cue?, target?, notes?, swap_slug?,
-//                         sets?: [{reps?, weight_lb?, seconds?, rpe?, skipped?, swapped?}]}]}],
+//                         sets?: [{reps?, weight_lb?, seconds?, rpe?, skipped?, swapped?,
+//                                  right?: {reps?, weight_lb?, seconds?, rpe?}}]}]}],
 //  pain_flags?: [{position?, note, severity?, created_at?}]}
 // A flag's position counts movements through the whole workout, from 1.
 // swap_slug is what to switch to if the movement hurts; a set with swapped: true
-// was done as that swap.
+// was done as that swap. A set done one side at a time has `right`: the right
+// side's numbers. Its own numbers are then the left side's.
 // Anything else in the object, such as a movement's name or last time, is ignored.
 function readWorkout(w) {
   const workout_date = day(w.workout_date);
@@ -230,6 +232,14 @@ function readBlock(b) {
   };
 }
 
+// What was done in a set, or on one side of it.
+const numbers = s => ({
+  reps: number(s.reps, "Reps", { max: 10000, integer: true }),
+  weight_lb: number(s.weight_lb, "Weight", { max: 5000 }),
+  seconds: number(s.seconds, "Seconds", { max: 86400, integer: true }),
+  rpe: number(s.rpe, "RPE", { min: 1, max: 10 }),
+});
+
 function readMovement(mv) {
   if (!mv || typeof mv !== "object") throw bad("Each movement must be an object.");
   const sets = mv.sets ?? [];
@@ -246,14 +256,8 @@ function readMovement(mv) {
     swap_slug: text(mv.swap_slug, "Swap", 100) || null,
     sets: sets.map(s => {
       if (!s || typeof s !== "object") throw bad("Each set must be an object.");
-      return {
-        reps: number(s.reps, "Reps", { max: 10000, integer: true }),
-        weight_lb: number(s.weight_lb, "Weight", { max: 5000 }),
-        seconds: number(s.seconds, "Seconds", { max: 86400, integer: true }),
-        rpe: number(s.rpe, "RPE", { min: 1, max: 10 }),
-        skipped: s.skipped === true,
-        swapped: s.swapped === true,
-      };
+      if (s.right != null && (typeof s.right !== "object" || Array.isArray(s.right))) throw bad("A set's right side must be an object.");
+      return { ...numbers(s), skipped: s.skipped === true, swapped: s.swapped === true, right: s.right == null ? null : numbers(s.right) };
     }),
   };
 }
@@ -359,7 +363,9 @@ async function saveWorkout(db, userId, id, w, { createdBy, revision }) {
   w.blocks.forEach((b, bi) => b.movements.forEach(({ sets: done, ...mv }) => {
     const position = movements.length + 1;
     movements.push({ ...mv, position, block: bi + 1 });
-    done.forEach((s, n) => sets.push({ ...s, skipped: +s.skipped, swapped: +s.swapped, position, set_number: n + 1 }));
+    done.forEach(({ right, ...s }, n) => sets.push({ ...s, skipped: +s.skipped, swapped: +s.swapped, position, set_number: n + 1,
+      by_side: right ? 1 : 0, right_reps: right?.reps ?? null, right_weight_lb: right?.weight_lb ?? null,
+      right_seconds: right?.seconds ?? null, right_rpe: right?.rpe ?? null }));
   }));
   const flags = JSON.stringify(w.pain_flags.map((f, i) => ({ ...f, number: i + 1 })));
   const fields = [w.status, w.title, w.workout_date, w.location, w.phase, w.goal, w.notes, w.session_rpe];
@@ -389,10 +395,12 @@ async function saveWorkout(db, userId, id, w, { createdBy, revision }) {
                        value ->> 'rpe', value ->> 'load', value ->> 'cue', value ->> 'target', value ->> 'notes',
                        value ->> 'swap_slug' FROM json_each(?)`)
       .bind(id, JSON.stringify(movements)),
-    db.prepare(`INSERT INTO workout_sets (workout_id, position, set_number, reps, weight_lb, seconds, rpe, skipped, swapped)
+    db.prepare(`INSERT INTO workout_sets (workout_id, position, set_number, reps, weight_lb, seconds, rpe, skipped, swapped,
+                                          by_side, right_reps, right_weight_lb, right_seconds, right_rpe)
                 SELECT ?, value ->> 'position', value ->> 'set_number', value ->> 'reps',
                        value ->> 'weight_lb', value ->> 'seconds', value ->> 'rpe', value ->> 'skipped',
-                       value ->> 'swapped' FROM json_each(?)`)
+                       value ->> 'swapped', value ->> 'by_side', value ->> 'right_reps', value ->> 'right_weight_lb',
+                       value ->> 'right_seconds', value ->> 'right_rpe' FROM json_each(?)`)
       .bind(id, JSON.stringify(sets)),
     db.prepare(`INSERT INTO pain_flags (workout_id, number, position, note, severity, created_at)
                 SELECT ?, value ->> 'number', value ->> 'position', value ->> 'note', value ->> 'severity',
@@ -410,6 +418,10 @@ async function saveWorkout(db, userId, id, w, { createdBy, revision }) {
 // One workout with everything in it: blocks in order, each with its movements
 // and their sets, the pain flags, and for each movement `last`: the sets from
 // the most recent earlier done workout that had it, or null.
+// A set row as the API gives it, with `right` only for a set done one side at a time.
+const sides = ({ by_side, right_reps, right_weight_lb, right_seconds, right_rpe, ...set }) =>
+  by_side ? { ...set, right: { reps: right_reps, weight_lb: right_weight_lb, seconds: right_seconds, rpe: right_rpe } } : set;
+
 async function loadWorkout(db, userId, id) {
   const [workout, blocks, movements, sets, flags, last] = (await db.batch([
     db.prepare(`SELECT id, status, title, workout_date, location, phase, goal, notes, session_rpe, is_favorite,
@@ -424,7 +436,8 @@ async function loadWorkout(db, userId, id) {
                 LEFT JOIN movements sw ON sw.slug = wm.swap_slug
                 JOIN workouts w ON w.id = wm.workout_id
                 WHERE wm.workout_id = ? AND w.user_id = ? ORDER BY wm.position`).bind(id, userId),
-    db.prepare(`SELECT ws.position, ws.reps, ws.weight_lb, ws.seconds, ws.rpe, ws.skipped, ws.swapped
+    db.prepare(`SELECT ws.position, ws.reps, ws.weight_lb, ws.seconds, ws.rpe, ws.skipped, ws.swapped,
+                       ws.by_side, ws.right_reps, ws.right_weight_lb, ws.right_seconds, ws.right_rpe
                 FROM workout_sets ws JOIN workouts w ON w.id = ws.workout_id
                 WHERE ws.workout_id = ? AND w.user_id = ? ORDER BY ws.position, ws.set_number`).bind(id, userId),
     db.prepare(`SELECT f.position, f.note, f.severity, f.created_at
@@ -443,7 +456,8 @@ async function loadWorkout(db, userId, id) {
                     AND wm.movement_slug IN (SELECT movement_slug FROM workout_movements WHERE workout_id = ?1)
                     AND EXISTS (SELECT 1 FROM workout_sets s
                                 WHERE s.workout_id = w.id AND s.position = wm.position AND s.skipped = 0 AND s.swapped = 0))
-                SELECT p.slug, p.workout_date, s.reps, s.weight_lb, s.seconds, s.rpe
+                SELECT p.slug, p.workout_date, s.reps, s.weight_lb, s.seconds, s.rpe,
+                       s.by_side, s.right_reps, s.right_weight_lb, s.right_seconds, s.right_rpe
                 FROM past p JOIN workout_sets s ON s.workout_id = p.id AND s.position = p.position AND s.skipped = 0 AND s.swapped = 0
                 WHERE p.n = 1 ORDER BY p.slug, s.set_number`).bind(id, userId),
   ])).map(r => r.results);
@@ -451,7 +465,7 @@ async function loadWorkout(db, userId, id) {
 
   const lastBySlug = {};
   for (const { slug, workout_date, ...set } of last) {
-    (lastBySlug[slug] ??= { workout_date, sets: [] }).sets.push(set);
+    (lastBySlug[slug] ??= { workout_date, sets: [] }).sets.push(sides(set));
   }
   const full = blocks.map(({ position, ...b }) => ({ ...b, movements: [] }));
   const flat = movements.map(({ block, ...mv }) => {
@@ -459,7 +473,7 @@ async function loadWorkout(db, userId, id) {
     full[block - 1].movements.push(m);
     return m;
   });
-  for (const { position, skipped, swapped, ...set } of sets) flat[position - 1].sets.push({ ...set, skipped: !!skipped, swapped: !!swapped });
+  for (const { position, skipped, swapped, ...set } of sets) flat[position - 1].sets.push({ ...sides(set), skipped: !!skipped, swapped: !!swapped });
   return { ...workout[0], is_favorite: !!workout[0].is_favorite, blocks: full, pain_flags: flags };
 }
 

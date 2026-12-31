@@ -81,18 +81,25 @@ function steps(w) {
   return out;
 }
 
-const setText = s => !s ? "—" : s.skipped ? "Skipped" :
-  [[s.weight_lb != null && `${s.weight_lb} lb`, s.reps != null && `${s.reps}`].filter(Boolean).join(" × "),
-   s.seconds != null && `${s.seconds}s`, s.rpe != null && `RPE ${s.rpe}`].filter(Boolean).join(" · ") || "Done";
+// A set done one side at a time has `right`, and its own numbers are the left side's.
+const sideText = x => [[x.weight_lb != null && `${x.weight_lb} lb`, x.reps != null && `${x.reps}`].filter(Boolean).join(" × "),
+  x.seconds != null && `${x.seconds}s`, x.rpe != null && `RPE ${x.rpe}`].filter(Boolean).join(" · ") || "Done";
+const setText = s => !s ? "—" : s.skipped ? "Skipped" : s.right ? `Left ${sideText(s)} · Right ${sideText(s.right)}` : sideText(s);
 
-// One set in a few characters, for lists: "45×8 @8", "30s", "skip".
+// One set in a few characters, for lists: "45×8 @8", "30s", "skip", "L 10×10 @7 / R 10×8 @8".
+const shortSide = x => `${x.weight_lb != null ? `${x.weight_lb}×` : ""}${x.reps ?? (x.seconds != null ? `${x.seconds}s` : "✓")}${x.rpe != null ? ` @${x.rpe}` : ""}`;
 const shortSet = s => !s ? "–" : s.skipped ? "skip" :
-  `${s.swapped ? "⇄" : ""}${s.weight_lb != null ? `${s.weight_lb}×` : ""}${s.reps ?? (s.seconds != null ? `${s.seconds}s` : "✓")}${s.rpe != null ? ` @${s.rpe}` : ""}`;
+  `${s.swapped ? "⇄" : ""}${s.right ? `L ${shortSide(s)} / R ${shortSide(s.right)}` : shortSide(s)}`;
 
-// "45 lb × 8, 8, 7 · RPE 8": a short line for a list of sets.
+// "45 lb × 8, 8, 7 · RPE 8": a short line for a list of sets. Sets done one
+// side at a time get a line for each side: "L 10 lb × 10, 10 · RPE 7 / R 10 lb × 9, 8 · RPE 8".
 function setsLine(sets) {
   const done = sets.filter(s => s && !s.skipped);
   if (!done.length) return "";
+  if (done.some(s => s.right)) return `L ${sideLine(done)} / R ${sideLine(done.map(s => s.right ?? s))}`;
+  return sideLine(done);
+}
+function sideLine(done) {
   const loads = [...new Set(done.map(s => s.weight_lb))];
   const reps = done.map(s => s.reps ?? (s.seconds != null ? `${s.seconds}s` : "✓")).join(", ");
   const rpe = Math.max(...done.map(s => s.rpe ?? 0));
@@ -124,7 +131,8 @@ function payload(w, extra = {}) {
 const clone = x => JSON.parse(JSON.stringify(x));
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const flat = w => w.blocks.flatMap(b => b.movements);
-const setKey = s => s ? [s.reps, s.weight_lb, s.seconds, s.rpe, !!s.skipped, !!s.swapped].map(x => x ?? null).join("|") : "";
+const setKey = s => s ? [s.reps, s.weight_lb, s.seconds, s.rpe, !!s.skipped, !!s.swapped,
+  s.right?.reps, s.right?.weight_lb, s.right?.seconds, s.right?.rpe, !!s.right].map(x => x ?? null).join("|") : "";
 const isLogged = s => !!s && !s.skipped;
 const flagKey = f => JSON.stringify([f.note, f.severity ?? null, f.created_at ?? null]);
 

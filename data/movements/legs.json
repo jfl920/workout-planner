@@ -252,6 +252,58 @@
     }
   },
   {
+    "slug": "split-squat",
+    "name": "Split Squat",
+    "aliases": [
+      "Static Lunge",
+      "Dumbbell Split Squat",
+      "Stationary Lunge"
+    ],
+    "body_region": "lower",
+    "pattern": "lunge",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "bodyweight",
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
+    "description": "A lunge with both feet staying put: one foot forward, one back, lowering straight down and standing back up. It trains each leg on its own, without the balance demand of stepping.",
+    "form": [
+      "Stand in a long stride, feet hip-width apart, back heel up.",
+      "Hold dumbbells at your sides, or start with body weight.",
+      "Lower straight down until your back knee is just above the floor; front knee tracks over the toes.",
+      "Push through the whole front foot to stand back up. Finish all reps, then switch legs."
+    ],
+    "mistakes": [
+      "Feet in a line, like on a tightrope",
+      "Leaning the chest far forward",
+      "Pushing mostly off the back leg"
+    ],
+    "muscles": {
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hamstrings"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs",
+        "calves"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "lengthened",
+      "stimulus": "A loaded stretch on the front-leg quad and glute at the bottom, then a drive up."
+    },
+    "video_query": "dumbbell split squat"
+  },
+  {
     "slug": "forward-lunge",
     "name": "Forward Lunge",
     "aliases": [

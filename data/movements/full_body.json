@@ -36,6 +36,56 @@
     "contraction": {"emphasis": "plyometric", "range": "mid", "stimulus": "Light, repetitive stretch-shortening cycles; mainly cardio."}
   },
   {
+    "slug": "march-in-place",
+    "name": "March in Place",
+    "aliases": [
+      "Marching",
+      "Standing March",
+      "High-Knee March",
+      "Easy March"
+    ],
+    "body_region": "full",
+    "pattern": "conditioning",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": ["frontal"]},
+    "description": "Marching on the spot, knees lifting and arms swinging, to raise the heart rate and warm up the hips. An easy walk does the same.",
+    "form": [
+      "Stand tall with your feet hip-width apart.",
+      "Lift one knee toward hip height, then the other, at an easy pace.",
+      "Swing the opposite arm with each knee.",
+      "Breathe easily: this should feel like a brisk walk."
+    ],
+    "mistakes": [
+      "Leaning back to lift the knees",
+      "Holding the breath",
+      "Going too hard for a warm-up"
+    ],
+    "muscles": {
+      "primary": [
+        "hip_flexors"
+      ],
+      "secondary": [
+        "quads",
+        "calves"
+      ],
+      "stabilizer": [
+        "abs",
+        "glute_med"
+      ]
+    },
+    "contraction": {
+      "emphasis": "concentric",
+      "range": "mid",
+      "stimulus": "Light, rhythmic work to warm up the hips and raise the heart rate."
+    },
+    "video_query": "march in place exercise"
+  },
+  {
     "slug": "high-knees",
     "name": "High Knees",
     "aliases": ["High Knee Run", "Running in Place"],
@@ -89,6 +139,62 @@
     "mistakes": ["Pulling with the arms early", "Bar swinging away from the body", "Catching with elbows low"],
     "muscles": {"primary": ["glutes", "quads", "hamstrings", "traps"], "secondary": ["lower_back", "upper_back", "calves", "front_delts"], "stabilizer": ["abs", "deep_core", "forearms"]},
     "contraction": {"emphasis": "concentric", "range": "full", "stimulus": "Maximum-speed concentric triple extension, then an eccentric catch."}
+  },
+  {
+    "slug": "dumbbell-clean",
+    "name": "Dumbbell Clean",
+    "aliases": [
+      "DB Clean",
+      "Dumbbell Hang Clean",
+      "Dumbbell Power Clean",
+      "DB Hang Clean"
+    ],
+    "body_region": "full",
+    "pattern": "olympic",
+    "mechanic": "compound",
+    "load": "weighted",
+    "equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "Driving a pair of dumbbells from just above the knees up to the shoulders in one fast hip snap, catching them with soft knees. A power exercise that is easier to learn than a barbell clean.",
+    "form": [
+      "Stand with dumbbells at your sides, hinge until they are just above your knees.",
+      "Snap your hips forward and shrug hard so the dumbbells float up close to your body.",
+      "Pull your elbows high, then rotate them under and catch the dumbbells on your shoulders with soft knees.",
+      "Stand tall, lower the dumbbells back to your hips with control, reset."
+    ],
+    "mistakes": [
+      "Curling the weights up with the arms",
+      "Swinging the dumbbells away from the body",
+      "Catching with locked knees"
+    ],
+    "muscles": {
+      "primary": [
+        "glutes",
+        "hamstrings",
+        "quads",
+        "traps"
+      ],
+      "secondary": [
+        "upper_back",
+        "front_delts",
+        "calves",
+        "lower_back"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core",
+        "forearms"
+      ]
+    },
+    "contraction": {
+      "emphasis": "plyometric",
+      "range": "full",
+      "stimulus": "A maximal-speed hip extension, then a controlled catch."
+    },
+    "video_query": "dumbbell hang clean"
   },
   {
     "slug": "turkish-get-up",

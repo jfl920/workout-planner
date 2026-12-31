@@ -67,6 +67,16 @@
     "checked": "2026-12-30",
     "pinned": true
   },
+  "band-assisted-pull-up": {
+    "url": "https://www.youtube.com/watch?v=B_VkNQS5YLs",
+    "youtube_id": "B_VkNQS5YLs",
+    "title": "How to do a Band Assisted Pull-Up | Proper Form & Technique | NASM",
+    "channel": "National Academy of Sports Medicine (NASM)",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-31",
+    "pinned": true
+  },
   "band-external-rotation": {
     "url": "https://www.youtube.com/watch?v=ilOyigVkLaQ",
     "youtube_id": "ilOyigVkLaQ",
@@ -303,6 +313,16 @@
     "views_at_check": 168069,
     "checked": "2026-12-18"
   },
+  "calf-stretch": {
+    "url": "https://www.youtube.com/watch?v=CpaTpyXjRDE",
+    "youtube_id": "CpaTpyXjRDE",
+    "title": "Standing Wall Calf Stretch",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 15,
+    "views_at_check": null,
+    "checked": "2026-12-31",
+    "pinned": true
+  },
   "cat-cow": {
     "url": "https://www.youtube.com/watch?v=9-iK33RNdXw",
     "youtube_id": "9-iK33RNdXw",
@@ -518,6 +538,16 @@
     "seconds": 23,
     "views_at_check": null,
     "checked": "2026-12-30",
+    "pinned": true
+  },
+  "dumbbell-clean": {
+    "url": "https://www.youtube.com/watch?v=XhrlMaWU4uM",
+    "youtube_id": "XhrlMaWU4uM",
+    "title": "2DB Hang Power Clean",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-31",
     "pinned": true
   },
   "dumbbell-curl": {
@@ -1020,6 +1050,16 @@
     "views_at_check": 224406,
     "checked": "2026-12-18"
   },
+  "march-in-place": {
+    "url": "https://www.youtube.com/watch?v=Ac8M_Osjy6s",
+    "youtube_id": "Ac8M_Osjy6s",
+    "title": "Marching in Place",
+    "channel": "A Pocket Full of Exercise",
+    "seconds": 12,
+    "views_at_check": null,
+    "checked": "2026-12-31",
+    "pinned": true
+  },
   "medicine-ball-slam": {
     "url": "https://www.youtube.com/watch?v=m7Q0mqSgrOw",
     "youtube_id": "m7Q0mqSgrOw",
@@ -1460,6 +1500,26 @@
     "seconds": 23,
     "views_at_check": null,
     "checked": "2026-12-30",
+    "pinned": true
+  },
+  "split-squat": {
+    "url": "https://www.youtube.com/watch?v=hXpGSa5HYqY",
+    "youtube_id": "hXpGSa5HYqY",
+    "title": "How to do a SPLIT SQUAT",
+    "channel": "Atomic Athlete",
+    "seconds": 25,
+    "views_at_check": null,
+    "checked": "2026-12-31",
+    "pinned": true
+  },
+  "stability-ball-hamstring-curl": {
+    "url": "https://www.youtube.com/watch?v=5Tt7eZzDOEg",
+    "youtube_id": "5Tt7eZzDOEg",
+    "title": "Stability Ball Hamstring Curl",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
+    "views_at_check": null,
+    "checked": "2026-12-31",
     "pinned": true
   },
   "standing-calf-raise": {
