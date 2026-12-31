@@ -144,10 +144,18 @@ const usingSwap = mv => !!mv.swap_slug && (mv._swap ?? !!mv.sets.filter(isLogged
 const swappedNow = o => { const s = setOf(o); return isLogged(s) ? !!s.swapped : usingSwap(o.mv); };
 const shown = o => swappedNow(o) ? { slug: o.mv.swap_slug, name: o.mv.swap_name } : { slug: o.mv.slug, name: o.mv.name };
 
-// Logging o finishes a round that's followed by rest.
+// The block after o's, if it's one with sets to log: finishing o's block then
+// rests before it, so the last round of one superset doesn't run straight into the next.
+const loggedNext = o => { const nb = w.blocks[o.bi + 1]; return nb && LOGGED.includes(nb.kind) ? nb : null; };
+
+// Logging o finishes a round that's followed by rest: between rounds of a
+// block, or after the block's last round when another block to log follows.
 function restAfter(o) {
   const { b } = o;
-  if (o.round >= b.rounds || !LOGGED.includes(b.kind)) return false;
+  if (!LOGGED.includes(b.kind)) return false;
+  if (o.round >= b.rounds) {
+    return !!loggedNext(o) && O.filter(p => p.bi === o.bi).every(p => p === o || setOf(p));
+  }
   if (!alternates(b) && b.rest_min_s == null) return false;
   return O.filter(p => p.bi === o.bi && p.round === o.round && (alternates(b) || p.mi === o.mi))
     .every(p => p === o || setOf(p));
@@ -247,8 +255,26 @@ function note(text) { saveNote = text; for (const el of $$(".sv")) el.textConten
 document.addEventListener("visibilitychange", () => { if (document.hidden && saveTimer) save(); });
 
 // ---------- drawing ----------
+// Keep the screen on while training (Train, rest and pain check), where the
+// phone sits on the floor between sets. The browser lets go of it when the page
+// is hidden, so it's asked for again on coming back. Phones without it just sleep.
+let wakeLock = null;
+async function keepAwake() {
+  const want = ["train", "rest", "check"].includes(view) && document.visibilityState === "visible";
+  if (want && !wakeLock && navigator.wakeLock) {
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    } catch { wakeLock = null; }   // refused, e.g. in low-power mode
+  } else if (!want && wakeLock) {
+    wakeLock.release().catch(() => {}); wakeLock = null;
+  }
+}
+document.addEventListener("visibilitychange", keepAwake);
+
 function show(v) {
   view = v;
+  keepAwake();
   if (v !== "rest") stopRest();
   const hasWorkout = !!w && !building && v !== "history";
   $("#hd").hidden = !hasWorkout;
@@ -334,8 +360,9 @@ function drawTrain() {
       <button class="big${isDone(o) ? " alt" : ""}" type="button" data-do="done">${isDone(o) ? "Done ✓ · go to next" : `Done → ${esc(after)}`}</button>
       ${isDone(o) ? "" : `<div class="foot" style="padding:0"><button class="lnk m" type="button" data-do="skip">${isSkip(o) ? "Unskip" : "Skip"}</button></div>`}`;
   }
-  const strip = LOGGED.includes(b.kind) && o.round < b.rounds && (sib || b.rest_min_s != null)
-    ? `<button class="strip" type="button" data-do="restpreview"><span><b>${b.rest_min_s != null ? esc(restText(b).replace("rest", "Rest")) : "Rest as needed"}</b> after this ${sib ? "round" : "set"} · timer opens when you log ${sib ? LETTERS[b.movements.length - 1] : "the set"}</span><span>Preview</span></button>` : "";
+  const lastRound = o.round >= b.rounds, nb = lastRound ? loggedNext(o) : null;
+  const strip = LOGGED.includes(b.kind) && (lastRound ? !!nb && (sib || o.mi === b.movements.length - 1) : sib || b.rest_min_s != null)
+    ? `<button class="strip" type="button" data-do="restpreview"><span><b>${b.rest_min_s != null ? esc(restText(b).replace("rest", "Rest")) : "Rest as needed"}</b> ${nb ? `before ${esc(nb.title || KIND[nb.kind])}` : `after this ${sib ? "round" : "set"}`} · timer opens when you log ${sib ? LETTERS[b.movements.length - 1] : "the set"}</span><span>Preview</span></button>` : "";
   view$().innerHTML = `<div class="card">
     <div class="lab"><span>${esc(KIND[b.kind])}${b.title && b.title !== KIND[b.kind] ? ` · ${esc(b.title)}` : ""}</span><span>${right}</span></div>${tabs}
     <div class="ex"><h2>${esc(now.name)}</h2>${chips.length ? `<div class="chips">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
@@ -480,8 +507,11 @@ function drawRest() {
   if (!rest) return show("train");
   const { o } = rest, { b } = o, sib = alternates(b);
   const round = b.movements.map((m, mi) => [mi, m]).filter(([mi]) => sib || mi === o.mi);
-  const first = sib ? b.movements[0] : o.mv;
-  const nextLoad = first.sets[o.round - 1]?.weight_lb;
+  // After a block's last round, what's next is the next block's first exercise.
+  const nb = o.round >= b.rounds ? loggedNext(o) : null;
+  const first = nb ? nb.movements[0] : sib ? b.movements[0] : o.mv;
+  const nextLoad = nb ? null : first.sets[o.round - 1]?.weight_lb;
+  const nextName = esc(usingSwap(first) ? first.swap_name : first.name);
   view$().innerHTML = `<div class="card" style="padding:20px 16px;gap:16px">
     <div class="lab"><span>Rest${b.title ? ` · ${esc(b.title)}` : ""}</span><span>${rest.preview ? "Preview" : `${sib ? "Round" : "Set"} ${o.round} of ${b.rounds} done`}</span></div>
     <div class="ring"><svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Rest timer">
@@ -493,9 +523,9 @@ function drawRest() {
       <button type="button" data-do="restmore" ${b.rest_min_s != null ? "" : "disabled"}>+15s</button></div>
     <div class="box"><div class="h">THIS ${sib ? "ROUND" : "SET"}</div>
       ${round.map(([mi, m]) => `<div><span>${sib ? `${LETTERS[mi]} · ` : ""}${esc(m.sets[o.round - 1]?.swapped ? m.swap_name : m.name)}</span><b>${esc(setText(m.sets[o.round - 1]))}</b></div>`).join("")}</div>
-    <div class="foot" style="padding:0"><div>Next · <b>${sib ? "Round" : "Set"} ${o.round + 1} · ${esc(usingSwap(first) ? first.swap_name : first.name)}${nextLoad ? ` ${nextLoad} lb` : ""}</b></div></div>
-    <button class="big" type="button" data-do="restskip">${rest.preview ? "Back to set" : `Skip rest · start ${sib ? "round" : "set"} ${o.round + 1}`}</button></div>
-    <p class="note">${b.rest_min_s != null ? `Beeps at ${b.rest_min_s}s and ${b.rest_max_s}s while this page is open.` : "Counts up so you can see how long you've rested."}</p>`;
+    <div class="foot" style="padding:0"><div>Next · <b>${nb ? `${esc(nb.title || KIND[nb.kind])} · ${nextName}` : `${sib ? "Round" : "Set"} ${o.round + 1} · ${nextName}${nextLoad ? ` ${nextLoad} lb` : ""}`}</b></div></div>
+    <button class="big" type="button" data-do="restskip">${rest.preview ? "Back to set" : nb ? `Skip rest · start ${nextName}` : `Skip rest · start ${sib ? "round" : "set"} ${o.round + 1}`}</button></div>
+    <p class="note">${b.rest_min_s != null ? `Beeps at ${b.rest_min_s}s${b.rest_max_s !== b.rest_min_s ? ` and ${b.rest_max_s}s` : ""} while this page is open.` : "Counts up so you can see how long you've rested."}</p>`;
   clearInterval(restTick); restTick = setInterval(tickRest, 250);
   tickRest();
 }
