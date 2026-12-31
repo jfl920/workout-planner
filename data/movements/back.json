@@ -329,6 +329,58 @@
     "video_query": "how to do chin ups shorts"
   },
   {
+    "slug": "band-assisted-pull-up",
+    "name": "Band-Assisted Pull-Up",
+    "aliases": [
+      "Assisted Pull-Up",
+      "Banded Pull-Up",
+      "Resistance Band Pull-Up"
+    ],
+    "body_region": "upper",
+    "pattern": "vertical pull",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "pull-up bar",
+      "band"
+    ],
+    "difficulty": "beginner",
+    "planes": {"moves": ["sagittal"], "resists": []},
+    "description": "A pull-up with a loop band hooked over the bar and under a knee or foot, which helps most at the bottom. A thicker band helps more.",
+    "form": [
+      "Loop a band over the bar and put one knee or foot in it.",
+      "Hang with hands just wider than your shoulders, palms facing away.",
+      "Pull your chest toward the bar, leading with your elbows down to your sides.",
+      "Lower slowly to long arms with the shoulders still active."
+    ],
+    "mistakes": [
+      "Dropping fast to the bottom and bouncing off the band",
+      "Shrugging the shoulders to the ears",
+      "Kicking or swinging"
+    ],
+    "muscles": {
+      "primary": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary": [
+        "biceps",
+        "brachialis",
+        "rear_delts"
+      ],
+      "stabilizer": [
+        "forearms",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "balanced",
+      "range": "full",
+      "stimulus": "Pull-up work for the lats with the band taking off some body weight, most at the bottom."
+    },
+    "video_query": "band assisted pull up"
+  },
+  {
     "slug": "lat-pulldown",
     "name": "Lat Pulldown",
     "aliases": [

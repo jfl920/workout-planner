@@ -67,6 +67,16 @@
     "checked": "2026-12-30",
     "pinned": true
   },
+  "band-assisted-pull-up": {
+    "url": "https://www.youtube.com/watch?v=B_VkNQS5YLs",
+    "youtube_id": "B_VkNQS5YLs",
+    "title": "How to do a Band Assisted Pull-Up | Proper Form & Technique | NASM",
+    "channel": "National Academy of Sports Medicine (NASM)",
+    "seconds": 16,
+    "views_at_check": null,
+    "checked": "2026-12-31",
+    "pinned": true
+  },
   "band-external-rotation": {
     "url": "https://www.youtube.com/watch?v=ilOyigVkLaQ",
     "youtube_id": "ilOyigVkLaQ",
@@ -528,6 +538,16 @@
     "seconds": 23,
     "views_at_check": null,
     "checked": "2026-12-30",
+    "pinned": true
+  },
+  "dumbbell-clean": {
+    "url": "https://www.youtube.com/watch?v=XhrlMaWU4uM",
+    "youtube_id": "XhrlMaWU4uM",
+    "title": "2DB Hang Power Clean",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 17,
+    "views_at_check": null,
+    "checked": "2026-12-31",
     "pinned": true
   },
   "dumbbell-curl": {
@@ -1488,6 +1508,16 @@
     "title": "How to do a SPLIT SQUAT",
     "channel": "Atomic Athlete",
     "seconds": 25,
+    "views_at_check": null,
+    "checked": "2026-12-31",
+    "pinned": true
+  },
+  "stability-ball-hamstring-curl": {
+    "url": "https://www.youtube.com/watch?v=5Tt7eZzDOEg",
+    "youtube_id": "5Tt7eZzDOEg",
+    "title": "Stability Ball Hamstring Curl",
+    "channel": "Theory of Motion Exercise Library",
+    "seconds": 18,
     "views_at_check": null,
     "checked": "2026-12-31",
     "pinned": true

@@ -340,6 +340,61 @@
     ]
   },
   {
+    "slug": "knee-hug-straight-leg-raise",
+    "name": "Knee Hug with Straight-Leg Raise",
+    "aliases": [
+      "Active Straight Leg Raise with Knee Hug",
+      "Supine Knee Hug Leg Raise",
+      "Knee to Chest Leg Lift"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
+    "description": "Lying on your back, hugging one knee to your chest while lifting the other leg straight up as high as it will go. It stretches the hugged hip and the back of the lifted leg, and trains the hip flexors to lift through range.",
+    "form": [
+      "Lie on your back with both legs straight.",
+      "Hug one knee to your chest with both hands.",
+      "Keep the other leg straight, toes up, and lift it as high as you can without bending the knee.",
+      "Lower it slowly, keep the knee hugged, then switch sides."
+    ],
+    "mistakes": [
+      "Bending the lifted knee",
+      "Lifting the head and shoulders off the floor",
+      "Dropping the leg quickly"
+    ],
+    "muscles": {
+      "primary": [
+        "hip_flexors",
+        "hamstrings@str"
+      ],
+      "secondary": [
+        "glutes@str",
+        "quads"
+      ],
+      "stabilizer": [
+        "abs",
+        "deep_core"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "Active hip flexion of the straight leg into the hamstring stretch, with the hugged hip held in deep flexion."
+    },
+    "video_query": "supine active straight leg raise knee to chest"
+  },
+  {
     "slug": "cat-cow",
     "name": "Cat-Cow",
     "aliases": [
