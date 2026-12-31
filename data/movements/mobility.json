@@ -16,7 +16,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["transverse"], "resists": []},
+    "planes": {
+      "moves": [
+        "transverse"
+      ],
+      "resists": []
+    },
     "description": "A thoracic spine rotation done on all fours with the hips sat back toward the heels. Sitting back locks the lower back, so the rotation has to come from the mid-back, where most people are stiff.",
     "form": [
       "Start on all fours, then sit your hips back toward your heels with your chest low.",
@@ -86,7 +91,13 @@
       "dumbbell"
     ],
     "difficulty": "intermediate",
-    "planes": {"moves": ["sagittal", "transverse"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal",
+        "transverse"
+      ],
+      "resists": []
+    },
     "description": "A deep lunge from a push-up position with the foot outside the hand, followed by rotating the torso and lifting a light dumbbell toward the ceiling. It opens the hips and groin and rotates the thoracic spine in one move; a popular loaded warm-up.",
     "form": [
       "Start in a push-up position holding a light dumbbell in one hand.",
@@ -150,7 +161,13 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal", "transverse"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal",
+        "transverse"
+      ],
+      "resists": []
+    },
     "description": "A multi-part warm-up stretch: a deep lunge, elbow to instep, a thoracic rotation, then straightening the front leg. It covers the hip flexors, groin, hamstrings and mid-back in one move.",
     "form": [
       "From a push-up position, step one foot up outside the same-side hand into a deep lunge.",
@@ -211,7 +228,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["transverse"], "resists": []},
+    "planes": {
+      "moves": [
+        "transverse"
+      ],
+      "resists": []
+    },
     "description": "Sitting with both knees bent at 90 degrees, one leg in front and one to the side, then rotating both knees over to the other side. It trains hip internal and external rotation, which tight hips usually lack.",
     "form": [
       "Sit on the floor with your front leg bent 90 degrees in front of you and your back leg bent 90 degrees out to the side.",
@@ -272,7 +294,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["transverse"], "resists": []},
+    "planes": {
+      "moves": [
+        "transverse"
+      ],
+      "resists": []
+    },
     "description": "Lying on your side with knees bent and arms together, then opening the top arm across like a book cover. A gentle thoracic rotation and chest stretch.",
     "form": [
       "Lie on your side with your hips and knees bent to 90 degrees, arms straight out in front, palms together.",
@@ -329,7 +356,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
     "description": "On all fours, slowly alternating between rounding the spine up (cat) and letting it arch down (cow). A gentle warm-up for the whole spine.",
     "form": [
       "Start on all fours, hands under shoulders and knees under hips.",
@@ -379,7 +411,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
     "description": "A stretch for the front of the hip done kneeling on one knee. Squeezing the glute on the kneeling side tilts the pelvis back and gives a much stronger stretch than just leaning forward.",
     "form": [
       "Kneel on one knee with the other foot flat in front, both knees bent about 90 degrees; pad the knee if needed.",
@@ -429,7 +466,12 @@
       "wall"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["frontal"], "resists": []},
+    "planes": {
+      "moves": [
+        "frontal"
+      ],
+      "resists": []
+    },
     "description": "Standing with your back against a wall and sliding the arms up and down it like a snow angel. It trains overhead shoulder mobility and the lower traps, and shows quickly if your chest or lats are tight.",
     "form": [
       "Stand with your back against a wall, feet a few inches out, knees soft.",
@@ -481,7 +523,13 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal", "frontal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal",
+        "frontal"
+      ],
+      "resists": []
+    },
     "description": "On all fours with one leg straight out to the side, rocking the hips back toward the heel. A dynamic groin stretch often used before squats and lateral work.",
     "form": [
       "Start on all fours, then straighten one leg out to the side with the foot flat and toes pointing forward.",
@@ -539,7 +587,12 @@
       "wall"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
     "description": "Driving the knee forward over the toes toward a wall with the heel down. It improves ankle dorsiflexion, which limits squat depth and knee-over-toe positions.",
     "form": [
       "Face a wall in a split stance with the front toes a few inches from the wall.",
@@ -594,7 +647,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["transverse"], "resists": []},
+    "planes": {
+      "moves": [
+        "transverse"
+      ],
+      "resists": []
+    },
     "description": "Sitting with the front leg and back leg each bent to 90 degrees, you hold the position and lean gently over the front shin. It stretches the hip into external rotation on the front side and internal rotation on the back side.",
     "form": [
       "Sit on a folded mat or cushion, front leg bent 90 degrees in front of you, back leg bent 90 degrees out to the side.",
@@ -644,7 +702,10 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": [], "resists": []},
+    "planes": {
+      "moves": [],
+      "resists": []
+    },
     "description": "Slow breathing into the belly and lower ribs, lying or sitting. It brings the heart rate down after training and relaxes the neck and shoulders.",
     "form": [
       "Lie on your back with knees bent, or sit tall, one hand on your chest and one on your belly.",
@@ -689,7 +750,12 @@
       "bench"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
     "description": "Kneeling in front of a bench with your elbows on it and hands together, you sink your chest toward the floor. It opens the upper back into extension and stretches the lats, with the elbows bent so there is little leverage on the shoulder.",
     "form": [
       "Kneel facing a bench, about an arm's length away, and rest your elbows on its edge, shoulder-width apart.",
@@ -740,7 +806,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["frontal"], "resists": []},
+    "planes": {
+      "moves": [
+        "frontal"
+      ],
+      "resists": []
+    },
     "description": "From child's pose, you walk both hands toward one side and sink the hips the other way. It stretches the lat and the side of the trunk, one side at a time.",
     "form": [
       "Kneel, sit your hips back toward your heels and reach your arms forward on the floor.",
@@ -789,7 +860,12 @@
       "wall"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["transverse"], "resists": []},
+    "planes": {
+      "moves": [
+        "transverse"
+      ],
+      "resists": []
+    },
     "description": "Standing in a doorway with your forearm on the frame and your elbow below shoulder height, you lean gently through. It stretches the chest with the arm low, which keeps leverage off the front of the shoulder.",
     "form": [
       "Stand in a doorway and put one forearm on the frame, elbow bent and below shoulder height.",
@@ -839,7 +915,12 @@
       "bodyweight"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
     "description": "Kneeling and sitting the hips back toward the heels with the chest resting down, arms forward or by your sides. A gentle stretch for the back and hips, and a place to slow the breathing.",
     "form": [
       "Kneel with your big toes together and knees about hip-width apart, or wider if more comfortable.",
@@ -888,7 +969,12 @@
       "wall"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
     "description": "Standing on one leg and holding the other foot behind you, knees together and hips forward, to stretch the front of the thigh.",
     "form": [
       "Stand tall next to a wall or counter and hold it with one hand.",
@@ -921,6 +1007,111 @@
     "video_query": "standing quad stretch"
   },
   {
+    "slug": "calf-stretch",
+    "name": "Calf Stretch",
+    "aliases": [
+      "Wall Calf Stretch",
+      "Standing Calf Stretch",
+      "Gastrocnemius Stretch"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "isolation",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight",
+      "wall"
+    ],
+    "difficulty": "beginner",
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
+    "description": "Hands on a wall, one leg back with the heel down and the knee straight, leaning in to stretch the calf.",
+    "form": [
+      "Face a wall with your hands on it at shoulder height.",
+      "Step one foot back, toes pointing forward, heel on the floor.",
+      "Keep the back knee straight and lean your hips toward the wall until you feel the calf.",
+      "Hold, then bend the back knee slightly to reach the lower calf, and switch sides."
+    ],
+    "mistakes": [
+      "Back heel lifting",
+      "Back foot turned out",
+      "Bouncing"
+    ],
+    "muscles": {
+      "primary": [
+        "calves@str"
+      ],
+      "secondary": [],
+      "stabilizer": [
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A held stretch of the calf of the back leg."
+    },
+    "video_query": "wall calf stretch"
+  },
+  {
+    "slug": "lateral-weight-shift",
+    "name": "Lateral Weight Shift",
+    "aliases": [
+      "Side-to-Side Weight Shift",
+      "Lateral Shift",
+      "Bodyweight Lateral Shift"
+    ],
+    "body_region": "lower",
+    "pattern": "mobility",
+    "mechanic": "compound",
+    "load": "bodyweight",
+    "equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "planes": {
+      "moves": [
+        "frontal"
+      ],
+      "resists": []
+    },
+    "description": "Standing in a wide stance and shifting your weight from one hip to the other, sitting into each side. A warm-up for lateral lunges that opens the inner thighs.",
+    "form": [
+      "Stand with your feet wide, toes forward or slightly out.",
+      "Shift your hips to one side, bending that knee and sitting back; keep the other leg straight.",
+      "Feel the stretch along the inner thigh of the straight leg.",
+      "Shift through the middle to the other side."
+    ],
+    "mistakes": [
+      "Knee caving in past the toes",
+      "Rounding the back",
+      "Heels lifting"
+    ],
+    "muscles": {
+      "primary": [
+        "adductors@str",
+        "glutes"
+      ],
+      "secondary": [
+        "quads"
+      ],
+      "stabilizer": [
+        "glute_med",
+        "abs"
+      ]
+    },
+    "contraction": {
+      "emphasis": "mobility",
+      "range": "lengthened",
+      "stimulus": "A dynamic stretch of the inner thighs while warming up the bent-side hip."
+    },
+    "video_query": "side to side lateral squat shift"
+  },
+  {
     "slug": "standing-hamstring-stretch",
     "name": "Standing Hamstring Stretch",
     "aliases": [
@@ -937,7 +1128,12 @@
       "bench"
     ],
     "difficulty": "beginner",
-    "planes": {"moves": ["sagittal"], "resists": []},
+    "planes": {
+      "moves": [
+        "sagittal"
+      ],
+      "resists": []
+    },
     "description": "With one heel on a low step or bench and the leg nearly straight, you hinge forward from the hips with a flat back to stretch the back of the thigh.",
     "form": [
       "Put one heel on a low step or bench, leg nearly straight, toes up.",
