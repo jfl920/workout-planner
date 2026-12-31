@@ -247,8 +247,26 @@ function note(text) { saveNote = text; for (const el of $$(".sv")) el.textConten
 document.addEventListener("visibilitychange", () => { if (document.hidden && saveTimer) save(); });
 
 // ---------- drawing ----------
+// Keep the screen on while training (Train, rest and pain check), where the
+// phone sits on the floor between sets. The browser lets go of it when the page
+// is hidden, so it's asked for again on coming back. Phones without it just sleep.
+let wakeLock = null;
+async function keepAwake() {
+  const want = ["train", "rest", "check"].includes(view) && document.visibilityState === "visible";
+  if (want && !wakeLock && navigator.wakeLock) {
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    } catch { wakeLock = null; }   // refused, e.g. in low-power mode
+  } else if (!want && wakeLock) {
+    wakeLock.release().catch(() => {}); wakeLock = null;
+  }
+}
+document.addEventListener("visibilitychange", keepAwake);
+
 function show(v) {
   view = v;
+  keepAwake();
   if (v !== "rest") stopRest();
   const hasWorkout = !!w && !building && v !== "history";
   $("#hd").hidden = !hasWorkout;
