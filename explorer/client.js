@@ -338,7 +338,11 @@ function drawTrain() {
     const planned = swapped ? 0 : Number((mv.load.match(/\d+(?:\.\d+)?/g) || []).at(-1));
     const lastMax = last && Math.max(...last.sets.map(x => x.weight_lb ?? 0));
     const loadGuess = sameEarlier?.weight_lb ?? (planned || lastMax || "");
-    const bodyweight = cat.load_type === "bodyweight" && !planned;
+    // A fixed "Body weight" box only when nothing says there's a weight: a body-weight
+    // exercise whose load is blank or says body weight, with no weight logged yet.
+    // "Goblet" or "One dumbbell" on a lunge leaves the box open for the dumbbell.
+    const bodyweight = cat.load_type === "bodyweight" && !planned && !loadGuess && s?.weight_lb == null
+      && (!mv.load.trim() || /body\s*weight|bodyweight|\bbw\b/i.test(mv.load));
     // A row of boxes: `now` is what's logged on that side, `before` the same side in the set before.
     const boxes = (k, now, before, label = "") => `${label ? `<div class="sidel">${label}</div>` : ""}<div class="ins">
         ${ph.length ? `<label>Seconds<input id="in-s${k}" inputmode="numeric" autocomplete="off" placeholder="${timedSeconds(ph)}" value="${esc(now?.seconds ?? "")}"></label>`
