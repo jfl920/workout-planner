@@ -383,3 +383,21 @@ test("rejects bad profiles and keeps the one saved", async () => {
   ]) assert.equal((await call("PUT", `/users/${id}/profile`, bad)).status, 400, JSON.stringify(bad));
   assert.equal((await call("GET", `/users/${id}/profile`)).body.goals, "Keep me");
 });
+
+test("a set done one side at a time keeps left and right, and shows in last time", async () => {
+  const id = await person("Sided");
+  const sided = { reps: 10, weight_lb: 10, rpe: 7, right: { reps: 8, weight_lb: 10, rpe: 8 } };
+  const first = await call("POST", `/users/${id}/workouts`, workout({ workout_date: "2026-12-01",
+    blocks: moves({ slug: "a", reps: "10 / side", sets: [sided, { seconds: 30, right: { seconds: 25 } }, { reps: 9 }] }) }));
+  assert.equal(first.status, 201);
+  assert.deepEqual(allMoves(first.body)[0].sets, [
+    { reps: 10, weight_lb: 10, seconds: null, rpe: 7, skipped: false, swapped: false, right: { reps: 8, weight_lb: 10, seconds: null, rpe: 8 } },
+    { reps: null, weight_lb: null, seconds: 30, rpe: null, skipped: false, swapped: false, right: { reps: null, weight_lb: null, seconds: 25, rpe: null } },
+    { reps: 9, weight_lb: null, seconds: null, rpe: null, skipped: false, swapped: false },
+  ]);
+  const next = await call("POST", `/users/${id}/workouts`, workout({ status: "planned", workout_date: "2026-12-08", blocks: moves({ slug: "a" }) }));
+  assert.deepEqual(allMoves(next.body)[0].last.sets[0], { reps: 10, weight_lb: 10, seconds: null, rpe: 7, right: { reps: 8, weight_lb: 10, seconds: null, rpe: 8 } });
+  for (const right of ["8", [8], { reps: -1 }]) {
+    assert.equal((await call("POST", `/users/${id}/workouts`, workout({ blocks: moves({ slug: "a", sets: [{ reps: 8, right }] }) }))).status, 400);
+  }
+});
