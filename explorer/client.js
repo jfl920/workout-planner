@@ -671,7 +671,7 @@ function drawHistory() {
   const planned = summaries.filter(s => s.status === "planned").sort((a, b) => a.workout_date.localeCompare(b.workout_date));
   const done = summaries.filter(s => s.status === "done");
   const row = s => `<button type="button" class="wk" data-open="${s.id}"><b>${esc(s.title)}${s.is_favorite ? " ★" : ""}</b>
-    <span>${weekday(s.workout_date)}, ${shortDate(s.workout_date)} · ${esc(s.movement_names.slice(0, 4).join(", "))}${s.movement_names.length > 4 ? "…" : ""}</span></button>`;
+    <span><em class="dt">${weekday(s.workout_date)}, ${shortDate(s.workout_date)}</em> · ${esc(s.movement_names.slice(0, 4).join(", "))}${s.movement_names.length > 4 ? "…" : ""}</span></button>`;
   view$().innerHTML = `${!w ? `<div class="card"><div class="lab"><span>Hi ${esc(me.name)}</span></div><p class="empty">Nothing planned right now. Your coach's next session shows up here, or log one of your own.</p></div>` : ""}
     <div class="card"><div class="lab"><span>Up next</span></div>${planned.map(row).join("") || `<p class="empty">Nothing planned.</p>`}</div>
     <div class="card"><div class="lab"><span>Done</span><span>${done.length}</span></div>${done.map(row).join("") || `<p class="empty">No workouts logged yet.</p>`}</div>
