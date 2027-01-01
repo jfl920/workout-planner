@@ -144,6 +144,7 @@ h2.q { font-family: "Space Grotesk", Inter, sans-serif; font-size: 24px; line-he
 .empty { color: var(--mute); }
 .wk { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .wk b { font-weight: 600; } .wk span { font-size: 13px; color: var(--mute); }
+.wk .dt { font-style: normal; font-weight: 600; color: var(--tink); }
 .found { display: flex; flex-direction: column; }
 .found button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 8px 4px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .found button span { font-size: 12px; color: var(--mute); }
